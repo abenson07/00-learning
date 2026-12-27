@@ -1,12 +1,14 @@
-import Link from "next/link";
-import { BookMarked, Clock, ListChecks } from "lucide-react";
+"use client";
 
-import { ArticleCard } from "@/components/home/article-card";
+import * as React from "react";
+import Link from "next/link";
+import { BookMarked, Clock, FileText, ListChecks } from "lucide-react";
+
 import { AcceptanceCriteriaList } from "@/components/lesson/acceptance-criteria-list";
+import { ArticlePreviewPanel } from "@/components/lesson/article-preview-panel";
 import {
   CopyableCommandBlock,
   ExamplePromptCopyLink,
-  PlanReferencePills,
   StepMarkCompleteButton,
 } from "@/components/lesson/plan-step-client";
 import { Badge } from "@/components/ui/badge";
@@ -28,8 +30,15 @@ export function LessonContent({
   useServerStepProgress = false,
 }: LessonContentProps) {
   const completed = new Set(completedStepKeys);
+  const [previewArticleId, setPreviewArticleId] = React.useState<string | null>(null);
+
   return (
     <main className="mx-auto flex min-h-full w-full max-w-6xl flex-col gap-10 px-4 py-6 pb-16 md:px-6 md:py-8">
+      <ArticlePreviewPanel
+        articleId={previewArticleId}
+        onClose={() => setPreviewArticleId(null)}
+      />
+
       <header className="mx-auto w-full max-w-3xl space-y-4 border-b border-border/80 pb-8">
         <nav className="flex flex-wrap items-center gap-x-2 text-[13px] text-muted-foreground">
           <Link
@@ -96,18 +105,33 @@ export function LessonContent({
               id="foundational-reading-heading"
               className="text-lg font-semibold tracking-tight text-foreground"
             >
-              Foundational reading
+              Before you start
             </h2>
           </div>
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="flex flex-wrap gap-3">
             {lesson.foundational_reading.map((item) => (
-              <ArticleCard
+              <button
                 key={item.article_id}
-                title={item.title}
-                meta={item.reason}
-                badge={item.article_id}
-                href={`/articles/${encodeURIComponent(item.article_id)}`}
-              />
+                type="button"
+                onClick={() => setPreviewArticleId(item.article_id)}
+                className="inline-flex max-w-full items-start gap-2 rounded-xl border border-border/80 bg-muted/30 px-4 py-3 text-left transition-colors hover:bg-muted/60"
+              >
+                <FileText
+                  className="mt-0.5 size-4 shrink-0 text-muted-foreground"
+                  strokeWidth={2}
+                  aria-hidden
+                />
+                <span className="min-w-0 space-y-0.5">
+                  <span className="block text-sm font-medium text-foreground">
+                    {item.title}
+                  </span>
+                  {item.reason && (
+                    <span className="block text-[13px] text-muted-foreground">
+                      {item.reason}
+                    </span>
+                  )}
+                </span>
+              </button>
             ))}
           </div>
         </section>
@@ -151,7 +175,29 @@ export function LessonContent({
                     </div>
 
                     {step.inline_articles.length > 0 ? (
-                      <PlanReferencePills articles={step.inline_articles} />
+                      <div className="flex flex-wrap gap-2">
+                        {step.inline_articles.map((a) => (
+                          <button
+                            key={a.article_id}
+                            type="button"
+                            onClick={() => setPreviewArticleId(a.article_id)}
+                            className="inline-flex max-w-full items-center gap-2 rounded-lg border border-border/80 bg-white px-3 py-1.5 text-left font-mono text-[13px] text-zinc-950 transition-colors hover:bg-zinc-50 dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-100"
+                          >
+                            <FileText
+                              className="size-3.5 shrink-0 text-zinc-500"
+                              strokeWidth={2}
+                              aria-hidden
+                            />
+                            <span className="min-w-0">
+                              {a.article_id}
+                              <span className="text-zinc-400"> · </span>
+                              <span className="font-sans text-[13px] font-normal text-zinc-600">
+                                {a.note.split(/\s+—\s+|\s+–\s+/)[0]?.trim() ?? a.note}
+                              </span>
+                            </span>
+                          </button>
+                        ))}
+                      </div>
                     ) : null}
 
                     {step.commands.length > 0 ? (

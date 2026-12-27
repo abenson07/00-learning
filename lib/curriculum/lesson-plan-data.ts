@@ -55,7 +55,10 @@ export type LessonPlanMeta = {
   description: string;
 };
 
-/** Payload shape stored in DB `lesson_plans.content` and in `lessons-01-07.json` → `lesson_plan`. */
+/**
+ * Payload shape stored in DB `lesson_plans.content` and in `lessons-01-07.json` → `lesson_plan`.
+ * `lessons` ordering (by `CurriculumLesson.number`) is authoritative for track lesson order.
+ */
 export type LessonPlanContent = {
   id: string;
   title: string;

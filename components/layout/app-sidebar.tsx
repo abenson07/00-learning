@@ -9,6 +9,7 @@ import {
   GraduationCap,
   LayoutDashboard,
   Library,
+  Route,
   Zap,
 } from "lucide-react";
 
@@ -24,6 +25,7 @@ const lessonsHref = DEFAULT_LESSON_HREF;
 
 const primaryNav = [
   { href: "/", label: "Dashboard", icon: LayoutDashboard },
+  { href: "/tracks", label: "Tracks", icon: Route },
   { href: lessonsHref, label: "Lessons", icon: GraduationCap },
   { href: "/library", label: "Library", icon: Library },
 ] as const;
@@ -88,7 +90,9 @@ export function AppSidebar({
               ? pathname === "/"
               : href === lessonsHref
                 ? pathname.startsWith("/lessons")
-                : pathname === href || pathname.startsWith(`${href}/`);
+                : href === "/tracks"
+                  ? pathname === "/tracks" || pathname.startsWith("/tracks/")
+                  : pathname === href || pathname.startsWith(`${href}/`);
           return (
             <NavItem
               key={href}

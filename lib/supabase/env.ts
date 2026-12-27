@@ -24,6 +24,17 @@ export function getSupabaseAnonOrPublishableKey(): string | undefined {
   );
 }
 
+/**
+ * Server-only service role key. Never expose to the browser.
+ * Used by routes that must write past RLS without a user session (e.g. webhooks).
+ */
+export function getSupabaseServiceRoleKey(): string | undefined {
+  return (
+    trimOrUndef(process.env.SUPABASE_SERVICE_ROLE_KEY) ??
+    trimOrUndef(process.env.SUPABASE_SECRET_KEY)
+  );
+}
+
 export function hasSupabaseEnvConfigured(): boolean {
   return Boolean(getSupabaseUrl() && getSupabaseAnonOrPublishableKey());
 }

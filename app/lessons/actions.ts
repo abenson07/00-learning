@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 
 import { createClient } from "@/lib/supabase/server";
+import { fetchArticleByRouteId } from "@/lib/articles/fetch-article-by-route-id";
 
 export type SetLessonStepCompleteResult =
   | { ok: true }
@@ -53,4 +54,20 @@ export async function setLessonStepComplete(args: {
 
   revalidatePath("/lessons", "layout");
   return { ok: true };
+}
+
+export type ArticlePreview = {
+  id: string;
+  title: string;
+  content: string;
+};
+
+export async function getArticlePreview(articleId: string): Promise<ArticlePreview | null> {
+  const article = await fetchArticleByRouteId(articleId);
+  if (!article) return null;
+  return {
+    id: String(article.id ?? article.article_id ?? articleId),
+    title: String(article.title ?? article.article_name ?? "Untitled article"),
+    content: String(article.content ?? article.article_content ?? ""),
+  };
 }

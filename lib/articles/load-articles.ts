@@ -24,6 +24,18 @@ export function mapArticle(row: RawArticle): HomeArticle {
           : null,
     category: getText(row.category ?? row.article_category, "Uncategorized"),
     domain: getText(row.domain ?? row.article_domain, "App & Development"),
+    categoryId:
+      typeof row.category_id === "string"
+        ? row.category_id
+        : row.category_id != null
+          ? String(row.category_id)
+          : null,
+    productId:
+      typeof row.product_id === "string"
+        ? row.product_id
+        : row.product_id != null
+          ? String(row.product_id)
+          : null,
     comingSoon,
   };
 }

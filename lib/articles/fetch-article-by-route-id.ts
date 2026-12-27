@@ -1,5 +1,5 @@
 import { hasSupabaseEnvConfigured } from "@/lib/supabase/env";
-import { createPublicServerClient } from "@/lib/supabase/server";
+import { createClient, createPublicServerClient } from "@/lib/supabase/server";
 
 const TABLE_CANDIDATES = ["article", "articles"] as const;
 
@@ -26,4 +26,24 @@ export async function fetchArticleByRouteId(
   }
 
   return null;
+}
+
+export async function fetchBaseArticleSummary(
+  id: number,
+): Promise<{ id: number; title: string } | null> {
+  const supabase = await createClient();
+  const { data } = await supabase
+    .from("article")
+    .select("id, article_name, title")
+    .eq("id", id)
+    .maybeSingle();
+  if (!data) return null;
+  const row = data as Record<string, unknown>;
+  const title =
+    typeof row.title === "string"
+      ? row.title
+      : typeof row.article_name === "string"
+        ? row.article_name
+        : `Article ${id}`;
+  return { id, title };
 }

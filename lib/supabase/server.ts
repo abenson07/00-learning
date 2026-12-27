@@ -2,7 +2,7 @@ import { createServerClient } from "@supabase/ssr";
 import { createClient as createSupabaseClient } from "@supabase/supabase-js";
 import { cookies } from "next/headers";
 
-import { getSupabaseAnonOrPublishableKey, getSupabaseUrl } from "@/lib/supabase/env";
+import { getSupabaseAnonOrPublishableKey, getSupabaseServiceRoleKey, getSupabaseUrl } from "@/lib/supabase/env";
 
 /**
  * Especially important if using Fluid compute: Don't put this client in a
@@ -34,6 +34,19 @@ export async function createClient() {
       },
     },
   );
+}
+
+/**
+ * Service-role client for server-side routes that have no user session (e.g. webhooks).
+ * Bypasses RLS entirely — never expose to the browser or use for user-facing requests.
+ */
+export function createServiceRoleClient() {
+  const url = getSupabaseUrl();
+  const serviceKey = getSupabaseServiceRoleKey();
+  if (!url || !serviceKey) {
+    throw new Error("SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY (or SUPABASE_SECRET_KEY) are required.");
+  }
+  return createSupabaseClient(url, serviceKey);
 }
 
 /**

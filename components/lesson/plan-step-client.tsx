@@ -162,51 +162,81 @@ export function StepMarkCompleteButton({
     setComplete(readStepCompleteFromStorage(lessonId, stepNumber));
   }, [useServerProgress, initialComplete, lessonId, stepNumber]);
 
-  const toggle = React.useCallback(async () => {
-    const next = !complete;
-    if (useServerProgress) {
-      setPending(true);
-      setComplete(next);
-      const result = await setLessonStepComplete({
-        planId,
-        lessonId,
-        stepNumber,
-        complete: next,
-      });
-      if (!result.ok) {
-        setComplete(!next);
+  const applyComplete = React.useCallback(
+    async (next: boolean) => {
+      if (useServerProgress) {
+        setPending(true);
+        setComplete(next);
+        const result = await setLessonStepComplete({
+          planId,
+          lessonId,
+          stepNumber,
+          complete: next,
+        });
+        if (!result.ok) {
+          setComplete(!next);
+          setPending(false);
+          return;
+        }
+        router.refresh();
         setPending(false);
         return;
       }
-      router.refresh();
-      setPending(false);
-      return;
-    }
-    setComplete(next);
-    writeStepCompleteToStorage(lessonId, stepNumber, next);
-  }, [complete, useServerProgress, planId, lessonId, stepNumber, router]);
+      setComplete(next);
+      writeStepCompleteToStorage(lessonId, stepNumber, next);
+    },
+    [useServerProgress, planId, lessonId, stepNumber, router],
+  );
 
   return (
-    <button
-      type="button"
-      onClick={() => void toggle()}
-      disabled={pending}
-      className={cn(
-        "inline-flex items-center gap-2 rounded-lg px-4 py-2.5 font-mono text-sm text-white transition-colors disabled:opacity-60",
-        complete
-          ? "bg-emerald-700 hover:bg-emerald-800"
-          : "bg-zinc-700 hover:bg-zinc-800 dark:bg-zinc-600 dark:hover:bg-zinc-500",
+    <div className="flex flex-wrap items-center gap-3">
+      {complete ? (
+        <div
+          className="inline-flex items-center gap-2 rounded-lg bg-emerald-700 px-4 py-2.5 font-mono text-sm text-white"
+          role="status"
+        >
+          <Image
+            src="/done.svg"
+            alt=""
+            width={16}
+            height={16}
+            className="size-4 shrink-0"
+            aria-hidden
+          />
+          Completed
+        </div>
+      ) : (
+        <button
+          type="button"
+          onClick={() => void applyComplete(true)}
+          disabled={pending}
+          className={cn(
+            "inline-flex items-center gap-2 rounded-lg bg-zinc-700 px-4 py-2.5 font-mono text-sm text-white transition-colors hover:bg-zinc-800 disabled:opacity-60 dark:bg-zinc-600 dark:hover:bg-zinc-500",
+          )}
+        >
+          <Image
+            src="/done.svg"
+            alt=""
+            width={16}
+            height={16}
+            className="size-4 shrink-0"
+            aria-hidden
+          />
+          Mark as complete
+        </button>
       )}
-    >
-      <Image
-        src="/done.svg"
-        alt=""
-        width={16}
-        height={16}
-        className="size-4 shrink-0"
-        aria-hidden
-      />
-      {complete ? "Completed" : "Mark as complete"}
-    </button>
+      {complete ? (
+        <button
+          type="button"
+          onClick={() => void applyComplete(false)}
+          disabled={pending}
+          className={cn(
+            "text-[13px] text-muted-foreground underline underline-offset-4 transition-colors hover:text-foreground disabled:pointer-events-none disabled:opacity-60",
+          )}
+        >
+          Undo
+        </button>
+      ) : null}
+    </div>
   );
 }
