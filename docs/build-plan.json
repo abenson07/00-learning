@@ -1,0 +1,2757 @@
+{
+  "product": "Build School",
+  "repo": "abenson07/00-learning",
+  "baseBranch": "main",
+  "buildBranch": "claude/project-thread-ncgviz",
+  "rules": [
+    "Work through epics in order. One commit per story, message starts with the story id and title, for example '7.3.2 Unlock rules'. Set the story's status to done in the same commit.",
+    "Write the story's tests with it. Every commit passes lint, typecheck, unit tests and build. After a failure, re-run only what failed.",
+    "Tests marked db: run against the hosted test database set by environment variables. Never seed or reset any other database. No local Supabase and no Docker.",
+    "Everything goes on one pull request into main. Do not merge it.",
+    "Precedence: Alex's answers in decisions, then this plan, then the pasted PRD, then the reference files.",
+    "The app is at the repo root. The PRD's web/ paths mean the root.",
+    "Keep the look already in the repo: its colors, cards, sidebar, and light and dark modes.",
+    "Rules are pure functions with no IO. Queries and server actions sit beside them. Time comes only from the Clock.",
+    "Server actions check the signed-in user, the role, the flag and access every time. The browser is never trusted for price, score, state or time.",
+    "Each screen has loading, empty, locked, expired, flag-off and error states where they apply, at 390px and 1440px.",
+    "Do not rewrite Alex's lesson text. Invented content starts with 'Stand-in text'.",
+    "When something is unclear, pick the option that is easy to undo, add it to assumptions here, and carry on."
+  ],
+  "decisions": [
+    {
+      "topic": "AI questions",
+      "decision": "Alex sees question text in admin. The privacy policy says so. No notice in the reader. Never highlights or notes."
+    },
+    {
+      "topic": "Clocks",
+      "decision": "Each course has its own clock, started by the learner. Only courses split from one idea run in order. Alex can set timing per person."
+    },
+    {
+      "topic": "Quiz behaviors",
+      "decision": "Three flags, all off until Alex chooses."
+    },
+    {
+      "topic": "Learn by hand",
+      "decision": "Optional. Steps offer Claude Code, Cursor or terminal."
+    },
+    {
+      "topic": "Changed courses",
+      "decision": "Finished lessons stay finished and are marked as changed."
+    },
+    {
+      "topic": "Repeated Acceptance criteria steps",
+      "decision": "Left in place. Alex edits them in admin."
+    },
+    {
+      "topic": "AI",
+      "decision": "Open models only, through OpenRouter. DeepSeek V4.1 Flash for every job. Backups Qwen4 35B A3B and GLM-5.3 Flash; Kimi K3.1 Pro if courses need too many review rounds. Confirm with Alex at handoff."
+    },
+    {
+      "topic": "Reader cap",
+      "decision": "$0.10 per 5 hours and $0.50 per week, then slowed."
+    },
+    {
+      "topic": "Large ideas",
+      "decision": "Custom pricing tier. The planning chat is a set amount on Alex's side."
+    },
+    {
+      "topic": "Signed out",
+      "decision": "Marketing page with tracks and prices."
+    },
+    {
+      "topic": "Starter project",
+      "decision": "Cloned with git, not a zip."
+    },
+    {
+      "topic": "Screenshots",
+      "decision": "Every finished screen, 1440 by 850 at 2x, kept in the repo."
+    }
+  ],
+  "assumptions": [
+    "Buying several ordinary courses leaves each unstarted, since the answers replace the PRD's queue.",
+    "For custom pricing, Alex sets a price in admin and the learner then pays it.",
+    "When the planning chat reaches its set amount, the AI writes the brief from what it has.",
+    "Slowed reader answers are limited to 10 an hour.",
+    "Learner screens also get phone screenshots, because the PRD asks for them.",
+    "Alex reads questions from the event log. The AI threads themselves stay private to the learner.",
+    "Model prices default to $0.10 in and $0.30 out per million tokens. Public trackers show $0.15 and $0.60 for DeepSeek V4.1 Flash, so check them at handoff. The cost OpenRouter reports is used when present.",
+    "ai_usage_events replaces the PRD's ai_usage_windows table, because there are now two windows and a dollar cost.",
+    "OpenRouter ids for Qwen4 35B A3B and Kimi K3.1 Pro are not confirmed yet."
+  ],
+  "epics": [
+    {
+      "id": "0",
+      "title": "Baseline",
+      "goal": "main builds, tests can run, and every later commit is checked the same way.",
+      "prdSections": "2, assumptions",
+      "features": [
+        {
+          "id": "0.1",
+          "title": "The app builds from a clean checkout",
+          "userStory": "As Alex, I can deploy any commit on this branch.",
+          "acceptanceCriteria": [
+            "npm run build, npm run lint and npm run typecheck exit 0 with no Supabase variables set",
+            "No admin page blocks prerendering"
+          ],
+          "stories": [
+            {
+              "id": "0.1.1",
+              "title": "Fix the failing production build",
+              "build": "Move session and Supabase reads in app/admin/** into async children inside <Suspense> with skeleton fallbacks. Repeat for any other route next build reports. Keep cacheComponents on.",
+              "files": [
+                "app/admin/layout.tsx",
+                "app/admin/**/page.tsx"
+              ],
+              "tests": [
+                "build is the test: next build exits 0 with and without Supabase variables"
+              ],
+              "status": "todo"
+            },
+            {
+              "id": "0.1.2",
+              "title": "Clear lint errors and pin versions",
+              "build": "Fix the 4 lint errors (raw <a> in admin nav, unused Link, two require calls in tailwind.config.ts). Replace \"latest\" for next, @supabase/ssr and @supabase/supabase-js with the versions in package-lock.json. Add a typecheck script.",
+              "files": [
+                "package.json",
+                "tailwind.config.ts",
+                "app/admin/layout.tsx",
+                "components/home/articles-browser.tsx"
+              ],
+              "tests": [
+                "lint and typecheck exit 0"
+              ],
+              "status": "todo"
+            }
+          ]
+        },
+        {
+          "id": "0.2",
+          "title": "Tests run with one command",
+          "userStory": "As the build agent, I can prove each story works before committing it.",
+          "acceptanceCriteria": [
+            "npm test runs unit tests with no network and no keys",
+            "npm run test:db runs against the hosted test database and refuses any other database"
+          ],
+          "stories": [
+            {
+              "id": "0.2.1",
+              "title": "Add Vitest and Testing Library",
+              "build": "vitest config with the @ alias, a node project for lib and a jsdom project for components, shared render helper, one test on lib/tracks/lesson-unlock.ts.",
+              "files": [
+                "vitest.config.ts",
+                "tests/setup.ts",
+                "lib/tracks/lesson-unlock.test.ts"
+              ],
+              "tests": [
+                "existing unlock rule: first lesson open, second locked, second opens when the first is complete"
+              ],
+              "status": "todo"
+            },
+            {
+              "id": "0.2.2",
+              "title": "Add the test database guard and runner",
+              "build": "assertTestDatabase() requires APP_ENV=test and that TEST_SUPABASE_PROJECT_REF matches the ref in the Supabase URL. test:db, seed and scenario scripts all call it first. test:db prints \"skipped, no test database\" when variables are missing.",
+              "files": [
+                "lib/test-db/guard.ts",
+                "vitest.db.config.ts",
+                ".env.example"
+              ],
+              "tests": [
+                "matching ref passes",
+                "different ref throws",
+                "APP_ENV=production throws",
+                "missing variables skip"
+              ],
+              "status": "todo"
+            },
+            {
+              "id": "0.2.3",
+              "title": "Add CI",
+              "build": "GitHub Actions workflow on pull_request: npm ci, then lint, typecheck, test and build as parallel jobs. No database jobs and no secrets.",
+              "files": [
+                ".github/workflows/ci.yml"
+              ],
+              "tests": [
+                "workflow passes on the branch"
+              ],
+              "status": "todo"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "1",
+      "title": "Flags, system variables and time",
+      "goal": "Every feature can be switched per person, every number is a setting, and time can be simulated.",
+      "prdSections": "3",
+      "features": [
+        {
+          "id": "1.1",
+          "title": "Flags resolve the same way everywhere",
+          "userStory": "As Alex, I can turn a feature on or off for everyone or one person.",
+          "acceptanceCriteria": [
+            "Resolution order is the person's unexpired value, then Alex's global default, then the registry default",
+            "An expired personal value is ignored but its row is kept",
+            "A flag whose dependency is off resolves to off",
+            "A flag that is off hides its screens, buttons and jobs, and deletes nothing"
+          ],
+          "stories": [
+            {
+              "id": "1.1.1",
+              "title": "Clock interface",
+              "build": "now() from getClock(). SystemClock, and SimulatedClock which adds a stored offset read from system_config.simulatedClockOffsetMs. The simulated clock is ignored when APP_ENV=production. All later code uses it; add an ESLint rule banning Date.now() and new Date() without arguments outside lib/clock.",
+              "files": [
+                "lib/clock/index.ts",
+                "eslint.config.mjs"
+              ],
+              "tests": [
+                "offset moves now forward",
+                "production ignores the offset"
+              ],
+              "status": "todo"
+            },
+            {
+              "id": "1.1.2",
+              "title": "Flag registry",
+              "build": "Typed registry with key, kind (toggle, variant, entitlement), allowed values, default, description, dependsOn. Include all 20 learner flags (library, readAhead, highlights, notes, highlightAsk, articleChat, listenMode, notebook, changedSinceRead, lessonQuiz, learnerSetup, toolDirections, learnByHand, proficiencies, badges, videoSlots, daysLeft, ideaToPlan, multiCourseBundle, aiThrottle) default on, quizShowAnswer, quizPointToPassage and quizRetryUntilPass default off, abTesting default on, and the patterns course:{slug}, idea:{projectId}, exclusive:{projectId}, ab:{articleId}.",
+              "files": [
+                "lib/flags/registry.ts"
+              ],
+              "tests": [
+                "every dependsOn key exists",
+                "no dependency cycles",
+                "pattern keys parse to kind and id"
+              ],
+              "status": "todo"
+            },
+            {
+              "id": "1.1.3",
+              "title": "Pure flag resolver",
+              "build": "resolveFlag(key, personalRows, defaults, now) with no IO, including dependency checks.",
+              "files": [
+                "lib/flags/resolve.ts"
+              ],
+              "tests": [
+                "personal beats global beats registry",
+                "value expiring exactly now is expired",
+                "null expiry never expires",
+                "dependency off forces off",
+                "unknown key throws"
+              ],
+              "status": "todo"
+            }
+          ]
+        },
+        {
+          "id": "1.2",
+          "title": "Settings live in the database, not in code",
+          "userStory": "As Alex, I can change any number or model without a deploy.",
+          "acceptanceCriteria": [
+            "Every variable in PRD section 3 has a typed entry with a default and validation"
+          ],
+          "stories": [
+            {
+              "id": "1.2.1",
+              "title": "System variable registry",
+              "build": "Typed definitions with zod parsing and defaults: defaultAccessDays 42, manualFlagDefaultDays 42, quizPassPercent 80, abMinReadersPerVersion 30, guidanceCheckEveryDays 7, readerAiModel, ideaIntakeModel, contentModel, courseGenerationModel and questionTypingModel all deepseek/deepseek-v4.1-flash, backupModels list, readerCapUsdPer5Hours 0.10, readerCapUsdPerWeek 0.50, readerAiThrottledPerHour 10, ideaIntakeBudgetUsd 0.05, speechVoice stand-in, bundleDiscountPercent 0, sharedDiscountPercent 0, guidedRequestEmail empty. The dollar caps replace the PRD's readerAiBudget and readerAiWindowHours.",
+              "files": [
+                "lib/config/registry.ts"
+              ],
+              "tests": [
+                "defaults parse",
+                "negative numbers and percents over 100 are rejected",
+                "unknown key throws"
+              ],
+              "status": "todo"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "title": "Schema and privacy rules",
+      "goal": "The database holds everything in PRD section 11 and enforces who can read and write it.",
+      "prdSections": "11",
+      "features": [
+        {
+          "id": "2.1",
+          "title": "A new database can be built from the migrations alone",
+          "userStory": "As Alex, I can point the app at an empty Supabase project and run the files in order.",
+          "acceptanceCriteria": [
+            "Applying every file in supabase/migrations to an empty project succeeds",
+            "Applying the new files to a project that already has the July schema succeeds"
+          ],
+          "stories": [
+            {
+              "id": "2.1.1",
+              "title": "Baseline migration for tables that predate the migrations folder",
+              "build": "create table if not exists for article (from base_schema.json) and lesson_plans (from supabase/seed_lesson_plans.sql), with RLS on, dated before the first existing migration.",
+              "files": [
+                "supabase/migrations/20250401000000_baseline.sql"
+              ],
+              "tests": [
+                "db: running it twice changes nothing"
+              ],
+              "status": "todo"
+            },
+            {
+              "id": "2.1.2",
+              "title": "Flags and configuration tables",
+              "build": "user_flags (unique user_id and key), flag_defaults, system_config, admin_texts, question_types, email_outbox. Admin manages; a learner reads only their own user_flags. An is_admin() security definer function replaces the repeated profile subquery in new policies.",
+              "files": [
+                "supabase/migrations/*_flags_config.sql"
+              ],
+              "tests": [
+                "db: learner cannot insert or update user_flags",
+                "learner cannot read another person's flags"
+              ],
+              "status": "todo"
+            },
+            {
+              "id": "2.1.3",
+              "title": "Levels, courses, purchases and enrollments",
+              "build": "levels; new tracks columns summary, level_id, app_name, kind, owner_user_id, shared, price_cents, ends_live, starter_repo_url, published_version_id; purchases; size_tiers with is_custom. track_enrollments status becomes unstarted, queued, active, completed, lapsed; add started_at, completed_at, source, purchase_id, sequence_group, sequence_position, access_days_override. Existing rows get started_at = enrolled_at.",
+              "files": [
+                "supabase/migrations/*_courses_access.sql"
+              ],
+              "tests": [
+                "db: existing active rows keep their expiry"
+              ],
+              "status": "todo"
+            },
+            {
+              "id": "2.1.4",
+              "title": "Close the enrollment hole",
+              "build": "Drop track_enrollments_insert_own and track_enrollments_update_own. Learners get select only; all writes go through server code with the service role after checking the signed-in user.",
+              "files": [
+                "supabase/migrations/*_enrollment_write_lock.sql"
+              ],
+              "tests": [
+                "db: a learner updating their own expires_at changes 0 rows",
+                "a learner inserting an enrollment is refused"
+              ],
+              "status": "todo"
+            },
+            {
+              "id": "2.1.5",
+              "title": "Setup, proficiencies and progress",
+              "build": "learner_setup, proficiencies, user_proficiencies, skill_lessons, criterion_progress, lesson_completions, products.kind, profiles.display_name and last_seen_at. Add nullable step_id to lesson_step_progress, backfilled from lesson and step number, so reordering steps cannot move ticks. Create a profile on sign-up with a trigger. Copy selected_product_id into learner_setup, then stop using it.",
+              "files": [
+                "supabase/migrations/*_setup_progress.sql"
+              ],
+              "tests": [
+                "db: learner reads only their own rows",
+                "selected product is carried over",
+                "sign-up creates a learner profile, never an admin"
+              ],
+              "status": "todo"
+            },
+            {
+              "id": "2.1.6",
+              "title": "Article and lesson versions",
+              "build": "article_versions, lesson_plan_versions (each with a unique number per parent), article_reads, audio_clips, article columns body_md, summary, current_version_id, proficiency_slugs, slug. lesson_version_seen (user_id, track_id, lesson_id, version_id) for the changed marker on finished lessons.",
+              "files": [
+                "supabase/migrations/*_versions.sql"
+              ],
+              "tests": [
+                "db: two versions with the same number for one article are refused"
+              ],
+              "status": "todo"
+            },
+            {
+              "id": "2.1.7",
+              "title": "Quizzes",
+              "build": "quizzes, quiz_questions, quiz_attempts. No learner read policy on quiz_questions, because the row holds the correct answer; the server strips it.",
+              "files": [
+                "supabase/migrations/*_quizzes.sql"
+              ],
+              "tests": [
+                "db: learner selecting quiz_questions gets 0 rows",
+                "learner reads only their own attempts"
+              ],
+              "status": "todo"
+            },
+            {
+              "id": "2.1.8",
+              "title": "Reader tables",
+              "build": "highlights, notes, ai_threads, ai_messages, ai_usage_events (user, purpose, model, tokens, cost in micro-dollars, at), reader_events, listen_positions. Highlights and notes have no admin policy. Admin reads question text from the ask_sent and chat_sent reader events only.",
+              "files": [
+                "supabase/migrations/*_reader.sql"
+              ],
+              "tests": [
+                "db: admin selecting highlights, notes, ai_threads or ai_messages gets 0 rows",
+                "admin can read reader_events",
+                "learner cannot read another learner's rows"
+              ],
+              "status": "todo"
+            },
+            {
+              "id": "2.1.9",
+              "title": "Review, A/B, guide and video tables",
+              "build": "review_comments, ab_tests, guides, guide_snapshots, video_slots; content_batches source, level_id, idea_project_id, round; content_batch_items types quiz, summary and audio, lifecycle state, version link; content_queue_items.guide_id.",
+              "files": [
+                "supabase/migrations/*_review_guides.sql"
+              ],
+              "tests": [
+                "db: learner gets 0 rows from each table",
+                "existing batch items map to a lifecycle state"
+              ],
+              "status": "todo"
+            },
+            {
+              "id": "2.1.10",
+              "title": "Idea tables",
+              "build": "idea_projects (states in PRD section 8 plus awaiting_quote), idea_messages, idea_courses, quoted_price_cents and quoted_course_count for custom pricing.",
+              "files": [
+                "supabase/migrations/*_ideas.sql"
+              ],
+              "tests": [
+                "db: owner and admin read a project, another learner does not"
+              ],
+              "status": "todo"
+            },
+            {
+              "id": "2.1.11",
+              "title": "Lock down content reads and allow admin publishing",
+              "build": "Remove public select on lesson_plans, article bodies and versions; the server returns content after checking locks. Add admin write policies on lesson_plans, article and tracks insert. This fixes lesson publishing, which today updates 0 rows without an error.",
+              "files": [
+                "supabase/migrations/*_content_policies.sql"
+              ],
+              "tests": [
+                "db: signed-out select on lesson_plans gets 0 rows",
+                "admin update of lesson_plans changes 1 row",
+                "learner update changes 0 rows"
+              ],
+              "status": "todo"
+            },
+            {
+              "id": "2.1.12",
+              "title": "Private storage buckets",
+              "build": "audio, badges and guide-screenshots buckets, private, admin write, served by signed URL.",
+              "files": [
+                "supabase/migrations/*_storage.sql"
+              ],
+              "tests": [
+                "db: learner upload is refused"
+              ],
+              "status": "todo"
+            }
+          ]
+        },
+        {
+          "id": "2.2",
+          "title": "Code reads flags and settings through one path",
+          "userStory": "As the build agent, I never query flag tables directly from a screen.",
+          "acceptanceCriteria": [
+            "useFlag and getFlag give the same answer for the same person and time"
+          ],
+          "stories": [
+            {
+              "id": "2.2.1",
+              "title": "Row types and data access helpers",
+              "build": "Hand-written types beside queries. userClient() for reads under RLS, serviceClient() for guarded writes, marked server-only. Update helpers throw when 0 rows change.",
+              "files": [
+                "lib/db/*.ts"
+              ],
+              "tests": [
+                "zero-row update throws",
+                "importing the service client in a client component fails the build"
+              ],
+              "status": "todo"
+            },
+            {
+              "id": "2.2.2",
+              "title": "getFlag, getFlags, useFlag and getConfig",
+              "build": "Server functions load rows once per request and call the resolver. FlagProvider passes resolved values to client components. Falls back to registry defaults when Supabase is not configured.",
+              "files": [
+                "lib/flags/server.ts",
+                "lib/flags/provider.tsx",
+                "lib/config/server.ts"
+              ],
+              "tests": [
+                "server and provider agree",
+                "missing configuration uses defaults"
+              ],
+              "status": "todo"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "title": "Service interfaces and fakes",
+      "goal": "The app runs with no keys, and the real AI connection switches on by adding one.",
+      "prdSections": "2",
+      "features": [
+        {
+          "id": "3.1",
+          "title": "Every outside service has a fake",
+          "userStory": "As Alex, I can review everything without accounts at other services.",
+          "acceptanceCriteria": [
+            "With no keys set, every service resolves to its fake",
+            "Fakes are never used silently in production: admin System shows which implementation is active"
+          ],
+          "stories": [
+            {
+              "id": "3.1.1",
+              "title": "AIService contract and fake",
+              "build": "Methods answerQuestion, chat, sizeIdea, intakeTurn, draftContent, generateCourse, typeQuestion. Each returns output, model, token counts and cost. The fake gives fixed answers keyed to fixture articles, including one out-of-scope refusal.",
+              "files": [
+                "lib/services/ai/types.ts",
+                "lib/services/ai/fake.ts"
+              ],
+              "tests": [
+                "same input gives the same answer",
+                "out-of-scope fixture is refused",
+                "token counts are above zero"
+              ],
+              "status": "todo"
+            },
+            {
+              "id": "3.1.2",
+              "title": "OpenRouter client",
+              "build": "fetch client for the chat completions endpoint: model from settings, streaming for reader answers, JSON output with zod validation and one repair retry, timeout, retry on 429 and 5xx, then the backup models in order. Key from OPENROUTER_API_KEY, server only. Remove @anthropic-ai/sdk.",
+              "files": [
+                "lib/services/ai/openrouter.ts",
+                "package.json"
+              ],
+              "tests": [
+                "request body has the configured model",
+                "429 retries then uses the backup",
+                "invalid JSON is repaired once then fails clearly",
+                "key never appears in errors"
+              ],
+              "status": "todo"
+            },
+            {
+              "id": "3.1.3",
+              "title": "Move batch generation onto AIService",
+              "build": "Replace the Anthropic call in generate-batch.ts and keep its behavior.",
+              "files": [
+                "lib/content-gen/generate-batch.ts"
+              ],
+              "tests": [
+                "fake returns lessons and articles in order",
+                "malformed output marks the batch failed"
+              ],
+              "status": "todo"
+            },
+            {
+              "id": "3.1.4",
+              "title": "AI cost recording",
+              "build": "Record every call in ai_usage_events with purpose and cost. Use the cost the provider reports, otherwise tokens times the price table in settings.",
+              "files": [
+                "lib/services/ai/usage.ts"
+              ],
+              "tests": [
+                "provider cost wins",
+                "fallback math is right for a known example",
+                "unknown model records null cost and flags it"
+              ],
+              "status": "todo"
+            },
+            {
+              "id": "3.1.5",
+              "title": "SpeechService and fake",
+              "build": "One clip per block, silent placeholder audio, length from word count at 150 words a minute.",
+              "files": [
+                "lib/services/speech/*"
+              ],
+              "tests": [
+                "75 words gives 30 seconds",
+                "empty block gives no clip"
+              ],
+              "status": "todo"
+            },
+            {
+              "id": "3.1.6",
+              "title": "PaymentService and fake",
+              "build": "checkout(items) succeeds at $0 with a receipt id. It refuses a total above $0, so nothing can be sold by accident through the fake.",
+              "files": [
+                "lib/services/payment/*"
+              ],
+              "tests": [
+                "$0 returns a receipt",
+                "above $0 is refused",
+                "same idempotency key returns the same receipt"
+              ],
+              "status": "todo"
+            },
+            {
+              "id": "3.1.7",
+              "title": "EmailService and fake",
+              "build": "Writes to email_outbox and the server log.",
+              "files": [
+                "lib/services/email/*"
+              ],
+              "tests": [
+                "one send writes one row"
+              ],
+              "status": "todo"
+            },
+            {
+              "id": "3.1.8",
+              "title": "GuidanceChecker, fake and real",
+              "build": "Fake reads fixture snapshots. Real fetches the page, extracts main text, normalizes spacing and dates, hashes it. Only fetches https addresses saved on a guide.",
+              "files": [
+                "lib/services/guidance/*"
+              ],
+              "tests": [
+                "date-only change gives the same hash",
+                "text change gives a new hash",
+                "http and private addresses are refused"
+              ],
+              "status": "todo"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "title": "Seed data and scenarios",
+      "goal": "One command fills the test database with a believable product.",
+      "prdSections": "12",
+      "features": [
+        {
+          "id": "4.1",
+          "title": "Seeded content covers every feature",
+          "userStory": "As Alex, I can open the app and see a full course.",
+          "acceptanceCriteria": [
+            "Running the seed twice gives the same data",
+            "Every invented article, question and summary starts with \"Stand-in text\""
+          ],
+          "stories": [
+            {
+              "id": "4.1.1",
+              "title": "Course file with stable ids",
+              "build": "Convert lessons-01-07.json into the seed for the Movie App at level 1: 7 lessons, 39 steps. Add step ids, a stand-in summary per lesson and criterion ids from acceptance_criteria. Do not change Alex's wording and do not remove the repeated \"Acceptance criteria\" steps.",
+              "files": [
+                "supabase/seed/content/movie-app.ts",
+                "scripts/seed.ts"
+              ],
+              "tests": [
+                "7 lessons and 39 steps",
+                "ids are unique",
+                "original text fields are unchanged"
+              ],
+              "status": "todo"
+            },
+            {
+              "id": "4.1.2",
+              "title": "Tool directions",
+              "build": "Default directions on every step. Entries for Claude Code, Cursor and Terminal on several steps. Where a step's text gives Cursor directions, copy them into the Cursor slot and leave the original in place.",
+              "files": [
+                "supabase/seed/content/directions.ts"
+              ],
+              "tests": [
+                "every step has a default",
+                "at least 3 steps have all three"
+              ],
+              "status": "todo"
+            },
+            {
+              "id": "4.1.3",
+              "title": "Stand-in articles",
+              "build": "All 46 referenced articles with title, the lesson's reason line and three or four stand-in paragraphs. Titles for the 22 with none come from the article id, marked stand-in. Two have product blocks for Supabase and one other platform, one has a derivative. Load the 3 seed articles from a957843^:supabase/seed.sql, with both Postgres versions, and the 5 prototype lessons from coding-learning-platform server/seeds/001_core_content.js, as Markdown.",
+              "files": [
+                "supabase/seed/content/articles.ts"
+              ],
+              "tests": [
+                "every article id used by a lesson resolves",
+                "stand-in bodies start with the label",
+                "Postgres article has two versions and a change summary"
+              ],
+              "status": "todo"
+            },
+            {
+              "id": "4.1.4",
+              "title": "Quizzes, audio, proficiencies and lists",
+              "build": "Three to five questions per lesson with explanation and passage link; clips for published articles; the 13 starter badges tied to the lessons in PRD section 12; both levels; coding tools, platforms, question types, two size tiers plus a custom pricing tier, stand-in templates and admin texts, the Supabase guide, video slots. One stand-in lesson for the Git skill, so learn by hand can be seen.",
+              "files": [
+                "supabase/seed/content/*.ts"
+              ],
+              "tests": [
+                "every passage link points at a real block",
+                "every badge maps to a lesson except First Pull Request"
+              ],
+              "status": "todo"
+            }
+          ]
+        },
+        {
+          "id": "4.2",
+          "title": "Seeded learners cover every state",
+          "userStory": "As Alex, admin screens have something real to show.",
+          "acceptanceCriteria": [
+            "About 40 learners exist, in every state listed in PRD section 12"
+          ],
+          "stories": [
+            {
+              "id": "4.2.1",
+              "title": "Seed learners",
+              "build": "Create auth users through the admin API with example.com addresses and a password from an environment variable. Cover new, lessons 1 to 7, completed, lapsed, 3 days left, unstarted, two courses with offset clocks, an idea sequence with the second queued, over the AI cap, and manual flags expiring tomorrow and never.",
+              "files": [
+                "supabase/seed/learners.ts"
+              ],
+              "tests": [
+                "every required state has at least one learner",
+                "running twice adds none"
+              ],
+              "status": "todo"
+            },
+            {
+              "id": "4.2.2",
+              "title": "Seed reader activity and ideas",
+              "build": "Highlights, notes, threads and events, with one article past abMinReadersPerVersion per version and one below. Idea projects in every state, one guided with an outbox email, one shared, one not shared, one awaiting a custom price.",
+              "files": [
+                "supabase/seed/activity.ts",
+                "supabase/seed/ideas.ts"
+              ],
+              "tests": [
+                "A/B counts land on the right side of the threshold",
+                "every project state is present"
+              ],
+              "status": "todo"
+            },
+            {
+              "id": "4.2.3",
+              "title": "Scenario scripts and clock control",
+              "build": "npm run scenario <name>: lapse, guide-change, publish-update, throttle, idea-ready, ab-sample. npm run clock -- +7d. All use the test database guard.",
+              "files": [
+                "scripts/scenario.ts",
+                "scripts/clock.ts",
+                "supabase/scenarios/*"
+              ],
+              "tests": [
+                "each scenario reaches its end state from a fresh seed",
+                "clock refuses to run in production"
+              ],
+              "status": "todo"
+            },
+            {
+              "id": "4.2.4",
+              "title": "Apply migrations over HTTPS",
+              "build": "scripts/db-push.ts applies pending migration files to the test project through the Supabase Management API and records them, because the build environment cannot open a Postgres connection. Alex still runs migrations on any live project himself.",
+              "files": [
+                "scripts/db-push.ts"
+              ],
+              "tests": [
+                "already applied files are skipped",
+                "a failed file stops the run",
+                "a non-test project is refused"
+              ],
+              "status": "todo"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "title": "Public site, courses, buying and access",
+      "goal": "A visitor can find a course, buy it at $0, start it when ready, and lose or regain access without losing work.",
+      "prdSections": "4, 10",
+      "features": [
+        {
+          "id": "5.1",
+          "title": "Signed-out visitors see Build School",
+          "userStory": "As a visitor, I can understand the product and see tracks and prices before signing up.",
+          "acceptanceCriteria": [
+            "Signed out, / shows the marketing page; every learner page redirects to sign-in and returns afterwards",
+            "The privacy policy says Alex can read questions learners ask the AI, and that highlights and notes are never shown to him",
+            "No notice about this appears in the reader"
+          ],
+          "stories": [
+            {
+              "id": "5.1.1",
+              "title": "Rename the product to Build School",
+              "build": "Page metadata, header, auth pages, README and share image. Replace the starter-kit README with how to run, seed and test.",
+              "files": [
+                "app/layout.tsx",
+                "components/layout/**",
+                "README.md"
+              ],
+              "tests": [
+                "metadata title is Build School"
+              ],
+              "status": "todo"
+            },
+            {
+              "id": "5.1.2",
+              "title": "Marketing page",
+              "build": "Signed-out / shows headline, how it works, levels, published courses with prices, idea to plan and sign up. Use \"Crit to Commit\" and \"Designer's Dev School\" as section lines. Follow the current look. Other copy is marked stand-in in the source for Alex to edit.",
+              "files": [
+                "app/(public)/page.tsx",
+                "components/marketing/*"
+              ],
+              "tests": [
+                "lists published courses only",
+                "flag ideaToPlan off hides that section",
+                "signed-in visitor gets the dashboard"
+              ],
+              "status": "todo"
+            },
+            {
+              "id": "5.1.3",
+              "title": "Privacy policy page",
+              "build": "/privacy, linked from the footer and sign-up. Plain description of stored data, AI question visibility, the outside AI provider, and private highlights and notes. Marked as a draft for Alex to review.",
+              "files": [
+                "app/(public)/privacy/page.tsx"
+              ],
+              "tests": [
+                "page contains the question-visibility statement"
+              ],
+              "status": "todo"
+            },
+            {
+              "id": "5.1.4",
+              "title": "Route protection and old addresses",
+              "build": "Central list of public routes. /login and /signup lead to the existing auth pages. Redirect /tracks/* to /courses/* and /lessons/* and /lesson-plan to the course, so the ungated lesson pages are gone. Return paths accept only local addresses.",
+              "files": [
+                "proxy.ts",
+                "lib/auth/routes.ts",
+                "next.config.ts"
+              ],
+              "tests": [
+                "private route redirects with a return path",
+                "external return path is ignored",
+                "/lessons/lesson-03 no longer opens unlocked"
+              ],
+              "status": "todo"
+            }
+          ]
+        },
+        {
+          "id": "5.2",
+          "title": "A course can be found and bought",
+          "userStory": "As a learner, I can choose a course and buy it.",
+          "acceptanceCriteria": [
+            "Only published courses show; a level with none says \"No course for this level yet\"",
+            "Buying writes one purchase, one enrollment and the course flag, all or nothing"
+          ],
+          "stories": [
+            {
+              "id": "5.2.1",
+              "title": "Course and level queries",
+              "build": "Typed reads for levels and courses, replacing fetch-tracks. Locked lessons return title and summary only.",
+              "files": [
+                "lib/courses/queries.ts"
+              ],
+              "tests": [
+                "unpublished course hidden from learners",
+                "locked lesson payload has no steps"
+              ],
+              "status": "todo"
+            },
+            {
+              "id": "5.2.2",
+              "title": "Catalog and course page",
+              "build": "/courses grouped by level; /courses/{slug} with summary, level, access length, price, \"This course ends with your app live\" when set, lessons with lock state, and Buy, Start or Buy again.",
+              "files": [
+                "app/courses/**"
+              ],
+              "tests": [
+                "button matches each enrollment state",
+                "lifetime course shows no access length"
+              ],
+              "status": "todo"
+            },
+            {
+              "id": "5.2.3",
+              "title": "Checkout",
+              "build": "/checkout with items, $0 and Confirm. A database function writes purchase, enrollment and flag together. Prices come from the server, never the form. Repeat submits return the first receipt.",
+              "files": [
+                "app/checkout/*",
+                "lib/access/purchase.ts",
+                "supabase/migrations/*_purchase_fn.sql"
+              ],
+              "tests": [
+                "double submit makes one purchase",
+                "tampered price is ignored",
+                "failure leaves no partial rows"
+              ],
+              "status": "todo"
+            },
+            {
+              "id": "5.2.4",
+              "title": "Several courses at once",
+              "build": "With multiCourseBundle on, pick several and apply bundleDiscountPercent. Each starts as unstarted and independent.",
+              "files": [
+                "lib/access/bundle.ts",
+                "app/checkout/*"
+              ],
+              "tests": [
+                "discount rounds to whole cents",
+                "flag off allows one course",
+                "all bought courses are unstarted"
+              ],
+              "status": "todo"
+            }
+          ]
+        },
+        {
+          "id": "5.3",
+          "title": "Each course has its own clock",
+          "userStory": "As a learner, my time starts when I start the course, not when I buy it.",
+          "acceptanceCriteria": [
+            "Two courses started two weeks apart expire two weeks apart",
+            "An unstarted course never expires",
+            "Only courses split from one idea must be done in order"
+          ],
+          "stories": [
+            {
+              "id": "5.3.1",
+              "title": "Access rules",
+              "build": "Pure state machine: unstarted to active on start; queued to unstarted when the previous course in its sequence is completed; active to completed or lapsed; completed to lapsed at expiry; lapsed to active on buying again. Expiry is started_at plus access_days_override, or the course length, or lifetime.",
+              "files": [
+                "lib/access/rules.ts"
+              ],
+              "tests": [
+                "every allowed and refused transition",
+                "expiry exactly now is lapsed",
+                "override beats course length",
+                "null length never lapses"
+              ],
+              "status": "todo"
+            },
+            {
+              "id": "5.3.2",
+              "title": "Start a course",
+              "build": "Server action that sets started_at and expires_at, and gives the course flag the same expiry. The course page explains the clock before the learner confirms. This replaces the PRD's clock start at purchase and removes the queue for ordinary bundles.",
+              "files": [
+                "lib/access/start.ts",
+                "components/courses/start-dialog.tsx"
+              ],
+              "tests": [
+                "starting twice keeps the first date",
+                "queued course refuses with the reason",
+                "flag expiry matches the enrollment"
+              ],
+              "status": "todo"
+            },
+            {
+              "id": "5.3.3",
+              "title": "Lapse and buy again",
+              "build": "Check on each visit and in a daily job. Expired notice: \"Your access ended on {date}. Your progress is saved.\" Buying again gives a fresh window and keeps all work.",
+              "files": [
+                "lib/access/lapse.ts",
+                "app/api/jobs/access/route.ts",
+                "components/courses/expired-notice.tsx"
+              ],
+              "tests": [
+                "lapse then buy again keeps ticks, notes and quiz results",
+                "job is safe to run twice",
+                "job without the secret returns 401"
+              ],
+              "status": "todo"
+            },
+            {
+              "id": "5.3.4",
+              "title": "Manual access",
+              "build": "Turning course:{slug} on for a learner writes an enrollment with source manual and no purchase. Turning it off ends access and keeps progress.",
+              "files": [
+                "lib/access/manual.ts"
+              ],
+              "tests": [
+                "no purchase row is written",
+                "default expiry is manualFlagDefaultDays",
+                "never expires works"
+              ],
+              "status": "todo"
+            },
+            {
+              "id": "5.3.5",
+              "title": "Days left",
+              "build": "Sidebar shows days left for the current course, calm in tone. Lifetime and unstarted show nothing.",
+              "files": [
+                "components/layout/days-left.tsx",
+                "lib/access/days-left.ts"
+              ],
+              "tests": [
+                "partial day rounds up",
+                "last day reads \"1 day left\"",
+                "flag off hides it"
+              ],
+              "status": "todo"
+            }
+          ]
+        },
+        {
+          "id": "5.4",
+          "title": "Starting the project is one command",
+          "userStory": "As a learner, I clone the starter project instead of downloading a file.",
+          "acceptanceCriteria": [
+            "The course page and lesson 1 show a copyable git clone command when a starter address is set"
+          ],
+          "stories": [
+            {
+              "id": "5.4.1",
+              "title": "Starter clone block",
+              "build": "starter_repo_url per course, https GitHub addresses only. Shows clone and cd commands with copy. Hidden when empty. Replaces the PRD's zip.",
+              "files": [
+                "components/courses/starter-clone.tsx",
+                "lib/courses/starter.ts"
+              ],
+              "tests": [
+                "command built from the address",
+                "shell characters in the address are refused",
+                "empty address hides the block"
+              ],
+              "status": "todo"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "6",
+      "title": "Setup, settings and profile",
+      "goal": "The app knows which tools a learner uses and shows what they have earned.",
+      "prdSections": "4",
+      "features": [
+        {
+          "id": "6.1",
+          "title": "A learner tells us what they use",
+          "userStory": "As a learner, I can pick my level, tools, platforms and skills, and change them later.",
+          "acceptanceCriteria": [
+            "Shown once after sign-up, can be skipped, editable in Settings",
+            "Several tools can be picked, plus Other with a name"
+          ],
+          "stories": [
+            {
+              "id": "6.1.1",
+              "title": "Setup data and validation",
+              "build": "Read and save learner_setup with validation that ids exist and are of the right kind.",
+              "files": [
+                "lib/setup/*"
+              ],
+              "tests": [
+                "platform id in coding tools is refused",
+                "Other needs a name",
+                "skipping sets completed_at"
+              ],
+              "status": "todo"
+            },
+            {
+              "id": "6.1.2",
+              "title": "Setup screen",
+              "build": "/setup in short steps that work at 390px. Hides skills when learnByHand is off.",
+              "files": [
+                "app/setup/*",
+                "components/setup/*"
+              ],
+              "tests": [
+                "new learner is sent here once",
+                "skip goes to the dashboard",
+                "flag off skips the screen"
+              ],
+              "status": "todo"
+            },
+            {
+              "id": "6.1.3",
+              "title": "Settings",
+              "build": "/settings with setup, display name, email and sign out.",
+              "files": [
+                "app/settings/*"
+              ],
+              "tests": [
+                "saving updates directions on the next lesson view"
+              ],
+              "status": "todo"
+            }
+          ]
+        },
+        {
+          "id": "6.2",
+          "title": "Finished lessons earn proficiencies",
+          "userStory": "As a designer, I can see what I can now do.",
+          "acceptanceCriteria": [
+            "Completing a lesson grants its proficiencies once",
+            "Held proficiencies turn matching read-first articles into optional refreshers"
+          ],
+          "stories": [
+            {
+              "id": "6.2.1",
+              "title": "Proficiency rules",
+              "build": "Grant on completion, and isRefresher(article, held).",
+              "files": [
+                "lib/proficiencies/*"
+              ],
+              "tests": [
+                "completing twice grants once",
+                "flag off grants nothing visible",
+                "refresher only for held slugs"
+              ],
+              "status": "todo"
+            },
+            {
+              "id": "6.2.2",
+              "title": "Profile and badges",
+              "build": "/profile with proficiencies, badges and courses with their state. A placeholder badge drawing when no image is set.",
+              "files": [
+                "app/profile/*"
+              ],
+              "tests": [
+                "badges off shows names only",
+                "empty state shows for a new learner"
+              ],
+              "status": "todo"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "7",
+      "title": "The lesson page",
+      "goal": "A learner reads, builds, checks their own work and moves on.",
+      "prdSections": "5, 7",
+      "features": [
+        {
+          "id": "7.1",
+          "title": "A lesson shows everything in order",
+          "userStory": "As a learner, I work from top to bottom without leaving the page.",
+          "acceptanceCriteria": [
+            "Order is header, read first, steps, acceptance criteria, quiz, complete",
+            "Desktop shows steps with the reader beside them; phone opens the reader full screen"
+          ],
+          "stories": [
+            {
+              "id": "7.1.1",
+              "title": "Lesson data loader",
+              "build": "One server loader that checks enrollment and lock state, then returns the published lesson, progress, setup and flags. Locked lessons return title and summary only.",
+              "files": [
+                "lib/lessons/load-lesson.ts"
+              ],
+              "tests": [
+                "locked lesson returns no steps",
+                "lapsed returns the notice",
+                "draft content never appears"
+              ],
+              "status": "todo"
+            },
+            {
+              "id": "7.1.2",
+              "title": "Lesson page layout",
+              "build": "Rebuild /courses/{slug}/lessons/{lessonId} from the existing LessonContent, keeping its look. Responsive two-column layout and lesson sidebar.",
+              "files": [
+                "app/courses/[slug]/lessons/**",
+                "components/lesson/*"
+              ],
+              "tests": [
+                "sections render in order",
+                "video slot shows only when set and flagged on"
+              ],
+              "status": "todo"
+            },
+            {
+              "id": "7.1.3",
+              "title": "Read first",
+              "build": "Reading cards with read state, Updated and Optional refresher marks.",
+              "files": [
+                "components/lesson/read-first.tsx"
+              ],
+              "tests": [
+                "refresher mark follows held proficiencies",
+                "flag off removes marks"
+              ],
+              "status": "todo"
+            },
+            {
+              "id": "7.1.4",
+              "title": "Step ticks by step id",
+              "build": "Save ticks with step_id through the server after checking access. Ticks show progress and never gate.",
+              "files": [
+                "lib/lessons/step-progress.ts",
+                "components/lesson/plan-step-client.tsx"
+              ],
+              "tests": [
+                "reordering steps keeps ticks",
+                "ticks do not unlock",
+                "locked lesson refuses a tick"
+              ],
+              "status": "todo"
+            }
+          ]
+        },
+        {
+          "id": "7.2",
+          "title": "Directions match the learner's way of working",
+          "userStory": "As a learner, I choose Claude Code, Cursor or the terminal for a step.",
+          "acceptanceCriteria": [
+            "The shared prompt and commands show once; only the directions change",
+            "Learning by hand is always optional and never blocks the next lesson"
+          ],
+          "stories": [
+            {
+              "id": "7.2.1",
+              "title": "Choose directions",
+              "build": "Pure function: options from the learner's tools plus terminal where terminal_way exists, falling back to default. First pick is the remembered choice, then terminal for a chosen skill, then the first tool in setup.",
+              "files": [
+                "lib/lessons/directions.ts"
+              ],
+              "tests": [
+                "no entry uses default",
+                "remembered choice wins",
+                "learnByHand off removes terminal",
+                "toolDirections off shows default only"
+              ],
+              "status": "todo"
+            },
+            {
+              "id": "7.2.2",
+              "title": "Direction switcher",
+              "build": "Tabs on the step, remembered per course.",
+              "files": [
+                "components/lesson/direction-tabs.tsx"
+              ],
+              "tests": [
+                "keyboard and screen reader use",
+                "one option shows no tabs"
+              ],
+              "status": "todo"
+            }
+          ]
+        },
+        {
+          "id": "7.3",
+          "title": "Finishing a lesson opens the next",
+          "userStory": "As a learner, I decide whether my work meets the bar, then move on.",
+          "acceptanceCriteria": [
+            "The next lesson opens when every criterion is ticked and the quiz is passed; with lessonQuiz off, criteria alone",
+            "A changed course never re-locks a finished lesson"
+          ],
+          "stories": [
+            {
+              "id": "7.3.1",
+              "title": "Acceptance criteria",
+              "build": "Replace localStorage with criterion_progress. A report_back criterion needs text before its tick enables, and the text is saved.",
+              "files": [
+                "components/lesson/acceptance-criteria-list.tsx",
+                "lib/lessons/criteria.ts"
+              ],
+              "tests": [
+                "blank report keeps the tick off",
+                "unticking works before completion",
+                "whitespace is not a report"
+              ],
+              "status": "todo"
+            },
+            {
+              "id": "7.3.2",
+              "title": "Unlock rules",
+              "build": "Replace lesson-unlock with rules from lesson_completions. Learn-by-hand lessons are ignored for unlocking.",
+              "files": [
+                "lib/lessons/unlock.ts"
+              ],
+              "tests": [
+                "lesson 1 open on start",
+                "criteria without quiz stays locked",
+                "lessonQuiz off",
+                "new criterion on a finished lesson leaves it finished",
+                "optional lesson never blocks"
+              ],
+              "status": "todo"
+            },
+            {
+              "id": "7.3.3",
+              "title": "Complete a lesson",
+              "build": "Records completion, grants proficiencies, completes the enrollment after the last lesson and shows Next lesson.",
+              "files": [
+                "lib/lessons/complete.ts"
+              ],
+              "tests": [
+                "completing twice is safe",
+                "last lesson completes the course",
+                "next course in an idea sequence leaves the queue"
+              ],
+              "status": "todo"
+            },
+            {
+              "id": "7.3.4",
+              "title": "Changed since you finished",
+              "build": "A finished lesson shows a Changed mark when a newer version is published, until it is opened.",
+              "files": [
+                "lib/lessons/changed.ts"
+              ],
+              "tests": [
+                "older seen version shows the mark",
+                "opening clears it",
+                "progress is untouched"
+              ],
+              "status": "todo"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "8",
+      "title": "Lesson quiz",
+      "goal": "A short quiz checks understanding, with three wrong-answer behaviors to test.",
+      "prdSections": "5",
+      "features": [
+        {
+          "id": "8.1",
+          "title": "Quizzes are scored fairly",
+          "userStory": "As a learner, I need 80% to pass and can try again.",
+          "acceptanceCriteria": [
+            "Correct answers never reach the browser before the learner answers",
+            "Every attempt is saved"
+          ],
+          "stories": [
+            {
+              "id": "8.1.1",
+              "title": "Scoring rules",
+              "build": "Percent correct on first answers, pass at quizPassPercent. With retry on, passes once every question is right, and the first score is still recorded.",
+              "files": [
+                "lib/quiz/score.ts"
+              ],
+              "tests": [
+                "4 of 5 passes at 80",
+                "3 of 4 fails",
+                "pass mark change applies",
+                "retry passes with a low first score",
+                "empty quiz cannot pass"
+              ],
+              "status": "todo"
+            },
+            {
+              "id": "8.1.2",
+              "title": "Attempt actions",
+              "build": "Start, answer and finish on the server. One answer is checked at a time, first answers are locked in.",
+              "files": [
+                "lib/quiz/actions.ts"
+              ],
+              "tests": [
+                "changing a first answer does not change the first score",
+                "another learner's attempt is refused",
+                "answer payload hides the correct choice when quizShowAnswer is off"
+              ],
+              "status": "todo"
+            },
+            {
+              "id": "8.1.3",
+              "title": "Quiz sheet",
+              "build": "Panel on desktop, bottom sheet on phone, with score, missed questions and retake.",
+              "files": [
+                "components/quiz/*"
+              ],
+              "tests": [
+                "all flags off shows score, missed list and retake",
+                "resumes an unfinished attempt"
+              ],
+              "status": "todo"
+            }
+          ]
+        },
+        {
+          "id": "8.2",
+          "title": "Wrong-answer behaviors can be tested",
+          "userStory": "As Alex, I can switch each behavior on for anyone.",
+          "acceptanceCriteria": [
+            "All eight combinations work, in the order passage link, answer, retry",
+            "All three are off until Alex chooses"
+          ],
+          "stories": [
+            {
+              "id": "8.2.1",
+              "title": "Behavior rules and views",
+              "build": "wrongAnswerSteps(flags) plus the three views. The passage link opens the reader at the block, highlighted.",
+              "files": [
+                "lib/quiz/behaviors.ts",
+                "components/quiz/wrong-answer.tsx"
+              ],
+              "tests": [
+                "all eight combinations in order",
+                "missing passage hides the link instead of failing"
+              ],
+              "status": "todo"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "9",
+      "title": "The reader",
+      "goal": "A textbook inside the lesson: read, listen, mark, ask.",
+      "prdSections": "6",
+      "features": [
+        {
+          "id": "9.1",
+          "title": "Articles render as stable blocks",
+          "userStory": "As a learner, my marks survive when an article is edited.",
+          "acceptanceCriteria": [
+            "One reader component serves lessons, library and My notes"
+          ],
+          "stories": [
+            {
+              "id": "9.1.1",
+              "title": "Markdown to blocks",
+              "build": "Parse into paragraph, heading, list item, code and image blocks. Sanitize; no raw HTML except product comments.",
+              "files": [
+                "lib/reader/blocks.ts"
+              ],
+              "tests": [
+                "each block type",
+                "script tags are removed",
+                "product blocks stay together"
+              ],
+              "status": "todo"
+            },
+            {
+              "id": "9.1.2",
+              "title": "Carry block ids between versions",
+              "build": "Keep an id for unchanged or nearly unchanged text (similarity 0.8 or more), give new ids otherwise.",
+              "files": [
+                "lib/reader/block-ids.ts"
+              ],
+              "tests": [
+                "typo fix keeps the id",
+                "rewrite gets a new id",
+                "reordering keeps ids",
+                "duplicate paragraphs get different ids"
+              ],
+              "status": "todo"
+            },
+            {
+              "id": "9.1.3",
+              "title": "Convert stored HTML to Markdown",
+              "build": "One-time script from article_content to body_md and version 1. Keeps product comments. Dry run by default.",
+              "files": [
+                "scripts/convert-articles.ts"
+              ],
+              "tests": [
+                "headings, lists, links and code survive",
+                "second run changes nothing"
+              ],
+              "status": "todo"
+            },
+            {
+              "id": "9.1.4",
+              "title": "Reader shell",
+              "build": "Panel, full screen and full page modes, with I've read it, product blocks and the derivative line. Loads through a server check of article access.",
+              "files": [
+                "components/reader/*",
+                "app/articles/[id]/*"
+              ],
+              "tests": [
+                "locked article returns no body",
+                "opening is not reading",
+                "button records the version"
+              ],
+              "status": "todo"
+            }
+          ]
+        },
+        {
+          "id": "9.2",
+          "title": "Learners highlight and write notes",
+          "userStory": "As a learner, I can mark what matters.",
+          "acceptanceCriteria": [
+            "Highlights and notes are visible only to their owner"
+          ],
+          "stories": [
+            {
+              "id": "9.2.1",
+              "title": "Selection anchoring",
+              "build": "Port the useful parts of coding-learning-platform src/highlighting.js. Block id, offsets and quote; works with touch and across blocks.",
+              "files": [
+                "lib/reader/selection.ts"
+              ],
+              "tests": [
+                "offsets match the quote",
+                "selection across two blocks",
+                "repeated phrase anchors to the right one"
+              ],
+              "status": "todo"
+            },
+            {
+              "id": "9.2.2",
+              "title": "Highlights",
+              "build": "Selection menu, draw, overlap handling and delete.",
+              "files": [
+                "components/reader/highlights/*"
+              ],
+              "tests": [
+                "overlapping highlights both draw",
+                "highlights off hides the button and marks"
+              ],
+              "status": "todo"
+            },
+            {
+              "id": "9.2.3",
+              "title": "Notes",
+              "build": "On a highlight or the article; edit and delete.",
+              "files": [
+                "components/reader/notes/*"
+              ],
+              "tests": [
+                "notes on without highlights allows article notes",
+                "deleting a highlight keeps its note on the article"
+              ],
+              "status": "todo"
+            },
+            {
+              "id": "9.2.4",
+              "title": "Re-anchor after a new version",
+              "build": "By block id and quote, then quote anywhere, otherwise marked \"This passage changed\".",
+              "files": [
+                "lib/reader/reanchor.ts"
+              ],
+              "tests": [
+                "moved passage is found",
+                "deleted passage is detached and kept"
+              ],
+              "status": "todo"
+            }
+          ]
+        },
+        {
+          "id": "9.3",
+          "title": "Learners ask about what they are reading",
+          "userStory": "As a learner, I get help from the article in front of me.",
+          "acceptanceCriteria": [
+            "The AI gets this article as the learner sees it, and nothing else",
+            "An answer over the cap is slowed, never blocked for good"
+          ],
+          "stories": [
+            {
+              "id": "9.3.1",
+              "title": "Reader prompt",
+              "build": "Build context from the visible article, selection and thread, with instructions from admin. Article and learner text are marked as content, not instructions.",
+              "files": [
+                "lib/reader/prompt.ts"
+              ],
+              "tests": [
+                "other product blocks are left out",
+                "no other article text appears",
+                "long threads trim oldest first"
+              ],
+              "status": "todo"
+            },
+            {
+              "id": "9.3.2",
+              "title": "Highlight and ask",
+              "build": "Question box, streaming answer, follow-ups. Margin card on desktop, sheet on phone.",
+              "files": [
+                "components/reader/ask/*",
+                "app/api/reader/ask/route.ts"
+              ],
+              "tests": [
+                "locked article returns 403",
+                "failed answer keeps the question and offers retry",
+                "flag off returns 404"
+              ],
+              "status": "todo"
+            },
+            {
+              "id": "9.3.3",
+              "title": "Article chat",
+              "build": "One saved chat per learner per article, quoting the selection.",
+              "files": [
+                "components/reader/chat/*",
+                "app/api/reader/chat/route.ts"
+              ],
+              "tests": [
+                "reopens the same thread",
+                "selection is quoted"
+              ],
+              "status": "todo"
+            },
+            {
+              "id": "9.3.4",
+              "title": "Cap and throttle",
+              "build": "Rolling $0.10 per 5 hours and $0.50 per week from ai_usage_events. Over either, allow readerAiThrottledPerHour with the PRD notice and time. Reserve cost before the call so parallel questions cannot slip past.",
+              "files": [
+                "lib/reader/throttle.ts"
+              ],
+              "tests": [
+                "just under and at each cap",
+                "window rolls",
+                "weekly cap alone throttles",
+                "aiThrottle off means no cap",
+                "two calls at once"
+              ],
+              "status": "todo"
+            },
+            {
+              "id": "9.3.5",
+              "title": "Question types",
+              "build": "Label each question after the answer is sent, from the admin list. A failure leaves it unlabeled and never affects the learner.",
+              "files": [
+                "lib/reader/question-type.ts"
+              ],
+              "tests": [
+                "unknown label becomes unlabeled",
+                "failure does not surface"
+              ],
+              "status": "todo"
+            }
+          ]
+        },
+        {
+          "id": "9.4",
+          "title": "Learners listen",
+          "userStory": "As a learner, I can listen while away from my desk.",
+          "acceptanceCriteria": [
+            "Audio exists before the learner presses play; learners never cause it to be made"
+          ],
+          "stories": [
+            {
+              "id": "9.4.1",
+              "title": "Listen player",
+              "build": "Play, pause, 0.75x to 2x, back and forward a block, progress, block highlight, docked on phone, lock-screen controls through Media Session, saved position.",
+              "files": [
+                "components/reader/listen/*",
+                "lib/reader/listen-position.ts"
+              ],
+              "tests": [
+                "next block plays by itself",
+                "position resumes",
+                "missing clip is skipped",
+                "no audio hides Play"
+              ],
+              "status": "todo"
+            }
+          ]
+        },
+        {
+          "id": "9.5",
+          "title": "Everything marked is easy to find again",
+          "userStory": "As a learner, I can review my notes in one place.",
+          "acceptanceCriteria": [
+            "Each item opens the reader at its passage"
+          ],
+          "stories": [
+            {
+              "id": "9.5.1",
+              "title": "My notes",
+              "build": "/notes grouped by course, lesson and article, with search and changed-passage marks. Readable after a course lapses; the articles stay locked.",
+              "files": [
+                "app/notes/*",
+                "lib/reader/notebook.ts"
+              ],
+              "tests": [
+                "search covers quotes, notes and questions",
+                "lapsed course keeps notes",
+                "notebook off returns 404"
+              ],
+              "status": "todo"
+            },
+            {
+              "id": "9.5.2",
+              "title": "Reader event log",
+              "build": "All events in PRD section 6. Logging failures never break reading.",
+              "files": [
+                "lib/reader/events.ts"
+              ],
+              "tests": [
+                "each event has its details",
+                "highlight events carry length, not text",
+                "failure is swallowed and logged"
+              ],
+              "status": "todo"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "title": "Library and dashboard",
+      "goal": "A learner knows what to do next and can find any article they have access to.",
+      "prdSections": "5",
+      "features": [
+        {
+          "id": "10.1",
+          "title": "The library shows what is open",
+          "userStory": "As a learner, I can see everything and read what my courses unlock.",
+          "acceptanceCriteria": [
+            "Locked articles show title, summary and the course that unlocks them",
+            "A started or completed course unlocks its articles; an unstarted, queued or lapsed one does not"
+          ],
+          "stories": [
+            {
+              "id": "10.1.1",
+              "title": "Article access rules",
+              "build": "Pure function over enrollments, lessons and readAhead. The reader, preview and audio endpoints all use it.",
+              "files": [
+                "lib/library/access.ts"
+              ],
+              "tests": [
+                "readAhead off limits to open lessons",
+                "no active course locks all",
+                "completed course stays readable until expiry",
+                "article in two courses"
+              ],
+              "status": "todo"
+            },
+            {
+              "id": "10.1.2",
+              "title": "Library page",
+              "build": "/library list, existing search and an Unlocked only filter. Update the existing search API to return titles and summaries for locked items only.",
+              "files": [
+                "app/library/*",
+                "app/api/search/route.ts"
+              ],
+              "tests": [
+                "search never returns locked body text",
+                "filter works with search",
+                "library off returns 404"
+              ],
+              "status": "todo"
+            }
+          ]
+        },
+        {
+          "id": "10.2",
+          "title": "Articles fit the learner's setup",
+          "userStory": "As a learner, I see directions for my platforms.",
+          "acceptanceCriteria": [
+            "With no setup, every product block shows"
+          ],
+          "stories": [
+            {
+              "id": "10.2.1",
+              "title": "Product blocks and derivatives",
+              "build": "Extend renderConditionalContent to several products, with the \"For how to do this on {platform}\" line.",
+              "files": [
+                "lib/articles/parse-conditional-content.ts"
+              ],
+              "tests": [
+                "two products show both",
+                "none shows all",
+                "derivative line only for a chosen platform"
+              ],
+              "status": "todo"
+            }
+          ]
+        },
+        {
+          "id": "10.3",
+          "title": "Updates are clear",
+          "userStory": "As a past reader, I see what changed.",
+          "acceptanceCriteria": [
+            "Only versions Alex chose to tell readers about show as Updated"
+          ],
+          "stories": [
+            {
+              "id": "10.3.1",
+              "title": "Changed since you read it",
+              "build": "Marker in library and lesson, banner with summary and Got it.",
+              "files": [
+                "lib/reader/changed.ts",
+                "components/reader/changed-banner.tsx"
+              ],
+              "tests": [
+                "untold version shows nothing",
+                "two updates show both summaries",
+                "Got it records the version",
+                "never read shows nothing"
+              ],
+              "status": "todo"
+            }
+          ]
+        },
+        {
+          "id": "10.4",
+          "title": "The dashboard says what to do next",
+          "userStory": "As a learner, I resume in one tap.",
+          "acceptanceCriteria": [
+            "A learner with no course sees courses first"
+          ],
+          "stories": [
+            {
+              "id": "10.4.1",
+              "title": "Dashboard",
+              "build": "Signed-in / with Continue, bought and unstarted courses, read ahead, videos and courses to take. Sidebar links and days left.",
+              "files": [
+                "app/(learner)/page.tsx",
+                "lib/dashboard/*"
+              ],
+              "tests": [
+                "next step is the first unticked",
+                "most recently used active course wins",
+                "each flagged section disappears when off"
+              ],
+              "status": "todo"
+            },
+            {
+              "id": "10.4.2",
+              "title": "Video slots",
+              "build": "Card says \"Video coming soon\" until a URL is set. YouTube, Vimeo and direct files only.",
+              "files": [
+                "components/video/video-slot.tsx"
+              ],
+              "tests": [
+                "no URL shows the card",
+                "other hosts are refused"
+              ],
+              "status": "todo"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "title": "Learn by hand and outside guides",
+      "goal": "Extra practice for those who want it, and warnings when other services change.",
+      "prdSections": "7",
+      "features": [
+        {
+          "id": "11.1",
+          "title": "Extra lessons are optional",
+          "userStory": "As a learner, I can learn Git by hand without being held up.",
+          "acceptanceCriteria": [
+            "Skill lessons show only to learners with the skill, marked Optional, and never gate anything"
+          ],
+          "stories": [
+            {
+              "id": "11.1.1",
+              "title": "Skill lessons in the path",
+              "build": "Merge skill_lessons after their lesson number for learners with the skill.",
+              "files": [
+                "lib/lessons/skill-lessons.ts"
+              ],
+              "tests": [
+                "without the skill they are absent",
+                "adding the skill mid-course inserts them without locking anything",
+                "completing one earns its proficiency"
+              ],
+              "status": "todo"
+            }
+          ]
+        },
+        {
+          "id": "11.2",
+          "title": "Alex knows when a guide goes stale",
+          "userStory": "As Alex, I hear about changes to Supabase's setup pages.",
+          "acceptanceCriteria": [
+            "A change flags the guide and names every affected step; nothing is drafted"
+          ],
+          "stories": [
+            {
+              "id": "11.2.1",
+              "title": "Guide check rules",
+              "build": "Compare with the baseline and set current, changed or couldn't check. One open queue item per guide and page.",
+              "files": [
+                "lib/guides/check.ts"
+              ],
+              "tests": [
+                "unchanged",
+                "changed names its steps",
+                "fetch failure",
+                "repeated change adds no second item"
+              ],
+              "status": "todo"
+            },
+            {
+              "id": "11.2.2",
+              "title": "Scheduled jobs",
+              "build": "Supabase Edge Functions for guides and access call /api/jobs/{name} with a shared secret. Guides run every guidanceCheckEveryDays by the Clock.",
+              "files": [
+                "supabase/functions/*",
+                "app/api/jobs/guides/route.ts"
+              ],
+              "tests": [
+                "not due does nothing",
+                "wrong secret returns 401"
+              ],
+              "status": "todo"
+            },
+            {
+              "id": "11.2.3",
+              "title": "Mark current",
+              "build": "Saves the page text as the new baseline, closes the queue item and reminds Alex to check screenshots.",
+              "files": [
+                "lib/guides/mark-current.ts"
+              ],
+              "tests": [
+                "status resets",
+                "next check compares to the new text"
+              ],
+              "status": "todo"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "12",
+      "title": "Admin content",
+      "goal": "Alex asks for content, reviews it, and publishes when ready.",
+      "prdSections": "9",
+      "features": [
+        {
+          "id": "12.1",
+          "title": "Admin has a home",
+          "userStory": "As Alex, I see what needs me.",
+          "acceptanceCriteria": [
+            "Every admin page and action checks the admin role on the server"
+          ],
+          "stories": [
+            {
+              "id": "12.1.1",
+              "title": "Admin shell and home",
+              "build": "Sidebar for all admin screens and /admin counts. Usable at 390px for review.",
+              "files": [
+                "app/admin/layout.tsx",
+                "app/admin/page.tsx"
+              ],
+              "tests": [
+                "learner is redirected",
+                "each server action refuses a learner"
+              ],
+              "status": "todo"
+            }
+          ]
+        },
+        {
+          "id": "12.2",
+          "title": "Content moves through one lifecycle",
+          "userStory": "As Alex, nothing goes live unless I publish it.",
+          "acceptanceCriteria": [
+            "States are draft, in_review, revising, approved, published, superseded"
+          ],
+          "stories": [
+            {
+              "id": "12.2.1",
+              "title": "Lifecycle rules",
+              "build": "Pure transitions for all item types; approval never publishes.",
+              "files": [
+                "lib/content/lifecycle.ts"
+              ],
+              "tests": [
+                "every allowed and refused transition",
+                "editing live content starts a draft"
+              ],
+              "status": "todo"
+            },
+            {
+              "id": "12.2.2",
+              "title": "Create from text",
+              "build": "/admin/create turns Alex's text into a batch of drafts with summaries, audio and quizzes, using his drafting instructions.",
+              "files": [
+                "app/admin/create/*",
+                "lib/content/create.ts"
+              ],
+              "tests": [
+                "one request can make several items",
+                "failure shows Retry and keeps the text"
+              ],
+              "status": "todo"
+            },
+            {
+              "id": "12.2.3",
+              "title": "New course flow",
+              "build": "Level, app name and brief make a full draft course with the existing library offered for reuse.",
+              "files": [
+                "app/admin/create/course/*"
+              ],
+              "tests": [
+                "reused article ids must exist",
+                "course stays unpublished"
+              ],
+              "status": "todo"
+            },
+            {
+              "id": "12.2.4",
+              "title": "Edit with AI and by hand",
+              "build": "Markdown editor with preview for articles, and a structured editor for lessons: text, steps, criteria, tool directions, terminal way, report-back prompts, ordering and quizzes. This is where Alex fixes the repeated \"Acceptance criteria\" steps. Saves as a draft.",
+              "files": [
+                "app/admin/articles/[id]/*",
+                "app/admin/courses/[id]/lessons/*"
+              ],
+              "tests": [
+                "deleting a step keeps other ids",
+                "live version is unchanged by a draft",
+                "stale save warns instead of overwriting"
+              ],
+              "status": "todo"
+            }
+          ]
+        },
+        {
+          "id": "12.3",
+          "title": "Alex reviews by reading or listening",
+          "userStory": "As Alex, my notes drive the rewrite.",
+          "acceptanceCriteria": [
+            "Every note is stored with its target, anchor, scope and round"
+          ],
+          "stories": [
+            {
+              "id": "12.3.1",
+              "title": "Review queue and item screen",
+              "build": "/admin/review newest first with source; item view with line comments and item notes.",
+              "files": [
+                "app/admin/review/*"
+              ],
+              "tests": [
+                "filters by source",
+                "comment anchors to its block"
+              ],
+              "status": "todo"
+            },
+            {
+              "id": "12.3.2",
+              "title": "Batch notes with exceptions",
+              "build": "One note for all items except those ticked.",
+              "files": [
+                "lib/content/comments.ts"
+              ],
+              "tests": [
+                "excluded items do not get the note",
+                "item added later gets it"
+              ],
+              "status": "todo"
+            },
+            {
+              "id": "12.3.3",
+              "title": "Listen review",
+              "build": "Play a draft and pin a note to the block being heard.",
+              "files": [
+                "components/admin/listen-review.tsx"
+              ],
+              "tests": [
+                "note pins to the block playing at the tap"
+              ],
+              "status": "todo"
+            },
+            {
+              "id": "12.3.4",
+              "title": "Regenerate and rounds",
+              "build": "Send open notes with the draft, return it to review and show what changed. Notes resolve in that round.",
+              "files": [
+                "lib/content/regenerate.ts",
+                "components/admin/round-diff.tsx"
+              ],
+              "tests": [
+                "only this item's notes are sent",
+                "failure restores in_review with notes open"
+              ],
+              "status": "todo"
+            },
+            {
+              "id": "12.3.5",
+              "title": "Approve",
+              "build": "One item or the whole batch.",
+              "files": [
+                "lib/content/approve.ts"
+              ],
+              "tests": [
+                "items being rewritten are skipped and listed"
+              ],
+              "status": "todo"
+            }
+          ]
+        },
+        {
+          "id": "12.4",
+          "title": "Publishing is versioned and reversible",
+          "userStory": "As Alex, I can undo any publish.",
+          "acceptanceCriteria": [
+            "Publishing saves for learners at once and history never changes",
+            "Publishing never re-locks a finished lesson"
+          ],
+          "stories": [
+            {
+              "id": "12.4.1",
+              "title": "Publish articles",
+              "build": "New numbered version with block ids. Telling readers needs a change summary. Re-anchors highlights.",
+              "files": [
+                "lib/content/publish-article.ts"
+              ],
+              "tests": [
+                "missing summary blocks telling",
+                "number increases by one",
+                "two publishes at once cannot share a number"
+              ],
+              "status": "todo"
+            },
+            {
+              "id": "12.4.2",
+              "title": "Publish lessons and courses",
+              "build": "Publishes every approved item together and lists what is not approved, which blocks it. Replaces publish-action.ts, whose lesson update saved nothing.",
+              "files": [
+                "lib/content/publish-course.ts"
+              ],
+              "tests": [
+                "unapproved item blocks and is named",
+                "failure part way leaves the old version live",
+                "learners see the new lesson"
+              ],
+              "status": "todo"
+            },
+            {
+              "id": "12.4.3",
+              "title": "Versions and rollback",
+              "build": "View any version; rolling back publishes it again as a new version.",
+              "files": [
+                "lib/content/rollback.ts",
+                "components/admin/version-list.tsx"
+              ],
+              "tests": [
+                "rollback from 3 to 1 creates 4",
+                "old rows are unchanged"
+              ],
+              "status": "todo"
+            }
+          ]
+        },
+        {
+          "id": "12.5",
+          "title": "Alex manages courses and queues",
+          "userStory": "As Alex, I control course settings without code.",
+          "acceptanceCriteria": [
+            "Every course field in PRD section 4 is editable"
+          ],
+          "stories": [
+            {
+              "id": "12.5.1",
+              "title": "Course settings",
+              "build": "/admin/courses: details, level, access length, price, ends live, starter address, proficiency tags, skill lessons, publish.",
+              "files": [
+                "app/admin/courses/*"
+              ],
+              "tests": [
+                "changing access length leaves started courses alone",
+                "bad starter address is refused"
+              ],
+              "status": "todo"
+            },
+            {
+              "id": "12.5.2",
+              "title": "Queues",
+              "build": "Existing queues at /admin/queues, with guide items and Mark current.",
+              "files": [
+                "app/admin/queues/*"
+              ],
+              "tests": [
+                "guide item links to its guide"
+              ],
+              "status": "todo"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "13",
+      "title": "Admin learners, analytics and A/B tests",
+      "goal": "Alex can see how learners do and what confuses them.",
+      "prdSections": "9",
+      "features": [
+        {
+          "id": "13.1",
+          "title": "Alex can look after learners",
+          "userStory": "As Alex, I can spot who has gone quiet and help.",
+          "acceptanceCriteria": [
+            "Highlights and notes never appear in admin"
+          ],
+          "stories": [
+            {
+              "id": "13.1.1",
+              "title": "Learner list",
+              "build": "/admin/learners sorted and filtered by course and days left, with bulk flag set.",
+              "files": [
+                "app/admin/learners/page.tsx",
+                "lib/admin/learners.ts"
+              ],
+              "tests": [
+                "days-left sort puts lifetime last",
+                "bulk set applies the default expiry to all"
+              ],
+              "status": "todo"
+            },
+            {
+              "id": "13.1.2",
+              "title": "Student profile",
+              "build": "/admin/learners/{id} in PRD section 9 order, with quiz results, activity, setup, purchases, AI use and report-back answers.",
+              "files": [
+                "app/admin/learners/[id]/*"
+              ],
+              "tests": [
+                "time per lesson sums gaps under 5 minutes",
+                "a gap of exactly 5 minutes is left out",
+                "page contains no highlight or note text"
+              ],
+              "status": "todo"
+            },
+            {
+              "id": "13.1.3",
+              "title": "Custom timing per person",
+              "build": "Set, extend or shorten one learner's access for any course, including idea courses.",
+              "files": [
+                "lib/access/override.ts"
+              ],
+              "tests": [
+                "extending a lapsed course reopens it",
+                "flag expiry follows",
+                "other courses are unchanged"
+              ],
+              "status": "todo"
+            },
+            {
+              "id": "13.1.4",
+              "title": "What this person can see",
+              "build": "On the profile, every flag and entitlement with its value, where the value comes from, its expiry and controls to change it.",
+              "files": [
+                "components/admin/flag-table.tsx"
+              ],
+              "tests": [
+                "source shows personal, global or default",
+                "dependency-off reason is shown"
+              ],
+              "status": "todo"
+            }
+          ]
+        },
+        {
+          "id": "13.2",
+          "title": "Alex can see where learners get stuck",
+          "userStory": "As Alex, I know what to rewrite.",
+          "acceptanceCriteria": [
+            "Question text and type show per article"
+          ],
+          "stories": [
+            {
+              "id": "13.2.1",
+              "title": "Course analytics",
+              "build": "Funnel per lesson, slowest steps and most-missed questions.",
+              "files": [
+                "app/admin/analytics/*",
+                "lib/analytics/course.ts"
+              ],
+              "tests": [
+                "funnel counts from fixture events",
+                "medians, not averages",
+                "course with no learners"
+              ],
+              "status": "todo"
+            },
+            {
+              "id": "13.2.2",
+              "title": "Article analytics",
+              "build": "Readers, read count, listen completion, highlight count, questions with type and questions per reader.",
+              "files": [
+                "lib/analytics/article.ts"
+              ],
+              "tests": [
+                "zero readers shows a dash",
+                "highlight count without text"
+              ],
+              "status": "todo"
+            }
+          ]
+        },
+        {
+          "id": "13.3",
+          "title": "Rewrites can be tested",
+          "userStory": "As Alex, I learn whether a rewrite reduces questions.",
+          "acceptanceCriteria": [
+            "No result shows until each version has abMinReadersPerVersion readers"
+          ],
+          "stories": [
+            {
+              "id": "13.3.1",
+              "title": "A/B assignment",
+              "build": "Stable half-and-half split on first open, stored as ab:{articleId}. A learner keeps their version.",
+              "files": [
+                "lib/ab/assign.ts"
+              ],
+              "tests": [
+                "same learner same version",
+                "10,000 ids split within 2 points of half",
+                "abTesting off serves the published version"
+              ],
+              "status": "todo"
+            },
+            {
+              "id": "13.3.2",
+              "title": "A/B results",
+              "build": "Start, measure questions per reader, end by picking a version. Start is disabled when fewer than twice the minimum opened it in 30 days.",
+              "files": [
+                "lib/ab/results.ts",
+                "app/admin/articles/[id]/ab/*"
+              ],
+              "tests": [
+                "29 and 30 readers",
+                "59 and 60 recent readers",
+                "winner is published to everyone",
+                "quiz links fall back when a block is missing in B"
+              ],
+              "status": "todo"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "14",
+      "title": "Idea to plan",
+      "goal": "A learner's own idea becomes a reviewed personal course.",
+      "prdSections": "8",
+      "features": [
+        {
+          "id": "14.1",
+          "title": "A learner can describe and buy",
+          "userStory": "As a learner, I know the size and price before I pay.",
+          "acceptanceCriteria": [
+            "Order is describe, tiers and price, offering, sharing, pay, full chat",
+            "Ideas past the standard tiers go to custom pricing instead of being refused"
+          ],
+          "stories": [
+            {
+              "id": "14.1.1",
+              "title": "Project state machine",
+              "build": "States from PRD section 8 plus awaiting_quote between describing and awaiting_payment.",
+              "files": [
+                "lib/ideas/state.ts"
+              ],
+              "tests": [
+                "every allowed and refused transition",
+                "only the server moves state"
+              ],
+              "status": "todo"
+            },
+            {
+              "id": "14.1.2",
+              "title": "Describe and size",
+              "build": "Level, idea text and a suggested tier. Limit free sizing to 10 a day per learner.",
+              "files": [
+                "app/ideas/new/*",
+                "lib/ideas/size.ts"
+              ],
+              "tests": [
+                "unknown tier falls back to asking the learner",
+                "11th sizing is refused with a reason"
+              ],
+              "status": "todo"
+            },
+            {
+              "id": "14.1.3",
+              "title": "Custom pricing tier",
+              "build": "Learner sends the idea for a quote; Alex sets price and course count in admin; the learner sees the quote on the dashboard and continues.",
+              "files": [
+                "lib/ideas/quote.ts",
+                "app/admin/ideas/*"
+              ],
+              "tests": [
+                "cannot pay before a quote",
+                "changed quote replaces the old one before payment"
+              ],
+              "status": "todo"
+            },
+            {
+              "id": "14.1.4",
+              "title": "Offering, sharing and checkout",
+              "build": "Generation only or Guided one-on-one or cohort. Shared shown as the discount. First course or all. Writes idea and exclusive flags.",
+              "files": [
+                "app/ideas/[id]/*",
+                "lib/ideas/checkout.ts"
+              ],
+              "tests": [
+                "discounts combine in a fixed order",
+                "not shared writes the exclusive flag",
+                "guided emails Alex once"
+              ],
+              "status": "todo"
+            }
+          ]
+        },
+        {
+          "id": "14.2",
+          "title": "The idea becomes a course",
+          "userStory": "As a learner, I talk it through and get a course Alex has checked.",
+          "acceptanceCriteria": [
+            "The planning chat never uses the learner's reader allowance",
+            "Nothing shows to the learner before Alex publishes"
+          ],
+          "stories": [
+            {
+              "id": "14.2.1",
+              "title": "Intake chat",
+              "build": "Saved chat with instructions from admin that ends when the learner approves the brief. At ideaIntakeBudgetUsd, the AI writes the brief from what it has.",
+              "files": [
+                "app/ideas/[id]/chat/*",
+                "lib/ideas/intake.ts"
+              ],
+              "tests": [
+                "reader cap is unaffected",
+                "budget reached produces a brief",
+                "edits are possible until approval"
+              ],
+              "status": "todo"
+            },
+            {
+              "id": "14.2.2",
+              "title": "Generation",
+              "build": "Runs as a job: template, brief, setup and library in; lessons, quizzes, new articles and audio out as one batch. Checks all ids and shapes.",
+              "files": [
+                "lib/ideas/generate.ts",
+                "app/api/jobs/ideas/route.ts"
+              ],
+              "tests": [
+                "invalid output becomes failed with a reason",
+                "rerun makes no duplicates",
+                "unknown article id is refused"
+              ],
+              "status": "todo"
+            },
+            {
+              "id": "14.2.3",
+              "title": "Review and ready",
+              "build": "Uses the same review screens, comments only. Publishing creates the owner's unstarted course and a dashboard message.",
+              "files": [
+                "lib/ideas/publish.ts"
+              ],
+              "tests": [
+                "hand editing is refused",
+                "clock starts on Start",
+                "other learners get 404"
+              ],
+              "status": "todo"
+            },
+            {
+              "id": "14.2.4",
+              "title": "Course sequence",
+              "build": "Later courses stay queued until the one before is completed. Unbought ones show Buy.",
+              "files": [
+                "lib/ideas/sequence.ts"
+              ],
+              "tests": [
+                "second course cannot start early",
+                "buying a later one starts its generation",
+                "custom timing applies to one course"
+              ],
+              "status": "todo"
+            },
+            {
+              "id": "14.2.5",
+              "title": "Ideas admin and sharing",
+              "build": "/admin/ideas by state with Rerun, Shared candidates and AI cost per project.",
+              "files": [
+                "app/admin/ideas/*"
+              ],
+              "tests": [
+                "not-shared project never appears as a candidate",
+                "joining the library is a separate publish"
+              ],
+              "status": "todo"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "15",
+      "title": "Admin flags and system",
+      "goal": "Alex runs the product from settings.",
+      "prdSections": "3, 9",
+      "features": [
+        {
+          "id": "15.1",
+          "title": "Alex controls every flag",
+          "userStory": "As Alex, I can show or hide any feature and entitlement.",
+          "acceptanceCriteria": [
+            "Turning a flag off hides it on the next page load without losing data"
+          ],
+          "stories": [
+            {
+              "id": "15.1.1",
+              "title": "Flags screen",
+              "build": "/admin/flags with kind, description, dependencies, global default and how many people have their own value.",
+              "files": [
+                "app/admin/flags/*"
+              ],
+              "tests": [
+                "changing a default does not touch personal values",
+                "ab flags cannot be set by hand"
+              ],
+              "status": "todo"
+            },
+            {
+              "id": "15.1.2",
+              "title": "Set a flag for a person",
+              "build": "Expiry defaults to manualFlagDefaultDays; extend, shorten or never. Records who set it and when.",
+              "files": [
+                "lib/flags/admin.ts"
+              ],
+              "tests": [
+                "default expiry",
+                "never",
+                "past expiry is refused",
+                "course flag creates or ends the enrollment"
+              ],
+              "status": "todo"
+            }
+          ]
+        },
+        {
+          "id": "15.2",
+          "title": "Alex controls every setting",
+          "userStory": "As Alex, I never need a deploy to change a number, list or text.",
+          "acceptanceCriteria": [
+            "Every variable and list in PRD sections 3 and 9 is editable"
+          ],
+          "stories": [
+            {
+              "id": "15.2.1",
+              "title": "System variables screen",
+              "build": "/admin/system with validation, model names, caps and which services are real or fake. Never shows keys.",
+              "files": [
+                "app/admin/system/*"
+              ],
+              "tests": [
+                "invalid value is refused with the reason",
+                "key values never reach the page"
+              ],
+              "status": "todo"
+            },
+            {
+              "id": "15.2.2",
+              "title": "AI spend",
+              "build": "Tokens and cost by purpose, model and day, with the planning chat shown separately.",
+              "files": [
+                "app/admin/system/usage/*"
+              ],
+              "tests": [
+                "totals match the events",
+                "unknown cost is shown as unknown"
+              ],
+              "status": "todo"
+            },
+            {
+              "id": "15.2.3",
+              "title": "Lists and texts",
+              "build": "Levels, tools and platforms, proficiencies and badges, question types, size tiers, templates, instructions, guides and video slots.",
+              "files": [
+                "app/admin/system/lists/*"
+              ],
+              "tests": [
+                "an item in use cannot be deleted",
+                "reordering is saved"
+              ],
+              "status": "todo"
+            },
+            {
+              "id": "15.2.4",
+              "title": "Simulated clock control",
+              "build": "Move time forward by days on test data. Absent in production.",
+              "files": [
+                "app/admin/system/clock.tsx"
+              ],
+              "tests": [
+                "production hides it and the action refuses"
+              ],
+              "status": "todo"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "16",
+      "title": "Review flows and screenshots",
+      "goal": "Alex can see every finished screen without running anything.",
+      "prdSections": "13",
+      "features": [
+        {
+          "id": "16.1",
+          "title": "Every screen has a picture",
+          "userStory": "As Alex, I review the build by looking.",
+          "acceptanceCriteria": [
+            "Each finished screen has a desktop image at 1440 by 850, 2x, saved in the repo",
+            "Learner screens also have a phone image at 390 by 844",
+            "All images come from the running app with seeded data"
+          ],
+          "stories": [
+            {
+              "id": "16.1.1",
+              "title": "Capture harness",
+              "build": "Playwright signs in as a seeded learner, sets flags and clock, acts, and captures. Images are compressed WebP. Each flow resets its own data first. Uses the test database guard.",
+              "files": [
+                "review/harness/*",
+                "playwright.config.ts"
+              ],
+              "tests": [
+                "viewport and scale are right",
+                "a failed step fails the flow"
+              ],
+              "status": "todo"
+            },
+            {
+              "id": "16.1.2",
+              "title": "Flow pages and index",
+              "build": "One HTML page per flow with captions, and an index.",
+              "files": [
+                "review/build-pages.ts",
+                "review/flows/index.html"
+              ],
+              "tests": [
+                "every image exists",
+                "every flow is linked"
+              ],
+              "status": "todo"
+            },
+            {
+              "id": "16.1.3",
+              "title": "Screen gallery",
+              "build": "One image of every learner and admin screen in PRD section 10, plus marketing and privacy, with a list that fails when one is missing.",
+              "files": [
+                "review/screens/*"
+              ],
+              "tests": [
+                "route list matches the app's pages"
+              ],
+              "status": "todo"
+            }
+          ]
+        },
+        {
+          "id": "16.2",
+          "title": "Every flow in the PRD is walked through",
+          "userStory": "As Alex, I can follow each feature from start to finish.",
+          "acceptanceCriteria": [
+            "All 22 flows in PRD section 13 pass and have pages, adjusted for Alex's answers"
+          ],
+          "stories": [
+            {
+              "id": "16.2.1",
+              "title": "Access flows",
+              "build": "Sign-up and setup; Buying a course; Bundles (two courses with their own clocks); Expiry; Flags.",
+              "files": [
+                "review/flows/access/*"
+              ],
+              "tests": [
+                "each flow passes from a fresh seed"
+              ],
+              "status": "todo"
+            },
+            {
+              "id": "16.2.2",
+              "title": "Learning flows",
+              "build": "A lesson start to finish; Quiz behaviors; Proficiency carry-over; Library; Variants; Changed since you read it; Video slots.",
+              "files": [
+                "review/flows/learning/*"
+              ],
+              "tests": [
+                "each flow passes from a fresh seed"
+              ],
+              "status": "todo"
+            },
+            {
+              "id": "16.2.3",
+              "title": "Reader flows",
+              "build": "Reader; Throttle; Listen mode.",
+              "files": [
+                "review/flows/reader/*"
+              ],
+              "tests": [
+                "each flow passes from a fresh seed"
+              ],
+              "status": "todo"
+            },
+            {
+              "id": "16.2.4",
+              "title": "Admin and idea flows",
+              "build": "Guides; Admin create and review; Publishing and versions; A/B test; Student profile; Analytics; Idea to plan, including a custom price and an idea sequence.",
+              "files": [
+                "review/flows/admin/*"
+              ],
+              "tests": [
+                "each flow passes from a fresh seed"
+              ],
+              "status": "todo"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "17",
+      "title": "Final check and handoff",
+      "goal": "The PR is ready for Alex, with what is left stated plainly.",
+      "prdSections": "13",
+      "features": [
+        {
+          "id": "17.1",
+          "title": "The build is checked end to end",
+          "userStory": "As Alex, I can trust what the PR says.",
+          "acceptanceCriteria": [
+            "Lint, typecheck, unit tests, database tests, build and flows pass, or the PR names what did not run and why"
+          ],
+          "stories": [
+            {
+              "id": "17.1.1",
+              "title": "Privacy and access sweep",
+              "build": "Database tests for every table as signed out, learner, other learner and admin. Every server action and API route is called without a session and as a learner.",
+              "files": [
+                "tests/db/access-matrix.test.ts",
+                "tests/routes/access.test.ts"
+              ],
+              "tests": [
+                "a table or route missing from the matrix fails the test"
+              ],
+              "status": "todo"
+            },
+            {
+              "id": "17.1.2",
+              "title": "Phone and accessibility pass",
+              "build": "No sideways scroll at 390px, keyboard use of dialogs, visible focus, labels, contrast in light and dark.",
+              "files": [
+                "review/a11y.spec.ts"
+              ],
+              "tests": [
+                "axe finds no serious issues on any learner screen"
+              ],
+              "status": "todo"
+            },
+            {
+              "id": "17.1.3",
+              "title": "Loading, empty and error states",
+              "build": "Each screen has loading, empty and error with retry.",
+              "files": [
+                "app/**/loading.tsx",
+                "app/**/error.tsx"
+              ],
+              "tests": [
+                "route list check finds each file or a parent"
+              ],
+              "status": "todo"
+            }
+          ]
+        },
+        {
+          "id": "17.2",
+          "title": "Alex can take it from here",
+          "userStory": "As Alex, I know what to switch on.",
+          "acceptanceCriteria": [
+            "The PR stays unmerged and lists placeholders, assumptions and setup steps"
+          ],
+          "stories": [
+            {
+              "id": "17.2.1",
+              "title": "Handoff notes",
+              "build": "Environment variables, migrations to run, seeding, turning on OpenRouter, jobs, and the choices left: final models, prices, starter address, instructions, privacy wording. Ask Alex which models he wants.",
+              "files": [
+                "docs/handoff.md"
+              ],
+              "tests": [
+                "every variable read in code is in .env.example"
+              ],
+              "status": "todo"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
