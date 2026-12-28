@@ -964,7 +964,7 @@
                 "override beats course length",
                 "null length never lapses"
               ],
-              "status": "todo"
+              "status": "done"
             },
             {
               "id": "5.3.2",
