@@ -922,7 +922,7 @@
                 "tampered price is ignored",
                 "failure leaves no partial rows"
               ],
-              "status": "todo"
+              "status": "done"
             },
             {
               "id": "5.2.4",

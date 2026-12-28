@@ -25,6 +25,11 @@ function unwrap<V>({ data, error }: { data: V; error: { message: string } | null
 export function createSupabaseStore(client: SupabaseClient): Store {
   return {
     kind: "supabase",
+    async rpc(name, args) {
+      const { data, error } = await client.rpc(name, args);
+      if (error) throw error;
+      return data;
+    },
     async find<T extends TableName>(table: T, query: Query<T> = {}) {
       const out: Row<T>[] = [];
       for (let from = 0; ; from += PAGE) {

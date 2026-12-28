@@ -12,6 +12,8 @@ export type Insert<T extends TableName> = Partial<Row<T>>;
 
 export type Store = {
   kind: "memory" | "supabase";
+  /** Database functions. The memory store has none; callers do the work there. */
+  rpc?(name: string, args: Record<string, unknown>): Promise<unknown>;
   find<T extends TableName>(table: T, query?: Query<T>): Promise<Row<T>[]>;
   insert<T extends TableName>(table: T, rows: Insert<T>[]): Promise<Row<T>[]>;
   update<T extends TableName>(table: T, where: Where<T>, patch: Partial<Row<T>>): Promise<Row<T>[]>;
