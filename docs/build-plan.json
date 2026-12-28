@@ -2748,7 +2748,7 @@
               "tests": [
                 "a table or route missing from the matrix fails the test"
               ],
-              "status": "todo"
+              "status": "done"
             },
             {
               "id": "17.1.2",
@@ -2760,7 +2760,7 @@
               "tests": [
                 "axe finds no serious issues on any learner screen"
               ],
-              "status": "todo"
+              "status": "done"
             },
             {
               "id": "17.1.3",
