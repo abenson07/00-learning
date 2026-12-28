@@ -424,7 +424,7 @@
                 "admin update of lesson_plans changes 1 row",
                 "learner update changes 0 rows"
               ],
-              "status": "todo"
+              "status": "done"
             },
             {
               "id": "2.1.12",
