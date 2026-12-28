@@ -1194,7 +1194,7 @@
                 "sections render in order",
                 "video slot shows only when set and flagged on"
               ],
-              "status": "todo"
+              "status": "done"
             },
             {
               "id": "7.1.3",
