@@ -2084,7 +2084,7 @@
                 "only this item's notes are sent",
                 "failure restores in_review with notes open"
               ],
-              "status": "todo"
+              "status": "done"
             },
             {
               "id": "12.3.5",
