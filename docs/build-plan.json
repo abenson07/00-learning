@@ -1366,7 +1366,7 @@
                 "retry passes with a low first score",
                 "empty quiz cannot pass"
               ],
-              "status": "todo"
+              "status": "done"
             },
             {
               "id": "8.1.2",
