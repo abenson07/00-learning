@@ -36,6 +36,11 @@ export async function Dashboard({ store, clock, viewer, flags }: Signed) {
   return (
     <div className="space-y-8">
       <PageHeader title={`Hi ${viewer.display_name?.split(" ")[0] ?? "there"}`} />
+      {mine.filter((c) => c.state === "unstarted" && c.track.owner_user_id === viewer.id).map((c) => (
+        <p key={c.track.id} role="status" className={cardClass}>
+          Your course is ready: <Link href={`/courses/${c.track.slug}`} className="font-medium underline">{c.track.title}</Link>. The clock starts when you do.
+        </p>
+      ))}
       {current && next ? (
         <section aria-label="Continue" className={cardClass}>
           <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{current.track.title}</p>

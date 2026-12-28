@@ -30,6 +30,8 @@ export class StaleDraft extends Error {}
 export async function saveDraft(store: Store, itemId: string, content: object, seen: string) {
   const item = await findOne(store, "content_batch_items", { id: itemId });
   if (!item) throw new Error("No such draft.");
+  const batch = await findOne(store, "content_batches", { id: item.batch_id });
+  if (batch?.source === "idea") throw new Error("A learner's course is changed with notes, not by hand.");
   if (fingerprint(item.draft_content) !== seen) throw new StaleDraft("Someone saved this since you opened it. Reload before saving.");
   return updateOne(store, "content_batch_items", { id: itemId }, {
     draft_content: content as Record<string, unknown>, previous_content: item.draft_content,
