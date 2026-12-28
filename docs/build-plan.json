@@ -2149,7 +2149,7 @@
                 "rollback from 3 to 1 creates 4",
                 "old rows are unchanged"
               ],
-              "status": "todo"
+              "status": "done"
             }
           ]
         },
