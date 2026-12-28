@@ -979,7 +979,7 @@
                 "queued course refuses with the reason",
                 "flag expiry matches the enrollment"
               ],
-              "status": "todo"
+              "status": "done"
             },
             {
               "id": "5.3.3",
