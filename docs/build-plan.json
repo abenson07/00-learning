@@ -2795,7 +2795,7 @@
               "tests": [
                 "every variable read in code is in .env.example"
               ],
-              "status": "todo"
+              "status": "done"
             }
           ]
         }
