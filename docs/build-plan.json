@@ -2070,7 +2070,7 @@
               "tests": [
                 "note pins to the block playing at the tap"
               ],
-              "status": "todo"
+              "status": "done"
             },
             {
               "id": "12.3.4",
