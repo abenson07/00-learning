@@ -474,7 +474,7 @@
                 "server and provider agree",
                 "missing configuration uses defaults"
               ],
-              "status": "todo"
+              "status": "done"
             }
           ]
         }
