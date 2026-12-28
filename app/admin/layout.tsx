@@ -3,7 +3,7 @@ import Link from "next/link";
 import { LearnerShell } from "@/components/layout/learner-shell";
 import { requireAdminViewer } from "@/lib/server/context";
 
-const SECTIONS = [["", "Home"], ["review", "Review"], ["create", "Create"], ["courses", "Courses"], ["queues", "Queues"], ["learners", "Learners"], ["analytics", "Analytics"], ["flags", "Flags"], ["lists", "Lists"], ["system", "System"]];
+const SECTIONS = [["", "Home"], ["review", "Review"], ["create", "Create"], ["ideas", "Ideas"], ["courses", "Courses"], ["queues", "Queues"], ["learners", "Learners"], ["analytics", "Analytics"], ["flags", "Flags"], ["lists", "Lists"], ["system", "System"]];
 
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
   await requireAdminViewer();

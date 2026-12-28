@@ -19,10 +19,11 @@ export default async function ItemPage({ params, searchParams }: { params: Promi
   const { store } = await requireAdminViewer();
   const item = await findOne(store, "content_batch_items", { id: itemId, batch_id: batchId });
   if (!item) notFound();
-  const [comments, tools, guides] = await Promise.all([
+  const [comments, tools, guides, batch] = await Promise.all([
     store.find("review_comments", { where: { batch_id: batchId } }),
     store.find("products", { where: { kind: "coding_tool" } }),
     store.find("guides"),
+    findOne(store, "content_batches", { id: batchId }),
   ]);
   const notes = notesFor(comments, itemId);
   const back = `/admin/review/${batchId}/${itemId}`;
@@ -61,7 +62,8 @@ export default async function ItemPage({ params, searchParams }: { params: Promi
           <ul className="space-y-1 text-sm">{notes.map((n) => <li key={n.id}>{n.quote && <q className="mr-1 text-muted-foreground">{n.quote.slice(0, 60)}</q>}{n.body}</li>)}</ul>
         </Card>
       )}
-      {!live && <Card title="Edit">{editor}</Card>}
+      {!live && batch?.source !== "idea" && <Card title="Edit">{editor}</Card>}
+      {batch?.source === "idea" && <p className="text-sm text-muted-foreground">This is a learner&apos;s course. Change it by leaving notes.</p>}
       <Card title={item.item_type === "lesson" ? "Note on a step" : "Read or listen, and leave notes"}>
         <ul className="space-y-3">
           {lines.map((line) => (

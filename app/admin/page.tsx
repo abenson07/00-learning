@@ -15,7 +15,7 @@ export default async function AdminHome() {
   const tiles = [
     ["/admin/review", batches.length, "batches to review or publish"],
     ["/admin/queues", queue.length, "items in the queues"],
-    ["/admin/review#ideas", ideas.length, "ideas waiting on you"],
+    ["/admin/ideas", ideas.length, "ideas waiting on you"],
     ["/admin/learners", learners.length, "learners"],
   ] as const;
   return (
