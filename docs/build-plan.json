@@ -1912,7 +1912,7 @@
                 "not due does nothing",
                 "wrong secret returns 401"
               ],
-              "status": "todo"
+              "status": "done"
             },
             {
               "id": "11.2.3",
