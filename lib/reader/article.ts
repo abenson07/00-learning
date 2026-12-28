@@ -4,6 +4,7 @@ import type { Row } from "@/lib/db/types";
 import type { Signed } from "@/lib/server/context";
 import { articleAccess, canOpen } from "./access";
 import { renderBlockHtml } from "./blocks";
+import { variantVersion } from "@/lib/admin/ab";
 
 export type ReaderArticle =
   | { kind: "missing" }
@@ -39,7 +40,8 @@ export async function loadArticle(context: Signed, idOrSlug: string): Promise<Re
   if (!article?.current_version_id) return { kind: "missing" };
   const access = await articleAccess(store, viewer.id, clock.now(), flags.readAhead === true);
   if (!canOpen(access, article, viewer.role === "admin")) return { kind: "locked", title: article.article_name };
-  const version = (await findOne(store, "article_versions", { id: article.current_version_id }))!;
+  const variant = await variantVersion(store, viewer.id, article.id, flags.abTesting === true, clock.now());
+  const version = (await findOne(store, "article_versions", { id: variant ?? article.current_version_id }))!;
   const [setup, products, reads, base, derivatives] = await Promise.all([
     findOne(store, "learner_setup", { user_id: viewer.id }),
     store.find("products"),
