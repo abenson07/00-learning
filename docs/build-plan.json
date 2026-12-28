@@ -2395,7 +2395,7 @@
                 "cannot pay before a quote",
                 "changed quote replaces the old one before payment"
               ],
-              "status": "todo"
+              "status": "done"
             },
             {
               "id": "14.1.4",
