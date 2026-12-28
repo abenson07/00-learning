@@ -105,7 +105,7 @@
               "tests": [
                 "build is the test: next build exits 0 with and without Supabase variables"
               ],
-              "status": "todo"
+              "status": "done"
             },
             {
               "id": "0.1.2",
