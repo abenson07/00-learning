@@ -1610,7 +1610,7 @@
                 "reopens the same thread",
                 "selection is quoted"
               ],
-              "status": "todo"
+              "status": "done"
             },
             {
               "id": "9.3.4",
