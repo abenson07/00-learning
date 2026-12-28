@@ -2381,7 +2381,7 @@
                 "unknown tier falls back to asking the learner",
                 "11th sizing is refused with a reason"
               ],
-              "status": "todo"
+              "status": "done"
             },
             {
               "id": "14.1.3",
