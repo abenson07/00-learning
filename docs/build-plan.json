@@ -1393,7 +1393,7 @@
                 "all flags off shows score, missed list and retake",
                 "resumes an unfinished attempt"
               ],
-              "status": "todo"
+              "status": "done"
             }
           ]
         },
