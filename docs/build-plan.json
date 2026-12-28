@@ -1543,7 +1543,7 @@
                 "notes on without highlights allows article notes",
                 "deleting a highlight keeps its note on the article"
               ],
-              "status": "todo"
+              "status": "done"
             },
             {
               "id": "9.2.4",
