@@ -683,7 +683,7 @@
                 "every passage link points at a real block",
                 "every badge maps to a lesson except First Pull Request"
               ],
-              "status": "todo"
+              "status": "done"
             }
           ]
         },
