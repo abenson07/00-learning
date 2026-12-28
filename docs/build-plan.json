@@ -529,7 +529,7 @@
                 "invalid JSON is repaired once then fails clearly",
                 "key never appears in errors"
               ],
-              "status": "todo"
+              "status": "done"
             },
             {
               "id": "3.1.3",
