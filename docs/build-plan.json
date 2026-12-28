@@ -906,7 +906,7 @@
                 "button matches each enrollment state",
                 "lifetime course shows no access length"
               ],
-              "status": "todo"
+              "status": "done"
             },
             {
               "id": "5.2.3",
