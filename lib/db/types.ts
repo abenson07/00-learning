@@ -10,7 +10,7 @@ export type IdeaState =
   | "describing" | "awaiting_quote" | "awaiting_payment" | "intake" | "generating"
   | "in_review" | "revising" | "failed" | "ready";
 
-export type Block = { id: string; type: "paragraph" | "heading" | "list" | "code" | "image"; text: string };
+export type Block = { id: string; type: "paragraph" | "heading" | "list" | "code" | "image"; text: string; product?: string };
 export type QuizChoice = { id: string; text: string };
 
 export type Tables = {

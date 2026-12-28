@@ -1450,7 +1450,7 @@
                 "script tags are removed",
                 "product blocks stay together"
               ],
-              "status": "todo"
+              "status": "done"
             },
             {
               "id": "9.1.2",
