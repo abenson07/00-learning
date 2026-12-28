@@ -223,7 +223,7 @@
                 "no dependency cycles",
                 "pattern keys parse to kind and id"
               ],
-              "status": "todo"
+              "status": "done"
             },
             {
               "id": "1.1.3",
