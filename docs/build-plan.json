@@ -2492,7 +2492,7 @@
                 "not-shared project never appears as a candidate",
                 "joining the library is a separate publish"
               ],
-              "status": "todo"
+              "status": "done"
             }
           ]
         }
