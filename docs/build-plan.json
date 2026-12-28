@@ -1082,7 +1082,7 @@
                 "Other needs a name",
                 "skipping sets completed_at"
               ],
-              "status": "todo"
+              "status": "done"
             },
             {
               "id": "6.1.2",
