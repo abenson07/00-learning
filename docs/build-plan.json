@@ -2096,7 +2096,7 @@
               "tests": [
                 "items being rewritten are skipped and listed"
               ],
-              "status": "todo"
+              "status": "done"
             }
           ]
         },
