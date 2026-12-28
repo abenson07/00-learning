@@ -853,7 +853,7 @@
               "tests": [
                 "page contains the question-visibility statement"
               ],
-              "status": "todo"
+              "status": "done"
             },
             {
               "id": "5.1.4",
