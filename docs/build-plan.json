@@ -145,7 +145,7 @@
               "tests": [
                 "existing unlock rule: first lesson open, second locked, second opens when the first is complete"
               ],
-              "status": "todo"
+              "status": "done"
             },
             {
               "id": "0.2.2",
