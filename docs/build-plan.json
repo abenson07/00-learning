@@ -2599,7 +2599,7 @@
               "tests": [
                 "production hides it and the action refuses"
               ],
-              "status": "todo"
+              "status": "done"
             }
           ]
         }
