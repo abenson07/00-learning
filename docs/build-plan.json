@@ -556,7 +556,7 @@
                 "fallback math is right for a known example",
                 "unknown model records null cost and flags it"
               ],
-              "status": "todo"
+              "status": "done"
             },
             {
               "id": "3.1.5",
