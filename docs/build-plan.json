@@ -1287,7 +1287,7 @@
                 "unticking works before completion",
                 "whitespace is not a report"
               ],
-              "status": "todo"
+              "status": "done"
             },
             {
               "id": "7.3.2",
