@@ -2451,7 +2451,7 @@
                 "rerun makes no duplicates",
                 "unknown article id is refused"
               ],
-              "status": "todo"
+              "status": "done"
             },
             {
               "id": "14.2.3",
