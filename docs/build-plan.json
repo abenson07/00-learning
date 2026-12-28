@@ -209,7 +209,7 @@
                 "offset moves now forward",
                 "production ignores the offset"
               ],
-              "status": "todo"
+              "status": "done"
             },
             {
               "id": "1.1.2",

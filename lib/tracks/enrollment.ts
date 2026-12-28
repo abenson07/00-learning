@@ -1,5 +1,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 
+import { systemClock } from "@/lib/clock";
+
 import { mapTrackEnrollment } from "@/lib/tracks/map-track";
 import type { TrackEnrollment } from "@/lib/tracks/types";
 
@@ -18,7 +20,7 @@ export async function enrollInTrack(
   const expiresAt =
     track.access_duration_days != null
       ? new Date(
-          Date.now() + track.access_duration_days * 24 * 60 * 60 * 1000,
+          systemClock.now().getTime() + track.access_duration_days * 24 * 60 * 60 * 1000,
         ).toISOString()
       : null;
 
@@ -78,7 +80,7 @@ export async function getEnrollmentForTrack(
   if (
     data.status === "active" &&
     data.expires_at &&
-    new Date(data.expires_at) < new Date()
+    new Date(data.expires_at) < systemClock.now()
   ) {
     const { data: updated, error: updateError } = await supabase
       .from("track_enrollments")
@@ -109,7 +111,7 @@ export async function reactivateEnrollment(
   const expiresAt =
     track.access_duration_days != null
       ? new Date(
-          Date.now() + track.access_duration_days * 24 * 60 * 60 * 1000,
+          systemClock.now().getTime() + track.access_duration_days * 24 * 60 * 60 * 1000,
         ).toISOString()
       : null;
 
