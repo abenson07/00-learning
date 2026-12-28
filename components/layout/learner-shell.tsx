@@ -14,7 +14,6 @@ export async function LearnerShell({ children, sidebar }: { children: React.Reac
   }
   return (
     <MainAppShell
-      topNav={false}
       sidebar={sidebar ?? <AppSidebar nav={nav} recentItems={[]} footer={left ? <p className="mt-6 px-1 text-xs text-muted-foreground">{left} on your current course</p> : null} />}
     >
       <main className="mx-auto w-full max-w-5xl px-4 pb-24 pt-6 md:px-8 md:pb-12">
