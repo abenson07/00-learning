@@ -1,7 +1,15 @@
-import { resetDemoData, switchDemoUser } from "@/app/demo/actions";
+import { resetDemoData, runDemoScenario, switchDemoUser } from "@/app/demo/actions";
 import { isDemoMode } from "@/lib/demo/mode";
 import { getViewerId } from "@/lib/server/context";
 import { PERSONAS } from "@/supabase/seed/learners";
+
+const SCENARIO_LABELS = {
+  lapse: "Mina's access runs out",
+  "guide-change": "A watched guide page changes",
+  "publish-update": "An article Mina read gets an update",
+  throttle: "Theo goes over the AI cap",
+  "ab-sample": "An A/B test collects readers",
+};
 
 /** Demo mode only: view the app as different people. */
 export async function DemoSwitcher() {
@@ -25,6 +33,12 @@ export async function DemoSwitcher() {
               <span className="font-medium">{p.name}</span>
               <span className="block text-xs text-muted-foreground">{p.hint}</span>
             </button>
+          ))}
+        </form>
+        <form action={runDemoScenario} className="border-t pt-1">
+          <p className="px-2 py-1 text-xs text-muted-foreground">Make something happen</p>
+          {Object.entries(SCENARIO_LABELS).map(([name, label]) => (
+            <button key={name} name="name" value={name} className="block w-full rounded-md px-2 py-1.5 text-left text-xs hover:bg-muted">{label}</button>
           ))}
         </form>
         <form action={resetDemoData}>
