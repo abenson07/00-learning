@@ -2135,7 +2135,7 @@
                 "failure part way leaves the old version live",
                 "learners see the new lesson"
               ],
-              "status": "todo"
+              "status": "done"
             },
             {
               "id": "12.4.3",
