@@ -2538,7 +2538,7 @@
                 "past expiry is refused",
                 "course flag creates or ends the enrollment"
               ],
-              "status": "todo"
+              "status": "done"
             }
           ]
         },
