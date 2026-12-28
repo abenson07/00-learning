@@ -670,7 +670,7 @@
                 "stand-in bodies start with the label",
                 "Postgres article has two versions and a change summary"
               ],
-              "status": "todo"
+              "status": "done"
             },
             {
               "id": "4.1.4",
