@@ -41,8 +41,8 @@ export async function Dashboard({ store, clock, viewer, flags }: Signed) {
           <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{current.track.title}</p>
           <h2 className="mt-2 text-xl font-semibold">Lesson {next.lesson.number}: {next.lesson.title}</h2>
           <p className="mt-1 text-sm text-muted-foreground">{next.step ? `Next: step ${next.step.number}, ${next.step.title}` : "All steps ticked. Check your criteria."}</p>
-          <p className="mt-3 text-xs text-muted-foreground">{done.size} of {current.lessons.length} lessons finished</p>
-          <progress className="mt-1 h-2 w-full accent-foreground" value={done.size} max={current.lessons.length} />
+          <p className="mt-3 text-xs text-muted-foreground">{current.lessons.filter((l) => !l.optional && done.has(l.id)).length} of {current.lessons.filter((l) => !l.optional).length} lessons finished</p>
+          <progress className="mt-1 h-2 w-full accent-foreground" value={current.lessons.filter((l) => !l.optional && done.has(l.id)).length} max={current.lessons.filter((l) => !l.optional).length} />
           <Button asChild className="mt-4">
             <Link href={current.state === "active" ? `/courses/${current.track.slug}/lessons/${next.lesson.id}${next.step && next.step.number > 1 ? `#step-${next.step.number}` : ""}` : `/courses/${current.track.slug}`}>
               {current.state === "active" ? "Continue" : "Start course"}

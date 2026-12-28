@@ -8,7 +8,7 @@ export function currentCourse(courses: Course[], lastUse: Map<string, string>): 
 }
 
 export function nextStep(course: Course, finished: Set<string>, ticked: Set<string>) {
-  const lesson = course.lessons.find((l) => !finished.has(l.id)) ?? course.lessons.at(-1);
+  const lesson = course.lessons.find((l) => !l.optional && !finished.has(l.id)) ?? course.lessons.at(-1);
   if (!lesson) return null;
   return { lesson, step: lesson.steps.find((s) => !ticked.has(s.id!)) ?? null };
 }

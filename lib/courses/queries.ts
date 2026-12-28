@@ -1,5 +1,6 @@
 import { effectiveStatus } from "@/lib/access/rules";
 import { findOne, type Store } from "@/lib/db/store";
+import { mergeSkillLessons, skillLessonsFor } from "@/lib/lessons/skills";
 import type { EnrollmentStatus, Row } from "@/lib/db/types";
 import type { CurriculumLesson } from "@/lib/curriculum/lesson-plan-data";
 
@@ -34,7 +35,9 @@ export async function listCourses(store: Store, viewerId: string | null, now: Da
       return {
         track,
         level: levels.find((l) => l.id === track.level_id) ?? null,
-        lessons: await publishedLessons(store, track),
+        lessons: viewerId
+          ? mergeSkillLessons(await publishedLessons(store, track), await skillLessonsFor(store, track.id, viewerId))
+          : await publishedLessons(store, track),
         enrollment,
         state: enrollment ? effectiveStatus(enrollment, now) : ("none" as const),
       };

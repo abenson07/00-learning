@@ -11,7 +11,7 @@ export async function completeLesson(context: Signed, slug: string, lessonId: st
   if (loaded.kind !== "open") throw new Error("This lesson isn't open.");
   const { store, viewer, clock } = context;
   const { course, lesson, ticked, quiz } = loaded;
-  const nextLessonId = course.lessons.find((l) => l.number > lesson.number)?.id ?? null;
+  const nextLessonId = course.lessons.find((l) => l.number > lesson.number && !l.optional)?.id ?? null;
   if (loaded.state === "completed") return { nextLessonId };
   if (!meetsBar(lesson.acceptance_criteria.map((c) => c.id), ticked, quiz)) throw new Error("Tick every item and pass the quiz first.");
 
@@ -23,7 +23,7 @@ export async function completeLesson(context: Signed, slug: string, lessonId: st
 
   const done = await store.find("lesson_completions", { where: mine });
   const enrollment = course.enrollment!;
-  if (enrollment.status === "active" && course.lessons.every((l) => done.some((d) => d.lesson_id === l.id))) {
+  if (enrollment.status === "active" && course.lessons.filter((l) => !l.optional).every((l) => done.some((d) => d.lesson_id === l.id))) {
     await store.update("track_enrollments", { id: enrollment.id }, { status: transition("active", "complete"), completed_at: now.toISOString() });
     if (enrollment.sequence_group) {
       const next = await findOne(store, "track_enrollments", { user_id: viewer.id, sequence_group: enrollment.sequence_group, sequence_position: (enrollment.sequence_position ?? 0) + 1 });

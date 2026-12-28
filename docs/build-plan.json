@@ -1873,7 +1873,7 @@
                 "adding the skill mid-course inserts them without locking anything",
                 "completing one earns its proficiency"
               ],
-              "status": "todo"
+              "status": "done"
             }
           ]
         },

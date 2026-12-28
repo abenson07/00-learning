@@ -58,6 +58,8 @@ export type CurriculumLesson = {
   summary?: string;
   proficiencies?: string[];
   video_slot?: string | null;
+  /** Learn-by-hand lessons: never needed to open the next one. */
+  optional?: boolean;
 };
 
 export type LessonPlanMeta = {

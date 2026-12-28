@@ -44,7 +44,7 @@ export function LessonContent(p: LessonViewProps) {
         <nav className="flex flex-wrap items-center gap-x-2 text-[13px] text-muted-foreground" aria-label="Breadcrumb">
           <Link href={`/courses/${slug}`} className="hover:text-foreground">{p.courseTitle}</Link>
           <span aria-hidden>/</span>
-          <span className="font-medium text-foreground">Lesson {lesson.number}</span>
+          <span className="font-medium text-foreground">{lesson.optional ? "Optional lesson" : `Lesson ${lesson.number}`}</span>
         </nav>
         <div className="flex flex-wrap items-center gap-2">
           <Badge variant="secondary">{lesson.phase}</Badge>

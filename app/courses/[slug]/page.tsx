@@ -24,7 +24,7 @@ export default async function CoursePage({ params, searchParams }: { params: Pro
   const completions = await store.find("lesson_completions", { where: { user_id: viewer.id, track_id: track.id } });
   const states = lessonStates(lessons, new Set(completions.map((c) => c.lesson_id)));
   const open = state !== "none" && canRead(state);
-  const next = lessons.find((l) => states.get(l.id) === "unlocked") ?? lessons[0];
+  const next = lessons.find((l) => !l.optional && states.get(l.id) === "unlocked") ?? lessons[0];
   const access = accessLabel(track.access_duration_days);
 
   return (
@@ -75,10 +75,10 @@ export default async function CoursePage({ params, searchParams }: { params: Pro
           const linked = open && status !== "locked";
           const body = (
             <div className={`${cardClass} flex items-center gap-4 ${linked ? "hover:shadow-md" : ""}`}>
-              <span className="font-mono text-xs text-muted-foreground">{String(info.number).padStart(2, "0")}</span>
+              <span className="font-mono text-xs text-muted-foreground">{lesson.optional ? "+" : String(info.number).padStart(2, "0")}</span>
               <span className="min-w-0 flex-1">
                 <span className="block font-medium">{info.title}</span>
-                <span className="block text-sm text-muted-foreground">{info.summary}</span>
+                <span className="block text-sm text-muted-foreground">{lesson.optional ? "Optional, learn by hand. " : ""}{info.summary}</span>
               </span>
               {status === "completed" ? <CircleCheck className="size-5" aria-label="Finished" /> : !linked ? <Lock className="size-4 text-muted-foreground" aria-label="Locked" /> : null}
             </div>
