@@ -332,7 +332,7 @@
                 "db: a learner updating their own expires_at changes 0 rows",
                 "a learner inserting an enrollment is refused"
               ],
-              "status": "todo"
+              "status": "done"
             },
             {
               "id": "2.1.5",
