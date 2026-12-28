@@ -1134,7 +1134,7 @@
                 "flag off grants nothing visible",
                 "refresher only for held slugs"
               ],
-              "status": "todo"
+              "status": "done"
             },
             {
               "id": "6.2.2",
