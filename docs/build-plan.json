@@ -1530,7 +1530,7 @@
                 "overlapping highlights both draw",
                 "highlights off hides the button and marks"
               ],
-              "status": "todo"
+              "status": "done"
             },
             {
               "id": "9.2.3",

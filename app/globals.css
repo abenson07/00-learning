@@ -93,3 +93,7 @@
     @apply bg-background text-foreground;
   }
 }
+
+::highlight(reader) {
+  background-color: hsl(48 96% 70% / 0.55);
+}
