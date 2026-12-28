@@ -174,7 +174,7 @@
               "tests": [
                 "workflow passes on the branch"
               ],
-              "status": "todo"
+              "status": "done"
             }
           ]
         }
