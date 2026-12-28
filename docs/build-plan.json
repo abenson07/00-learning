@@ -2121,7 +2121,7 @@
                 "number increases by one",
                 "two publishes at once cannot share a number"
               ],
-              "status": "todo"
+              "status": "done"
             },
             {
               "id": "12.4.2",
