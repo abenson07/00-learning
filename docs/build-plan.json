@@ -2574,7 +2574,7 @@
                 "totals match the events",
                 "unknown cost is shown as unknown"
               ],
-              "status": "todo"
+              "status": "done"
             },
             {
               "id": "15.2.3",
