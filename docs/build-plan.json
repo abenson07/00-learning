@@ -1994,7 +1994,7 @@
                 "one request can make several items",
                 "failure shows Retry and keeps the text"
               ],
-              "status": "todo"
+              "status": "done"
             },
             {
               "id": "12.2.3",
