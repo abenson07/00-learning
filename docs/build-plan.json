@@ -294,7 +294,7 @@
               "tests": [
                 "db: running it twice changes nothing"
               ],
-              "status": "todo"
+              "status": "done"
             },
             {
               "id": "2.1.2",
