@@ -38,6 +38,9 @@ export async function Reader({ context, article, highlightBlock, closeHref }: Pr
             <p className="text-sm text-muted-foreground">Derived from <Link href={`/articles/${article.derivedFrom.slug}`} className="underline">{article.derivedFrom.title}</Link></p>
           )}
           <h2 className="text-2xl font-semibold tracking-tight">{article.title}</h2>
+          {article.forPlatform.map((d) => (
+            <p key={d.slug} className="text-sm">For how to do this on {d.platform}, read <Link href={`/articles/${d.slug}`} className="underline">{d.title}</Link>.</p>
+          ))}
           {extras && extras.changes.length > 0 && (
             <form action={markReadAction} className="rounded-lg border border-sage bg-sage/20 p-3 text-sm">
               <p className="font-semibold">Changed since you read it</p>
