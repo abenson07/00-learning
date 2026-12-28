@@ -893,7 +893,7 @@
                 "unpublished course hidden from learners",
                 "locked lesson payload has no steps"
               ],
-              "status": "todo"
+              "status": "done"
             },
             {
               "id": "5.2.2",
