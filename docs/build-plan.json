@@ -1465,7 +1465,7 @@
                 "reordering keeps ids",
                 "duplicate paragraphs get different ids"
               ],
-              "status": "todo"
+              "status": "done"
             },
             {
               "id": "9.1.3",
