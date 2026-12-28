@@ -841,7 +841,7 @@
                 "flag ideaToPlan off hides that section",
                 "signed-in visitor gets the dashboard"
               ],
-              "status": "todo"
+              "status": "done"
             },
             {
               "id": "5.1.3",
