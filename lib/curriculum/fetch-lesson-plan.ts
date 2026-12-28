@@ -12,7 +12,7 @@ function getLessonPlanSlug(): string {
 }
 
 function getFallbackPlan(): LessonPlanContent {
-  const raw = fallbackFile as { lesson_plan: LessonPlanContent };
+  const raw = fallbackFile as unknown as { lesson_plan: LessonPlanContent };
   return raw.lesson_plan;
 }
 

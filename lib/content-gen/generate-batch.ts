@@ -47,7 +47,7 @@ Lesson schema (DraftLessonContent):
     "inline_articles": Array<{ article_id: string, note: string }>,
     "concept": { "title": string, "body": string } | null
   }>,
-  "acceptance_criteria": string[],
+  "acceptance_criteria": Array<{ "id": string, "text": string, "kind": "check" | "report_back", "report_prompt": string | null }>,
   "completion_note": string
 }
 

@@ -56,7 +56,7 @@ function ItemPreview({ item }: { item: BatchItem }) {
             <p className="font-medium">Acceptance criteria:</p>
             <ul className="mt-1 list-disc pl-5 space-y-1">
               {draft.acceptance_criteria.map((c, i) => (
-                <li key={i}>{c}</li>
+                <li key={i}>{typeof c === "string" ? c : c.text}</li>
               ))}
             </ul>
           </div>

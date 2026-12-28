@@ -303,7 +303,7 @@ export function LessonContent({
           Acceptance criteria
         </h2>
         <p className="text-[15px] font-medium text-foreground">Here&apos;s how you test it:</p>
-        <AcceptanceCriteriaList lessonId={lesson.id} items={lesson.acceptance_criteria} />
+        <AcceptanceCriteriaList lessonId={lesson.id} items={lesson.acceptance_criteria.map((c) => (typeof c === "string" ? c : c.text))} />
         <p className="text-pretty text-sm leading-relaxed text-foreground">
           If any of this doesn&apos;t work, prompt Cursor to fix it.
         </p>

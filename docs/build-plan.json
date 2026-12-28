@@ -643,7 +643,7 @@
                 "ids are unique",
                 "original text fields are unchanged"
               ],
-              "status": "todo"
+              "status": "done"
             },
             {
               "id": "4.1.2",

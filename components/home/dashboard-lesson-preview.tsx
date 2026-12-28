@@ -15,7 +15,7 @@ import type {
 
 const PREVIEW_ICON_COMPONENTS = [Globe, ShoppingBag, Landmark] as const;
 
-const bundledPlan = (bundledPlanFile as { lesson_plan: LessonPlanContent })
+const bundledPlan = (bundledPlanFile as unknown as { lesson_plan: LessonPlanContent })
   .lesson_plan;
 
 function previewIllustration(slotIndex: number) {
