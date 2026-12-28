@@ -346,7 +346,7 @@
                 "selected product is carried over",
                 "sign-up creates a learner profile, never an admin"
               ],
-              "status": "todo"
+              "status": "done"
             },
             {
               "id": "2.1.6",
