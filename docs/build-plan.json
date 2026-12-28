@@ -358,7 +358,7 @@
               "tests": [
                 "db: two versions with the same number for one article are refused"
               ],
-              "status": "todo"
+              "status": "done"
             },
             {
               "id": "2.1.7",
