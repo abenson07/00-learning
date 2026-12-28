@@ -792,7 +792,7 @@
                 "switching to an unknown user is refused",
                 "the action does nothing outside demo mode"
               ],
-              "status": "todo"
+              "status": "done"
             }
           ]
         }

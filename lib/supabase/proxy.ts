@@ -2,6 +2,7 @@ import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
 import { getSupabaseAnonOrPublishableKey, getSupabaseUrl } from "@/lib/supabase/env";
+import { isDemoMode } from "../demo/mode";
 import { hasEnvVars } from "../utils";
 
 export async function updateSession(request: NextRequest) {
@@ -14,7 +15,7 @@ export async function updateSession(request: NextRequest) {
 
   // If the env vars are not set, skip proxy check. You can remove this
   // once you setup the project.
-  if (!hasEnvVars) {
+  if (!hasEnvVars || isDemoMode()) {
     return supabaseResponse;
   }
 
