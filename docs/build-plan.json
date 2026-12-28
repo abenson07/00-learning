@@ -1517,7 +1517,7 @@
                 "selection across two blocks",
                 "repeated phrase anchors to the right one"
               ],
-              "status": "todo"
+              "status": "done"
             },
             {
               "id": "9.2.2",
