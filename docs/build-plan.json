@@ -1418,7 +1418,7 @@
                 "all eight combinations in order",
                 "missing passage hides the link instead of failing"
               ],
-              "status": "todo"
+              "status": "done"
             }
           ]
         }
