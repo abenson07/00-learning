@@ -2058,7 +2058,7 @@
                 "excluded items do not get the note",
                 "item added later gets it"
               ],
-              "status": "todo"
+              "status": "done"
             },
             {
               "id": "12.3.3",
