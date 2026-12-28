@@ -2295,7 +2295,7 @@
                 "zero readers shows a dash",
                 "highlight count without text"
               ],
-              "status": "todo"
+              "status": "done"
             }
           ]
         },
