@@ -1380,7 +1380,7 @@
                 "another learner's attempt is refused",
                 "answer payload hides the correct choice when quizShowAnswer is off"
               ],
-              "status": "todo"
+              "status": "done"
             },
             {
               "id": "8.1.3",
