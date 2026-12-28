@@ -1704,7 +1704,7 @@
                 "highlight events carry length, not text",
                 "failure is swallowed and logged"
               ],
-              "status": "todo"
+              "status": "done"
             }
           ]
         }
