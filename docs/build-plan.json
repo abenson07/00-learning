@@ -371,7 +371,7 @@
                 "db: learner selecting quiz_questions gets 0 rows",
                 "learner reads only their own attempts"
               ],
-              "status": "todo"
+              "status": "done"
             },
             {
               "id": "2.1.8",
