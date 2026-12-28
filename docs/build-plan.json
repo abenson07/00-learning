@@ -2007,7 +2007,7 @@
                 "reused article ids must exist",
                 "course stays unpublished"
               ],
-              "status": "todo"
+              "status": "done"
             },
             {
               "id": "12.2.4",
