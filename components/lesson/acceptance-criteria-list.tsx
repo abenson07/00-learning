@@ -1,79 +1,35 @@
-"use client";
+import { criterionAction } from "@/app/courses/[slug]/lessons/actions";
+import { Button } from "@/components/ui/button";
+import type { Criterion } from "@/lib/curriculum/lesson-plan-data";
 
-import * as React from "react";
+type Props = { slug: string; lessonId: string; items: Criterion[]; ticked: Set<string>; reports: Record<string, string>; locked: boolean };
 
-import { Checkbox } from "@/components/ui/checkbox";
-import { cn } from "@/lib/utils";
-
-type AcceptanceCriteriaListProps = {
-  lessonId: string;
-  items: string[];
-};
-
-function storageKey(lessonId: string) {
-  return `lesson-plan:acceptance:${lessonId}`;
-}
-
-export function AcceptanceCriteriaList({ lessonId, items }: AcceptanceCriteriaListProps) {
-  const [checked, setChecked] = React.useState<Record<number, boolean>>({});
-  const [hydrated, setHydrated] = React.useState(false);
-
-  React.useEffect(() => {
-    setHydrated(false);
-    try {
-      const raw = localStorage.getItem(storageKey(lessonId));
-      const next: Record<number, boolean> = {};
-      if (raw) {
-        const parsed = JSON.parse(raw) as Record<string, boolean>;
-        for (let i = 0; i < items.length; i++) {
-          if (parsed[String(i)]) next[i] = true;
-        }
-      }
-      setChecked(next);
-    } catch {
-      setChecked({});
-    }
-    setHydrated(true);
-  }, [lessonId, items.length]);
-
-  React.useEffect(() => {
-    if (!hydrated) return;
-    try {
-      const toStore: Record<string, boolean> = {};
-      for (let i = 0; i < items.length; i++) {
-        if (checked[i]) toStore[String(i)] = true;
-      }
-      localStorage.setItem(storageKey(lessonId), JSON.stringify(toStore));
-    } catch {
-      // ignore quota / private mode
-    }
-  }, [checked, hydrated, lessonId, items.length]);
-
+export function AcceptanceCriteriaList({ slug, lessonId, items, ticked, reports, locked }: Props) {
   return (
     <ul className="space-y-3">
-      {items.map((line, i) => {
-        const isChecked = Boolean(checked[i]);
-        const id = `${lessonId}-acceptance-${i}`;
+      {items.map((item) => {
+        const on = ticked.has(item.id);
         return (
-          <li key={i} className="flex gap-3 text-[15px] leading-relaxed text-foreground">
-            <Checkbox
-              id={id}
-              checked={isChecked}
-              onCheckedChange={(v) =>
-                setChecked((prev) => ({ ...prev, [i]: v === true }))
-              }
-              className="mt-0.5"
-            />
-            <label
-              htmlFor={id}
-              className={cn(
-                "cursor-pointer text-pretty",
-                isChecked &&
-                  "text-muted-foreground line-through decoration-foreground/35 [text-decoration-thickness:1px]",
+          <li key={item.id}>
+            <form action={criterionAction} className="space-y-2">
+              <input type="hidden" name="slug" value={slug} />
+              <input type="hidden" name="lessonId" value={lessonId} />
+              <input type="hidden" name="criterionId" value={item.id} />
+              <input type="hidden" name="on" value={on ? "0" : "1"} />
+              <button role="checkbox" aria-checked={on} disabled={locked} className="flex min-h-9 w-full items-start gap-3 text-left text-[15px] leading-relaxed">
+                <span aria-hidden className={`mt-1 flex size-5 shrink-0 items-center justify-center rounded border ${on ? "border-foreground bg-foreground text-background" : "border-input bg-card"}`}>
+                  {on ? "✓" : ""}
+                </span>
+                <span>{item.text}</span>
+              </button>
+              {item.kind === "report_back" && (
+                <label className="ml-8 block text-sm">
+                  <span className="text-muted-foreground">{item.report_prompt ?? "Your report"}</span>
+                  <textarea name="report" defaultValue={reports[item.id]} readOnly={locked} required={!on} rows={3} className="mt-1 w-full rounded-md border border-input bg-card p-2 text-sm" />
+                  {!locked && !on && <Button size="sm" variant="outline">Save and tick</Button>}
+                </label>
               )}
-            >
-              {line}
-            </label>
+            </form>
           </li>
         );
       })}

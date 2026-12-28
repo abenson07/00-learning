@@ -27,7 +27,15 @@ export type LessonStep = {
   browser_check: string | null;
   inline_articles: LessonInlineArticle[];
   concept: LessonConcept | null;
+  id?: string;
+  /** Directions per coding tool slug, plus "default". */
+  tool_directions?: Record<string, string>;
+  /** The command-line way, for learners learning a skill by hand. */
+  terminal_way?: { skill: string; text: string } | null;
+  guide_ids?: string[];
 };
+
+export type Criterion = { id: string; text: string; kind: "check" | "report_back"; report_prompt?: string | null };
 
 export type FoundationalReading = {
   article_id: string;
@@ -45,8 +53,13 @@ export type CurriculumLesson = {
   goal: string;
   foundational_reading: FoundationalReading[];
   steps: LessonStep[];
-  acceptance_criteria: string[];
+  acceptance_criteria: Criterion[];
   completion_note: string;
+  summary?: string;
+  proficiencies?: string[];
+  video_slot?: string | null;
+  /** Learn-by-hand lessons: never needed to open the next one. */
+  optional?: boolean;
 };
 
 export type LessonPlanMeta = {

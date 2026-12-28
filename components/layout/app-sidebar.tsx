@@ -3,17 +3,8 @@
 import type { ComponentType } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import {
-  ArrowUpRight,
-  BookOpen,
-  GraduationCap,
-  LayoutDashboard,
-  Library,
-  Route,
-  Zap,
-} from "lucide-react";
+import { Bookmark, GraduationCap, LayoutDashboard, Library, NotebookPen, Settings, UserRound } from "lucide-react";
 
-import { DEFAULT_LESSON_HREF } from "@/lib/curriculum/curriculum-defaults";
 import { cn } from "@/lib/utils";
 
 export type SidebarRecentItem = {
@@ -21,14 +12,42 @@ export type SidebarRecentItem = {
   title: string;
 };
 
-const lessonsHref = DEFAULT_LESSON_HREF;
+export type NavOptions = { library?: boolean; notebook?: boolean; admin?: boolean };
 
-const primaryNav = [
-  { href: "/", label: "Dashboard", icon: LayoutDashboard },
-  { href: "/tracks", label: "Tracks", icon: Route },
-  { href: lessonsHref, label: "Lessons", icon: GraduationCap },
-  { href: "/library", label: "Library", icon: Library },
-] as const;
+export function navItems({ library = true, notebook = true, admin = false }: NavOptions = {}) {
+  return [
+    { href: "/", label: "Dashboard", icon: LayoutDashboard },
+    { href: "/courses", label: "Courses", icon: GraduationCap },
+    ...(library ? [{ href: "/library", label: "Library", icon: Library }] : []),
+    ...(notebook ? [{ href: "/notes", label: "My notes", icon: NotebookPen }] : []),
+    { href: "/profile", label: "Profile", icon: UserRound },
+    { href: "/settings", label: "Settings", icon: Settings },
+    ...(admin ? [{ href: "/admin", label: "Admin", icon: Bookmark }] : []),
+  ];
+}
+
+const isActive = (pathname: string, href: string) =>
+  href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
+
+/** Bottom bar on phones, where the sidebar is hidden. */
+export function MobileNav(options: NavOptions) {
+  const pathname = usePathname();
+  return (
+    <nav aria-label="Primary" className="fixed inset-x-0 bottom-0 z-30 flex justify-around border-t border-border bg-card pb-[env(safe-area-inset-bottom)] md:hidden">
+      {navItems(options).slice(0, 5).map(({ href, label, icon: Icon }) => (
+        <Link
+          key={href}
+          href={href}
+          aria-current={isActive(pathname, href) ? "page" : undefined}
+          className="flex min-h-14 flex-1 flex-col items-center justify-center gap-1 text-[11px] text-muted-foreground aria-[current=page]:font-semibold aria-[current=page]:text-foreground"
+        >
+          <Icon className="size-5" aria-hidden />
+          {label}
+        </Link>
+      ))}
+    </nav>
+  );
+}
 
 function NavItem({
   href,
@@ -60,9 +79,13 @@ function NavItem({
 export function AppSidebar({
   recentItems,
   className,
+  nav,
+  footer,
 }: {
   recentItems?: SidebarRecentItem[] | null;
   className?: string;
+  nav?: NavOptions;
+  footer?: React.ReactNode;
 }) {
   const pathname = usePathname();
 
@@ -80,33 +103,17 @@ export function AppSidebar({
         href="/"
         className="mb-7 block pl-1 text-lg font-semibold tracking-tight text-zinc-900"
       >
-        learning
+        Build School
       </Link>
 
       <nav className="flex flex-col gap-1" aria-label="Primary">
-        {primaryNav.map(({ href, label, icon }) => {
-          const active =
-            href === "/"
-              ? pathname === "/"
-              : href === lessonsHref
-                ? pathname.startsWith("/lessons")
-                : href === "/tracks"
-                  ? pathname === "/tracks" || pathname.startsWith("/tracks/")
-                  : pathname === href || pathname.startsWith(`${href}/`);
-          return (
-            <NavItem
-              key={href}
-              href={href}
-              label={label}
-              icon={icon}
-              active={active}
-            />
-          );
-        })}
+        {navItems(nav).map(({ href, label, icon }) => (
+          <NavItem key={href} href={href} label={label} icon={icon} active={isActive(pathname, href)} />
+        ))}
       </nav>
 
       <div className="mt-8 flex min-h-0 flex-1 flex-col">
-        <p className="mb-2 pl-1 text-[11px] font-medium uppercase tracking-wider text-zinc-500">
+        <p className="mb-2 pl-1 text-[11px] font-medium uppercase tracking-wider text-zinc-600 dark:text-zinc-400">
           Recently viewed
         </p>
         <div className="flex min-h-0 flex-1 flex-col gap-0.5 overflow-y-auto pr-1">
@@ -120,7 +127,7 @@ export function AppSidebar({
               </div>
             ))}
           {!showPlaceholders && list.length === 0 && (
-            <p className="rounded-md px-2.5 py-3 text-center text-xs leading-relaxed text-zinc-500">
+            <p className="rounded-md px-2.5 py-3 text-center text-xs leading-relaxed text-zinc-600 dark:text-zinc-400">
               Nothing here yet. Browse the library to get started.
             </p>
           )}
@@ -137,34 +144,7 @@ export function AppSidebar({
         </div>
       </div>
 
-      <div className="relative mt-6 shrink-0 rounded-lg border border-border bg-card px-3.5 pb-4 pt-4 text-foreground shadow-sm">
-        <div className="flex gap-3">
-          <div className="flex size-9 shrink-0 items-center justify-center rounded-md bg-sage/25 text-sage-foreground dark:bg-sage/15 dark:text-sage-foreground">
-            <BookOpen className="size-[18px]" strokeWidth={1.75} aria-hidden />
-          </div>
-          <div className="min-w-0 flex-1">
-            <p className="text-sm font-semibold leading-snug text-zinc-900">
-              Level{" "}
-              <Zap
-                className="inline-block size-[1em] align-[-0.08em] text-sage-foreground"
-                strokeWidth={2}
-                aria-hidden
-              />{" "}
-              up your plan
-            </p>
-            <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-              Unlock structured paths and extra practice.
-            </p>
-            <Link
-              href="/lesson-plan"
-              className="mt-3 inline-flex w-full items-center justify-center gap-1.5 rounded-md border border-border bg-background px-3 py-2 text-xs font-medium text-foreground transition-colors hover:bg-muted"
-            >
-              View lesson plan
-              <ArrowUpRight className="size-3.5 opacity-80" aria-hidden />
-            </Link>
-          </div>
-        </div>
-      </div>
+      {footer}
     </aside>
   );
 }

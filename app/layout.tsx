@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { Geist } from "next/font/google";
 import { ThemeProvider } from "next-themes";
+import { Suspense } from "react";
+
+import { DemoSwitcher } from "@/components/demo/switcher";
 import "./globals.css";
 
 const defaultUrl = process.env.VERCEL_URL
@@ -9,8 +12,8 @@ const defaultUrl = process.env.VERCEL_URL
 
 export const metadata: Metadata = {
   metadataBase: new URL(defaultUrl),
-  title: "Learning",
-  description: "Lessons, library, and articles",
+  title: "Build School",
+  description: "Designer's Dev School: from a design file to a working app, one lesson at a time.",
 };
 
 const geistSans = Geist({
@@ -34,6 +37,9 @@ export default function RootLayout({
           disableTransitionOnChange
         >
           {children}
+          <Suspense fallback={null}>
+            <DemoSwitcher />
+          </Suspense>
         </ThemeProvider>
       </body>
     </html>

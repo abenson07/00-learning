@@ -19,7 +19,7 @@
     --muted-foreground: 215 14% 44%;
     --accent: 240 4% 93%;
     --accent-foreground: 222 47% 11%;
-    --destructive: 0 84.2% 60.2%;
+    --destructive: 0 72% 45%;
     --destructive-foreground: 0 0% 98%;
     --border: 240 5% 89%;
     --input: 240 5% 89%;
@@ -92,4 +92,8 @@
   body {
     @apply bg-background text-foreground;
   }
+}
+
+::highlight(reader) {
+  background-color: hsl(48 96% 70% / 0.55);
 }

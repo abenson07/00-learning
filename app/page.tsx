@@ -1,89 +1,25 @@
-import { Suspense } from "react";
+import { redirect } from "next/navigation";
 
-import { ArticlesBrowser } from "@/components/home/articles-browser";
-import {
-  DashboardLessonPreview,
-  DashboardLessonPreviewFallback,
-} from "@/components/home/dashboard-lesson-preview";
-import {
-  MainAppShell,
-  lessonSurfaceCardChrome,
-} from "@/components/layout/main-app-shell";
-import { cn } from "@/lib/utils";
-import { fetchArticles } from "@/lib/articles/load-articles";
+import { Dashboard } from "@/components/courses/dashboard";
+import { LearnerShell } from "@/components/layout/learner-shell";
+import { MarketingPage } from "@/components/marketing/marketing-page";
+import { listCourses } from "@/lib/courses/queries";
+import { findOne } from "@/lib/db/store";
+import { getContext, type Signed } from "@/lib/server/context";
 
-/** Column between shell padding and panels: layout only — no extra chrome. */
-const homeContentColumnClass =
-  "mx-auto flex min-h-full w-full max-w-6xl flex-col gap-6 border-0 bg-transparent p-0 shadow-none";
-
-const homeArticlesPanelClass = cn(
-  lessonSurfaceCardChrome,
-  "min-w-0 p-4 md:p-6",
-);
-
-/** Preview panel: matches lesson shell card chrome; no right padding so cards bleed to the edge. */
-const homePreviewPanelClass = cn(
-  lessonSurfaceCardChrome,
-  "min-w-0 pl-4 pt-4 pb-4 pr-0 md:pl-6 md:pt-6 md:pb-6",
-);
-
-function HomePageShellFallback() {
+export default async function HomePage() {
+  const context = await getContext();
+  const { store, clock, viewer, flags } = context;
+  if (!viewer) {
+    const [levels, courses] = await Promise.all([store.find("levels", { orderBy: "position" }), listCourses(store, null, clock.now())]);
+    return <MarketingPage levels={levels} courses={courses} ideaToPlan={flags.ideaToPlan === true} />;
+  }
+  if (flags.learnerSetup === true && viewer.role === "learner" && !(await findOne(store, "learner_setup", { user_id: viewer.id }))?.completed_at) {
+    redirect("/setup");
+  }
   return (
-    <MainAppShell
-      mainSurface="lesson"
-      lessonMainTransparent
-      sidebarRecentItems={null}
-    >
-      <div className={homeContentColumnClass}>
-        <main className={homePreviewPanelClass}>
-          <DashboardLessonPreviewFallback surface="nested" />
-        </main>
-        <section aria-label="Articles" className={homeArticlesPanelClass}>
-          <div className="h-48 animate-pulse rounded-md bg-muted" />
-        </section>
-      </div>
-    </MainAppShell>
-  );
-}
-
-async function HomePageContent() {
-  const { articles, loadError } = await fetchArticles();
-
-  const sidebarRecentItems = articles.slice(0, 5).map((a) => ({
-    href: `/articles/${a.id}`,
-    title: a.title,
-  }));
-
-  return (
-    <MainAppShell
-      mainSurface="lesson"
-      lessonMainTransparent
-      sidebarRecentItems={sidebarRecentItems}
-    >
-      <div className={homeContentColumnClass}>
-        <Suspense
-          fallback={
-            <main className={homePreviewPanelClass}>
-              <DashboardLessonPreviewFallback surface="nested" />
-            </main>
-          }
-        >
-          <main className={homePreviewPanelClass}>
-            <DashboardLessonPreview surface="nested" />
-          </main>
-        </Suspense>
-        <section aria-label="Articles" className={homeArticlesPanelClass}>
-          <ArticlesBrowser articles={articles} loadError={loadError} />
-        </section>
-      </div>
-    </MainAppShell>
-  );
-}
-
-export default function HomePage() {
-  return (
-    <Suspense fallback={<HomePageShellFallback />}>
-      <HomePageContent />
-    </Suspense>
+    <LearnerShell>
+      <Dashboard {...(context as Signed)} />
+    </LearnerShell>
   );
 }

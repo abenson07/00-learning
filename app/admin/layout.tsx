@@ -1,35 +1,20 @@
-import { redirect } from "next/navigation";
+import Link from "next/link";
 
-import { requireAdmin } from "@/lib/auth/get-current-profile";
+import { LearnerShell } from "@/components/layout/learner-shell";
+import { requireAdminViewer } from "@/lib/server/context";
 
-export default async function AdminLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
-  try {
-    await requireAdmin();
-  } catch {
-    redirect("/");
-  }
+const SECTIONS = [["", "Home"], ["review", "Review"], ["create", "Create"], ["ideas", "Ideas"], ["courses", "Courses"], ["queues", "Queues"], ["learners", "Learners"], ["analytics", "Analytics"], ["flags", "Flags"], ["lists", "Lists"], ["system", "System"]];
 
+export default async function AdminLayout({ children }: { children: React.ReactNode }) {
+  await requireAdminViewer();
   return (
-    <div className="mx-auto min-h-svh w-full max-w-5xl p-4 md:p-6">
-      <nav className="mb-6 flex flex-wrap gap-4 border-b pb-3 text-sm">
-        <a href="/admin/articles" className="hover:underline">
-          Articles
-        </a>
-        <a href="/admin/tracks" className="hover:underline">
-          Tracks
-        </a>
-        <a href="/admin/batches" className="hover:underline">
-          Content batches
-        </a>
-        <a href="/admin/queues" className="hover:underline">
-          Content queues
-        </a>
+    <LearnerShell>
+      <nav aria-label="Admin" className="-mx-1 mb-6 flex gap-1 overflow-x-auto pb-1">
+        {SECTIONS.map(([path, label]) => (
+          <Link key={path} href={`/admin${path && `/${path}`}`} className="shrink-0 rounded-md px-3 py-2 text-sm text-muted-foreground hover:bg-muted hover:text-foreground">{label}</Link>
+        ))}
       </nav>
       {children}
-    </div>
+    </LearnerShell>
   );
 }

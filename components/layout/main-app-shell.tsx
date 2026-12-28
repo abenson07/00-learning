@@ -2,8 +2,6 @@ import { cn } from "@/lib/utils";
 
 import type { SidebarRecentItem } from "./app-sidebar";
 import { AppSidebar } from "./app-sidebar";
-import type { TopNavBarProps } from "./top-nav";
-import { TopNavBar } from "./top-nav";
 
 /** Visual chrome for the elevated lesson column (shared with inset panels that should match it). */
 export const lessonSurfaceCardChrome =
@@ -16,8 +14,6 @@ export type MainAppShellProps = {
   sidebarRecentItems?: SidebarRecentItem[] | null;
   /** Merged onto the primary sidebar (e.g. match `bg-background` for a unified shell). */
   sidebarClassName?: string;
-  /** Omit to hide the top bar; pass props to customize streak, profile, search. */
-  topNav?: TopNavBarProps | false;
   /**
    * `lesson`: main column is an elevated white card (`bg-card`) with shadow on the grey shell.
    */
@@ -34,11 +30,9 @@ export function MainAppShell({
   sidebar,
   sidebarRecentItems,
   sidebarClassName,
-  topNav,
   mainSurface = "default",
   lessonMainTransparent = false,
 }: MainAppShellProps) {
-  const showTopNav = topNav !== false;
   const lesson = mainSurface === "lesson";
 
   return (
@@ -47,11 +41,6 @@ export function MainAppShell({
         <AppSidebar className={sidebarClassName} recentItems={sidebarRecentItems} />
       )}
       <div className="flex min-w-0 flex-1 flex-col">
-        {showTopNav && (
-          <div className="shrink-0 bg-background px-6 pt-5 md:px-10">
-            <TopNavBar {...(topNav ?? {})} className={topNav?.className} />
-          </div>
-        )}
         <div
           className={cn(
             "min-h-0 min-w-0 flex-1",

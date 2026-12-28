@@ -1,23 +1,16 @@
-import { Suspense } from "react";
+import { LearnerShell } from "@/components/layout/learner-shell";
+import { Reader } from "@/components/reader/reader";
+import { loadArticle } from "@/lib/reader/article";
+import { requireViewer } from "@/lib/server/context";
 
-import { ArticleView } from "./article-view";
-
-type PageProps = {
-  params: Promise<{ id: string }>;
-};
-
-function ArticleFallback() {
+export default async function ArticlePage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ block?: string }> }) {
+  const [{ id }, { block }] = await Promise.all([params, searchParams]);
+  const context = await requireViewer(`/articles/${id}`);
   return (
-    <main className="mx-auto flex min-h-full w-full max-w-6xl flex-col p-4 md:p-6">
-      <section className="min-h-[12rem] animate-pulse rounded-lg border border-border bg-muted/30 p-6" />
-    </main>
-  );
-}
-
-export default function ArticlePage({ params }: PageProps) {
-  return (
-    <Suspense fallback={<ArticleFallback />}>
-      <ArticleView params={params} />
-    </Suspense>
+    <LearnerShell>
+      <div className="mx-auto max-w-2xl">
+        <Reader context={context} article={await loadArticle(context, id)} highlightBlock={block} />
+      </div>
+    </LearnerShell>
   );
 }

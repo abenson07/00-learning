@@ -2,6 +2,8 @@ import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
 import { getSupabaseAnonOrPublishableKey, getSupabaseUrl } from "@/lib/supabase/env";
+import { isPublicPath } from "../auth/routes";
+import { isDemoMode } from "../demo/mode";
 import { hasEnvVars } from "../utils";
 
 export async function updateSession(request: NextRequest) {
@@ -14,7 +16,7 @@ export async function updateSession(request: NextRequest) {
 
   // If the env vars are not set, skip proxy check. You can remove this
   // once you setup the project.
-  if (!hasEnvVars) {
+  if (!hasEnvVars || isDemoMode()) {
     return supabaseResponse;
   }
 
@@ -49,9 +51,14 @@ export async function updateSession(request: NextRequest) {
 
   // IMPORTANT: If you remove getClaims() and you use server-side rendering
   // with the Supabase client, your users may be randomly logged out.
-  // Refresh session cookies; do not force login globally — keep articles, lessons,
-  // and other routes public. Gate `/protected` in that route's server code if needed.
-  await supabase.auth.getClaims();
+  // Refresh session cookies, and send signed-out visitors on private pages to sign in.
+  const { data } = await supabase.auth.getClaims();
+  const { pathname, search } = request.nextUrl;
+  if (!data?.claims && !isPublicPath(pathname)) {
+    const login = new URL("/auth/login", request.url);
+    login.searchParams.set("next", pathname + search);
+    return NextResponse.redirect(login);
+  }
 
   // IMPORTANT: You *must* return the supabaseResponse object as it is.
   // If you're creating a new response object with NextResponse.next() make sure to:
