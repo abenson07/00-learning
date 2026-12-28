@@ -60,7 +60,7 @@ export type Signed = Context & { viewer: Row<"profiles"> };
 /** For pages: signed-out visitors go to sign in and come back afterwards. */
 export async function requireViewer(returnTo = "/"): Promise<Signed> {
   const context = await getContext();
-  if (!context.viewer) redirect(`/login?next=${encodeURIComponent(returnTo)}`);
+  if (!context.viewer) redirect(`/auth/login?next=${encodeURIComponent(returnTo)}`);
   return context as Signed;
 }
 
