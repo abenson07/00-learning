@@ -2773,7 +2773,7 @@
               "tests": [
                 "route list check finds each file or a parent"
               ],
-              "status": "todo"
+              "status": "done"
             }
           ]
         },
