@@ -595,7 +595,7 @@
               "tests": [
                 "one send writes one row"
               ],
-              "status": "todo"
+              "status": "done"
             },
             {
               "id": "3.1.8",
