@@ -385,7 +385,7 @@
                 "admin can read reader_events",
                 "learner cannot read another learner's rows"
               ],
-              "status": "todo"
+              "status": "done"
             },
             {
               "id": "2.1.9",
