@@ -263,7 +263,7 @@
                 "negative numbers and percents over 100 are rejected",
                 "unknown key throws"
               ],
-              "status": "todo"
+              "status": "done"
             }
           ]
         }
