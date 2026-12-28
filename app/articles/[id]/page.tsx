@@ -9,7 +9,7 @@ export default async function ArticlePage({ params, searchParams }: { params: Pr
   return (
     <LearnerShell>
       <div className="mx-auto max-w-2xl">
-        <Reader article={await loadArticle(context, id)} highlightBlock={block} />
+        <Reader context={context} article={await loadArticle(context, id)} highlightBlock={block} />
       </div>
     </LearnerShell>
   );

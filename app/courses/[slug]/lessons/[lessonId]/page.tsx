@@ -93,7 +93,7 @@ export default async function LessonPage({ params, searchParams }: Props) {
         />
         {reading && (
           <aside aria-label="Reader" className="fixed inset-0 z-50 overflow-y-auto bg-background p-4 lg:sticky lg:top-4 lg:z-auto lg:max-h-[calc(100svh-2rem)] lg:rounded-xl lg:border lg:bg-card lg:p-6">
-            <Reader article={reading} highlightBlock={query.block} closeHref={path} />
+            <Reader context={context} article={reading} highlightBlock={query.block} closeHref={path} />
           </aside>
         )}
       </div>
