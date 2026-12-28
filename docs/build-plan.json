@@ -1639,7 +1639,7 @@
                 "unknown label becomes unlabeled",
                 "failure does not surface"
               ],
-              "status": "todo"
+              "status": "done"
             }
           ]
         },
