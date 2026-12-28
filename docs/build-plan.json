@@ -398,7 +398,7 @@
                 "db: learner gets 0 rows from each table",
                 "existing batch items map to a lifecycle state"
               ],
-              "status": "todo"
+              "status": "done"
             },
             {
               "id": "2.1.10",
