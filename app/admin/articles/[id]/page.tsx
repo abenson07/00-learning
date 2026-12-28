@@ -26,7 +26,7 @@ export default async function ArticleAdmin({ params, searchParams }: { params: P
     <Page title={article.article_name} description={article.slug ?? ""} notice={searchParams}>
       {article.current_version_id && <form action={editArticleAction}><Hidden back={back} article={id} /><Button>Edit</Button></form>}
       <Card title="Readers">
-        <Table head={["Opened", "Marked read", "Finished listening", "Highlights", "Questions per reader"]} rows={[[stats.readers, stats.read, stats.listenCompletion === null ? "no listens" : `${stats.listenCompletion}%`, stats.highlights, stats.perReader ?? "none"]]} />
+        <Table head={["Opened", "Marked read", "Finished listening", "Highlights", "Questions per reader"]} rows={[[stats.readers, stats.read, stats.listenCompletion === null ? "–" : `${stats.listenCompletion}%`, stats.highlights, stats.perReader ?? "–"]]} />
         <h3 className="text-sm font-medium">What people asked</h3>
         <Table head={["Question", "Type"]} rows={stats.questions.map((q) => [q.content, q.type ?? "not sorted"])} />
       </Card>

@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 
-import { clearFlagAction, timingAction } from "@/app/admin/actions";
-import { Card, day, Field, Hidden, money, Page, Table, type Notice } from "@/components/admin/ui";
+import { bulkFlagAction, clearFlagAction, timingAction } from "@/app/admin/actions";
+import { Card, day, Field, Hidden, inputClass, money, Page, Table, type Notice } from "@/components/admin/ui";
 import { Button } from "@/components/ui/button";
 import { learnerProfile } from "@/lib/admin/analytics";
 import { personFlags } from "@/lib/admin/flags";
@@ -12,7 +12,7 @@ const WHERE = { personal: "Set for them", global: "Everyone's default", default:
 
 export default async function LearnerPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Notice }) {
   const { id } = await params;
-  const { store, clock } = await requireAdminViewer();
+  const { store, clock, config } = await requireAdminViewer();
   const [person, flags, own] = await Promise.all([learnerProfile(store, id), personFlags(store, clock, id), store.find("user_flags", { where: { user_id: id } })]);
   if (!person) notFound();
   const back = `/admin/learners/${id}`;
@@ -41,12 +41,21 @@ export default async function LearnerPage({ params, searchParams }: { params: Pr
         <Table head={["Bought", "Paid", "When"]} rows={person.purchases.map((p) => [p.items.join(", "), formatPrice(p.price_cents), day(p.created_at)])} />
       </Card>
       <Card title="What this person can see">
-        <Table head={["Feature", "Value", "Why", ""]} rows={flags.map((f) => [
+        <Table head={["Feature", "Value", "Why", "Expires", ""]} rows={flags.map((f) => [
           f.key, String(f.value), `${WHERE[f.origin]}${f.blockedBy ? ` ${f.blockedBy}` : ""}`,
+          own.find((o) => o.key === f.key)?.expires_at?.slice(0, 10) ?? "",
           own.some((o) => o.key === f.key) && !f.key.startsWith("course:") ? (
             <form key="c" action={clearFlagAction}><Hidden back={back} user={id} /><input type="hidden" name="key" value={f.key} /><Button size="sm" variant="outline">Clear</Button></form>
           ) : null,
         ])} />
+        <form action={bulkFlagAction} className="flex flex-wrap items-end gap-2">
+          <Hidden back={back} people={id} />
+          <label className="text-sm font-medium">Change<select name="key" className={`mt-1 ${inputClass}`}>{flags.filter((f) => !f.key.startsWith("ab:")).map((f) => <option key={f.key}>{f.key}</option>)}</select></label>
+          <label className="text-sm font-medium">To<select name="value" className={`mt-1 ${inputClass}`}><option value="true">On</option><option value="false">Off</option></select></label>
+          <Field label="For days" name="days" type="number" min={1} defaultValue={config.manualFlagDefaultDays} />
+          <label className="flex min-h-10 items-center gap-2 text-sm"><input type="checkbox" name="never" />Never expires</label>
+          <Button size="sm">Set</Button>
+        </form>
       </Card>
     </Page>
   );
