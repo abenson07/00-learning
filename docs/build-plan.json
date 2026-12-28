@@ -2367,7 +2367,7 @@
                 "every allowed and refused transition",
                 "only the server moves state"
               ],
-              "status": "todo"
+              "status": "done"
             },
             {
               "id": "14.1.2",
