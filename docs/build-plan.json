@@ -2633,7 +2633,7 @@
                 "viewport and scale are right",
                 "a failed step fails the flow"
               ],
-              "status": "todo"
+              "status": "done"
             },
             {
               "id": "16.1.2",
