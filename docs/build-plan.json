@@ -2647,7 +2647,7 @@
                 "every image exists",
                 "every flow is linked"
               ],
-              "status": "todo"
+              "status": "done"
             },
             {
               "id": "16.1.3",
@@ -2659,7 +2659,7 @@
               "tests": [
                 "route list matches the app's pages"
               ],
-              "status": "todo"
+              "status": "done"
             }
           ]
         },
@@ -2681,7 +2681,7 @@
               "tests": [
                 "each flow passes from a fresh seed"
               ],
-              "status": "todo"
+              "status": "done"
             },
             {
               "id": "16.2.2",
@@ -2693,7 +2693,7 @@
               "tests": [
                 "each flow passes from a fresh seed"
               ],
-              "status": "todo"
+              "status": "done"
             },
             {
               "id": "16.2.3",
@@ -2705,7 +2705,7 @@
               "tests": [
                 "each flow passes from a fresh seed"
               ],
-              "status": "todo"
+              "status": "done"
             },
             {
               "id": "16.2.4",
@@ -2717,7 +2717,7 @@
               "tests": [
                 "each flow passes from a fresh seed"
               ],
-              "status": "todo"
+              "status": "done"
             }
           ]
         }
