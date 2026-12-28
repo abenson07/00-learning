@@ -1,6 +1,6 @@
 import file from "@/lessons-01-07.json";
 import type { Criterion, CurriculumLesson, LessonPlanContent, LessonStep } from "@/lib/curriculum/lesson-plan-data";
-import { STAND_IN } from "../ids";
+import { STAND_IN, uid } from "../ids";
 import { directionsFor, terminalWayFor } from "./directions";
 
 export const LESSON_PROFICIENCIES: Record<string, string[]> = {
@@ -44,7 +44,7 @@ export const movieApp: LessonPlanContent = {
         id,
         tool_directions: directionsFor(id, step.content),
         terminal_way: terminalWayFor(id),
-        guide_ids: lesson.id === "lesson-06" && step.type === "external_setup" ? ["supabase-project"] : [],
+        guide_ids: lesson.id === "lesson-06" && step.type === "external_setup" ? [uid("guide-supabase")] : [],
       };
     }),
   })),

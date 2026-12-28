@@ -1898,7 +1898,7 @@
                 "fetch failure",
                 "repeated change adds no second item"
               ],
-              "status": "todo"
+              "status": "done"
             },
             {
               "id": "11.2.2",
