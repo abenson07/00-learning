@@ -1180,7 +1180,7 @@
                 "lapsed returns the notice",
                 "draft content never appears"
               ],
-              "status": "todo"
+              "status": "done"
             },
             {
               "id": "7.1.2",
