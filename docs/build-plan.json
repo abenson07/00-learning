@@ -1665,7 +1665,7 @@
                 "missing clip is skipped",
                 "no audio hides Play"
               ],
-              "status": "todo"
+              "status": "done"
             }
           ]
         },
