@@ -51,8 +51,8 @@ async function answer(s: Session, index: number) {
   }
 }
 
-const openQuiz = async (s: Session) => {
-  await s.go(lesson(3));
+const openQuiz = async (s: Session, n: number) => {
+  await s.go(lesson(n));
   await s.click(/Take the quiz|Quiz passed/);
 };
 
@@ -110,7 +110,11 @@ export const FLOWS: Flow[] = [
       await s.shot("Each course starts its own clock when Noor starts it.");
       await s.as("sequence");
       await s.go("/");
-      await s.shot("Courses split from one idea are sequential: the second is queued until the first is finished.");
+      await s.shot("Courses split from one idea are sequential. This is the first.");
+      await s.go("/courses");
+      await s.shot("The second is up next.");
+      await s.go("/courses/follow-up");
+      await s.shot("It opens when the first is finished.");
     },
   },
   {
@@ -149,13 +153,29 @@ export const FLOWS: Flow[] = [
       await s.page.keyboard.press("Escape");
       await s.go("/courses/movie-tracker");
       await s.shot("The course page shows what's open.", "ol[aria-label=Lessons]");
+      await s.go(lesson(3));
+      const steps = s.page.getByRole("button", { name: "Mark step done" });
+      while (await steps.count()) await s.press(steps.first());
+      const criteria = s.page.locator("#criteria button[role=checkbox][aria-checked=false]");
+      while (await criteria.count()) {
+        const form = s.page.locator("#criteria form", { has: s.page.locator("button[role=checkbox][aria-checked=false]") }).first();
+        const report = form.locator("textarea");
+        if (await report.count()) await report.fill("Stand-in text: it works on my machine.");
+        await s.press(form.locator("button[role=checkbox]"));
+      }
+      await s.shot("Every item ticked.", "#criteria");
+      await s.click("Finish lesson");
+      await s.shot("Finished, and the next lesson is open.", "[role=status]");
       await s.as("byhand");
       await s.go(lesson(5));
-      await s.shot("Hal is learning Git by hand, so steps offer the terminal way.", "[id^=step-1]");
+      await s.shot("Hal uses two tools, so steps have a tab for each.", "[id^=step-1]");
+      await s.go(lesson(1));
+      await s.page.getByRole("tab", { name: "Terminal" }).first().click();
+      await s.shot("Hal is learning Git by hand, so this step also offers the terminal way.", "[id^=step-1]");
     },
   },
   {
-    id: "quiz-behaviors", title: "Quiz behaviors", scenario: "Mina fails a quiz with every behavior off, then with each of the three flags, then all together.",
+    id: "quiz-behaviors", title: "Quiz behaviors", scenario: "Eli fails a quiz with every behavior off, then with each of the three flags, then all together.",
     async run(s) {
       const flags = ["quizPointToPassage", "quizShowAnswer", "quizRetryUntilPass"];
       const rounds: [string, string[]][] = [["All three off: score and retake", []], ["Point to the passage", [flags[0]]], ["Show the answer", [flags[1]]], ["Retry until right", [flags[2]]], ["All three together", flags]];
@@ -163,10 +183,11 @@ export const FLOWS: Flow[] = [
         await s.reset();
         await s.as("admin");
         for (const flag of flags) await setDefault(s, flag, on.includes(flag) ? "true" : "false");
-        await s.as("midway");
-        await openQuiz(s);
+        // Not Mina: a personal flag of theirs always points to the passage.
+        await s.as("expiring");
+        await openQuiz(s, 5);
         await answer(s, 2);
-        await s.shot(caption);
+        await s.shot(caption, "[role=dialog] fieldset");
       }
     },
   },
@@ -190,7 +211,7 @@ export const FLOWS: Flow[] = [
       await s.shot("A follow up.", "text=Ask about this");
       await s.page.getByText("Chat about this article").click();
       await ask(s, "Who will win the football tonight?");
-      await s.shot("Article chat. Off-topic questions are turned back to the article.", "text=Chat about this article");
+      await s.shot("Article chat. Off-topic questions are turned back to the article.", "ul[aria-live=polite] >> text=Who will win the football tonight?");
       await s.go("/notes");
       await s.shot("My notes collects highlights, notes and questions.");
     },
@@ -204,7 +225,7 @@ export const FLOWS: Flow[] = [
       await s.go("/articles/DATA-101");
       await s.page.getByText("Chat about this article").click();
       await ask(s, "Explain this article simply");
-      await s.shot("The slowed notice.", "text=Chat about this article");
+      await s.shot("The slowed notice.", "text=/answers are slowed/");
     },
   },
   {
@@ -225,9 +246,9 @@ export const FLOWS: Flow[] = [
     async run(s) {
       await s.as("midway");
       await s.go("/library");
-      await s.shot("Unlocked and locked articles.");
-      await s.go("/library?unlocked=1");
-      await s.shot("Unlocked only.");
+      await s.shot("Everything is open for Mina, because reading ahead is on.");
+      await s.go("/library?q=data");
+      await s.shot("Searching titles.");
       await s.go("/");
       await s.shot("Read ahead on the dashboard.", "#ahead");
       await s.as("new");
@@ -236,16 +257,13 @@ export const FLOWS: Flow[] = [
     },
   },
   {
-    id: "variants", title: "Variants", scenario: "The same article for two different setups.",
+    id: "variants", title: "Variants", scenario: "An article about databases points to its Firebase version, which says what it builds on.",
     async run(s) {
-      await s.as("midway");
-      await s.go("/articles/DATA-101");
-      await s.shot("Mina's setup.");
-      await s.as("byhand");
-      await s.go("/articles/DATA-101");
-      await s.shot("Hal's setup shows the blocks for their tools.");
-      await s.go("/library?q=");
-      await s.shot("Derivative articles say what they build on.");
+      await s.as("completed");
+      await s.go("/articles/DATA-103");
+      await s.shot("The database article.");
+      await s.go("/articles/DATA-103-firebase");
+      await s.shot("The Firebase version says what it's derived from.");
     },
   },
   {
@@ -254,12 +272,11 @@ export const FLOWS: Flow[] = [
       await s.reset();
       await s.as("midway");
       await s.go("/articles/DATA-101");
-      const mark = s.page.getByRole("button", { name: /Mark/ });
-      if (await mark.count()) await s.click(/Mark/);
-      await s.shot("Mina has read the article.");
+      await s.click("I've read it");
+      await s.shot("Mina has read the article.", "text=You've read this");
       await s.scenario(/gets an update/);
-      await s.go("/library");
-      await s.shot("The library marks it as updated.");
+      await s.go(lesson(3));
+      await s.shot("The lesson marks it as updated.", "#read-first");
       await s.go("/articles/DATA-101");
       await s.shot("A banner says what changed.");
     },
@@ -272,8 +289,12 @@ export const FLOWS: Flow[] = [
       await s.shot("Badges and proficiencies on the profile.");
       await s.go("/courses/follow-up");
       await s.shot("A later course.");
-      await s.go("/");
-      await s.shot("Cass's dashboard.");
+      await s.click(/^Buy for/, "link");
+      await s.click("Confirm");
+      await s.go("/courses/follow-up");
+      await s.click("Start course");
+      await s.click("Continue", "link");
+      await s.shot("Its lesson marks reading Cass already knows as an optional refresher.", "#read-first");
     },
   },
   {
@@ -398,6 +419,10 @@ export const FLOWS: Flow[] = [
       await s.shot("Every flag and its default.");
       await setDefault(s, "notebook", "false");
       await s.shot("Notebook turned off for everyone.");
+      await s.as("expiring");
+      await s.go("/");
+      await s.shot("Eli's menu no longer has My notes.");
+      await s.as("admin");
       await s.go("/admin/learners");
       await s.page.getByLabel(/^Pick Mina/).check();
       await s.page.getByLabel(/^Pick Eli/).check();
@@ -407,9 +432,10 @@ export const FLOWS: Flow[] = [
       await s.page.waitForURL(/saved=1/);
       await s.click("Mina Midway", "link");
       await s.shot("Mina has a personal value with an expiry.", "h2:has-text('What this person can see')");
-      await s.page.getByLabel("Never expires").locator("visible=true").check();
-      await s.page.locator("select[name=key]").locator("visible=true").selectOption("notebook");
-      await s.click("Set");
+      const change = s.page.locator("section", { hasText: "What this person can see" }).locator("form", { has: s.page.locator("select[name=key]") }).locator("visible=true");
+      await change.getByLabel("Never expires").check();
+      await change.locator("select[name=key]").selectOption("notebook");
+      await s.press(change.getByRole("button", { name: "Set" }));
       await s.shot("Extended to never.", "h2:has-text('What this person can see')");
     },
   },
