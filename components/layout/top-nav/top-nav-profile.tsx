@@ -3,7 +3,7 @@ import Link from "next/link";
 import { cn } from "@/lib/utils";
 
 export function TopNavProfile({
-  href = "/protected",
+  href = "/profile",
   name = "Learner",
   imageUrl,
   className,

@@ -12,8 +12,8 @@ const defaultUrl = process.env.VERCEL_URL
 
 export const metadata: Metadata = {
   metadataBase: new URL(defaultUrl),
-  title: "Learning",
-  description: "Lessons, library, and articles",
+  title: "Build School",
+  description: "Designer's Dev School: from a design file to a working app, one lesson at a time.",
 };
 
 const geistSans = Geist({
