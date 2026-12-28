@@ -5,7 +5,7 @@ import { directionsFor, terminalWayFor } from "./directions";
 
 export const LESSON_PROFICIENCIES: Record<string, string[]> = {
   "lesson-01": ["up-and-running", "pages-that-connect", "done-means-done"],
-  "lesson-02": ["every-screen"],
+  "lesson-02": ["works-on-every-screen"],
   "lesson-03": ["data-drives-the-page"],
   "lesson-04": ["state-of-mind"],
   "lesson-05": ["agent-rules", "say-it-precisely", "the-loop"],

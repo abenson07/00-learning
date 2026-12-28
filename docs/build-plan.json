@@ -706,7 +706,7 @@
                 "every required state has at least one learner",
                 "running twice adds none"
               ],
-              "status": "todo"
+              "status": "done"
             },
             {
               "id": "4.2.2",
