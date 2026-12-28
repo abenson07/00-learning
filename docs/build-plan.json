@@ -735,7 +735,7 @@
                 "each scenario reaches its end state from a fresh seed",
                 "clock refuses to run in production"
               ],
-              "status": "todo"
+              "status": "done"
             },
             {
               "id": "4.2.4",
