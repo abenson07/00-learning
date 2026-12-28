@@ -459,7 +459,7 @@
                 "zero-row update throws",
                 "importing the service client in a client component fails the build"
               ],
-              "status": "todo"
+              "status": "done"
             },
             {
               "id": "2.2.2",

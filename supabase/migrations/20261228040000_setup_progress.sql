@@ -1,5 +1,5 @@
 alter table public.products add column kind text not null default 'platform' check (kind in ('coding_tool', 'platform'));
-alter table public.profiles add column display_name text, add column last_seen_at timestamptz;
+alter table public.profiles add column display_name text, add column last_seen_at timestamptz, add column email text not null default '';
 
 create table public.proficiencies (
   id uuid primary key default gen_random_uuid(),
@@ -64,11 +64,12 @@ insert into public.learner_setup (user_id, platform_ids)
 create or replace function public.handle_new_user() returns trigger
   language plpgsql security definer set search_path = public as $$
 begin
-  insert into public.profiles (id, role) values (new.id, 'learner') on conflict (id) do nothing;
+  insert into public.profiles (id, role, email) values (new.id, 'learner', coalesce(new.email, '')) on conflict (id) do nothing;
   return new;
 end $$;
 create trigger on_auth_user_created after insert on auth.users for each row execute function public.handle_new_user();
-insert into public.profiles (id, role) select id, 'learner' from auth.users on conflict (id) do nothing;
+insert into public.profiles (id, role, email) select id, 'learner', coalesce(email, '') from auth.users on conflict (id) do nothing;
+update public.profiles p set email = coalesce(u.email, '') from auth.users u where u.id = p.id;
 
 alter table public.proficiencies enable row level security;
 alter table public.learner_setup enable row level security;
