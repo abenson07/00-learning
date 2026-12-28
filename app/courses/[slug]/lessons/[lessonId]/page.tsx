@@ -88,7 +88,7 @@ export default async function LessonPage({ params, searchParams }: Props) {
           finished={loaded.state === "completed"}
           justFinished={query.done === "1"}
           nextLessonId={course.lessons.find((l) => l.number > lesson.number)?.id ?? null}
-          videoUrl={flags.videoSlots === true ? (videos[0]?.video_url ?? null) : null}
+          video={flags.videoSlots === true && videos[0] ? { title: videos[0].title, url: videos[0].video_url } : null}
           error={query.error}
         />
         {reading && (

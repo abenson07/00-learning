@@ -2,6 +2,7 @@ import { FileText } from "lucide-react";
 import Link from "next/link";
 
 import { completeLessonAction, tickStepAction } from "@/app/courses/[slug]/lessons/actions";
+import { VideoSlot } from "@/components/courses/video-slot";
 import { AcceptanceCriteriaList } from "@/components/lesson/acceptance-criteria-list";
 import { DirectionTabs } from "@/components/lesson/direction-tabs";
 import { CopyableCommandBlock, ExamplePromptCopyLink } from "@/components/lesson/plan-step-client";
@@ -27,7 +28,7 @@ export type LessonViewProps = {
   finished: boolean;
   justFinished: boolean;
   nextLessonId: string | null;
-  videoUrl: string | null;
+  video: { title: string; url: string | null } | null;
   error?: string;
 };
 
@@ -58,7 +59,7 @@ export function LessonContent(p: LessonViewProps) {
           <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">Goal</p>
           <p className="mt-2 text-sm leading-relaxed">{lesson.goal}</p>
         </div>
-        {p.videoUrl && <video controls className="w-full rounded-xl" src={p.videoUrl}><track kind="captions" /></video>}
+        {p.video && <VideoSlot title={p.video.title} url={p.video.url} />}
       </header>
 
       <ReadFirst items={p.reading} path={path} />
