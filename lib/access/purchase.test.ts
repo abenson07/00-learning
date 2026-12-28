@@ -11,13 +11,18 @@ const now = new Date("2026-06-01T00:00:00Z");
 const base = { userId: personaId("new"), idempotencyKey: "k1", now, discountPercent: 0, allowBundle: true };
 
 describe("purchase", () => {
-  it("writes one purchase on a double submit, priced from the server", async () => {
+  it("writes one purchase on a double submit", async () => {
     const store = createMemoryStore(buildSeed(now));
-    await store.update("tracks", { id: TRACKS.movie }, { price_cents: 4900 });
     const a = await purchaseCourses(store, { ...base, trackIds: [TRACKS.movie] });
     const b = await purchaseCourses(store, { ...base, trackIds: [TRACKS.movie] });
-    expect([b.id, a.price_cents]).toEqual([a.id, 4900]);
+    expect(b.id).toBe(a.id);
     expect(await store.find("purchases", { where: { user_id: base.userId } })).toHaveLength(1);
+  });
+  it("prices from the server, and the stand-in payment refuses anything above $0", async () => {
+    const store = createMemoryStore(buildSeed(now));
+    await store.update("tracks", { id: TRACKS.movie }, { price_cents: 4900 });
+    await expect(purchaseCourses(store, { ...base, trackIds: [TRACKS.movie] })).rejects.toThrow("free checkouts");
+    expect(await store.find("purchases", { where: { user_id: base.userId } })).toHaveLength(0);
   });
   it("leaves nothing behind when it refuses", async () => {
     const store = createMemoryStore(buildSeed(now));

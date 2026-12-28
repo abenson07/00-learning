@@ -583,7 +583,7 @@
                 "above $0 is refused",
                 "same idempotency key returns the same receipt"
               ],
-              "status": "todo"
+              "status": "done"
             },
             {
               "id": "3.1.7",

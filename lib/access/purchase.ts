@@ -4,6 +4,7 @@
  */
 import { findOne, insertOne, type Store } from "@/lib/db/store";
 import type { Row } from "@/lib/db/types";
+import { getPayment } from "@/lib/services/payment";
 import { bundleTotal } from "./bundle";
 import { effectiveStatus, expiryFor } from "./rules";
 
@@ -35,9 +36,10 @@ export async function purchaseCourses(store: Store, input: PurchaseInput): Promi
     if (existing && effectiveStatus(existing, now) !== "lapsed") throw new Error(`You already have ${track.title}.`);
   }
   const { total, discount } = bundleTotal(tracks.map((t) => t.price_cents), input.discountPercent);
+  const { receiptId } = await getPayment().checkout({ totalCents: total, idempotencyKey: input.idempotencyKey });
   const row = {
     user_id: userId, items: tracks.map((t) => t.slug), price_cents: total, discount_percent: discount, offering: null,
-    receipt_id: `fake-${crypto.randomUUID().slice(0, 8)}`, idempotency_key: input.idempotencyKey,
+    receipt_id: receiptId, idempotency_key: input.idempotencyKey,
   };
   if (store.rpc) {
     return (await store.rpc("purchase_courses", {
