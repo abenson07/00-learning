@@ -1248,7 +1248,7 @@
                 "learnByHand off removes terminal",
                 "toolDirections off shows default only"
               ],
-              "status": "todo"
+              "status": "done"
             },
             {
               "id": "7.2.2",
