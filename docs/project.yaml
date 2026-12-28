@@ -1,0 +1,15 @@
+name: Build School
+category: Paid Products
+kind: ongoing
+description: A web app where designers learn to build apps with courses, lessons, quizzes and a reader with AI help.
+history: A highlighting prototype in March 2026, then rebuilt. The full build on fake data was merged on December 28.
+views:
+  - id: main-flow
+    name: Main flow
+    type: canvas
+    source: docs/canvas/main-flow.json
+  - id: handoff
+    name: Handoff
+    type: docs
+    source: docs/handoff.md
+    note: What is a stand-in and how to run it for real

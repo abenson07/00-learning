@@ -1,0 +1,12 @@
+## Project Viewer
+Alex looks at this project in Project Viewer, a desktop app. It shows only what `docs/project.yaml` lists, in the formats in `docs/FORMAT.md`. Nothing else in `docs/` shows.
+
+Read `docs/FORMAT.md` before you make anything for Alex to look at (a flow, screen, plan, list, model or room), before starting a piece of work, and when given an ID like `project/view#object`. It is the same in every project. This project's own rules go here, not there.
+
+## How this project works
+- **Views:** Main flow shows the learner's path. Handoff is `docs/handoff.md`. `docs/build-plan.json` stays the task list, so there is no separate build order.
+- **A round:** `npm run lint`, `npm run typecheck` and `npm test` pass, and the pictures of changed screens are redone.
+- **Checks:** look at the screen on demo data (`npm run dev` with no Supabase settings) at 390px and 1440px.
+- **His part:** service accounts and keys, prices, privacy wording, and real lesson text in place of "Stand-in text".
+- **Change or work:** new wording or styling on one screen is a change. A new flow or connecting a real service is work.
+- Flow screens are screenshots in `docs/canvas/shots/`, by Alex's choice, not live addresses. They are PNG copies of `review/` pictures. After changing how a screen looks, run `npm run review` against a demo server (see `review/capture.ts`) and copy only that screen's picture again.
