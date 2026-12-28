@@ -19,3 +19,13 @@ describe("article access", () => {
     expect(canOpen(midway, { slug: "not-in-any-lesson" })).toBe(true);
   });
 });
+
+describe("article access across course states", () => {
+  const firstSlug = async (store: ReturnType<typeof createMemoryStore>) => lessonSlugs((await store.find("lesson_plan_versions", { where: { lesson_plan_slug: "movie-tracker" } }))[0].content.lessons[0])[0];
+  it("keeps a completed course readable until it expires", async () => {
+    const store = createMemoryStore(buildSeed(now));
+    const slug = await firstSlug(store);
+    expect(canOpen(await articleAccess(store, personaId("completed"), now, false), { slug })).toBe(true);
+    expect(canOpen(await articleAccess(store, personaId("completed"), new Date("2027-01-01"), false), { slug })).toBe(false);
+  });
+});
