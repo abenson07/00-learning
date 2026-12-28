@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 
@@ -16,18 +17,18 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   return (
     <div className="mx-auto min-h-svh w-full max-w-5xl p-4 md:p-6">
       <nav className="mb-6 flex flex-wrap gap-4 border-b pb-3 text-sm">
-        <a href="/admin/articles" className="hover:underline">
+        <Link href="/admin/articles" className="hover:underline">
           Articles
-        </a>
-        <a href="/admin/tracks" className="hover:underline">
+        </Link>
+        <Link href="/admin/tracks" className="hover:underline">
           Tracks
-        </a>
-        <a href="/admin/batches" className="hover:underline">
+        </Link>
+        <Link href="/admin/batches" className="hover:underline">
           Content batches
-        </a>
-        <a href="/admin/queues" className="hover:underline">
+        </Link>
+        <Link href="/admin/queues" className="hover:underline">
           Content queues
-        </a>
+        </Link>
       </nav>
       <Suspense fallback={<div className="h-48 animate-pulse rounded-md bg-muted" />}>
         <AdminGate>{children}</AdminGate>

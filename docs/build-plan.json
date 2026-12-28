@@ -120,7 +120,7 @@
               "tests": [
                 "lint and typecheck exit 0"
               ],
-              "status": "todo"
+              "status": "done"
             }
           ]
         },
