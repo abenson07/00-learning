@@ -1303,7 +1303,7 @@
                 "new criterion on a finished lesson leaves it finished",
                 "optional lesson never blocks"
               ],
-              "status": "todo"
+              "status": "done"
             },
             {
               "id": "7.3.3",
