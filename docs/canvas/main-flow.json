@@ -1,0 +1,38 @@
+{
+  "name": "Main flow",
+  "kind": "flow",
+  "screens": [
+    { "id": "marketing", "name": "Marketing page", "w": 1440, "h": 850, "src": "docs/canvas/shots/marketing.png" },
+    { "id": "sign-up", "name": "Sign up", "w": 1440, "h": 850, "src": "docs/canvas/shots/sign-up.png" },
+    { "id": "setup", "name": "Workspace setup", "w": 1440, "h": 850, "src": "docs/canvas/shots/setup.png" },
+    { "id": "dashboard-empty", "name": "Dashboard, no course", "w": 1440, "h": 850, "src": "docs/canvas/shots/dashboard-empty.png" },
+    { "id": "courses", "name": "Courses", "w": 1440, "h": 850, "src": "docs/canvas/shots/courses.png" },
+    { "id": "course-page", "name": "Course page", "w": 1440, "h": 850, "src": "docs/canvas/shots/course-page.png" },
+    { "id": "checkout", "name": "Checkout", "w": 1440, "h": 850, "src": "docs/canvas/shots/checkout.png" },
+    { "id": "receipt", "name": "Receipt", "w": 1440, "h": 850, "src": "docs/canvas/shots/receipt.png" },
+    { "id": "dashboard", "name": "Dashboard", "w": 1440, "h": 850, "src": "docs/canvas/shots/dashboard.png" },
+    { "id": "lesson-read-first", "name": "Lesson: read first", "w": 1440, "h": 850, "src": "docs/canvas/shots/lesson-read-first.png" },
+    { "id": "reader", "name": "Reader", "w": 1440, "h": 850, "src": "docs/canvas/shots/reader.png" },
+    { "id": "my-notes", "name": "My notes", "w": 1440, "h": 850, "src": "docs/canvas/shots/my-notes.png" },
+    { "id": "lesson-steps", "name": "Lesson: steps", "w": 1440, "h": 850, "src": "docs/canvas/shots/lesson-steps.png" },
+    { "id": "quiz", "name": "Lesson quiz", "w": 1440, "h": 850, "src": "docs/canvas/shots/quiz.png" },
+    { "id": "access-ended", "name": "Access ended", "w": 1440, "h": 850, "src": "docs/canvas/shots/access-ended.png" }
+  ],
+  "links": [
+    { "from": "marketing", "to": "sign-up", "label": "Sign up" },
+    { "from": "sign-up", "to": "setup", "label": "New account" },
+    { "from": "setup", "to": "dashboard-empty", "label": "Save" },
+    { "from": "dashboard-empty", "to": "courses", "label": "See courses" },
+    { "from": "courses", "to": "course-page", "label": "Picks a course" },
+    { "from": "course-page", "to": "checkout", "label": "Buy" },
+    { "from": "checkout", "to": "receipt", "label": "Confirm" },
+    { "from": "receipt", "to": "dashboard", "label": "Starts the course" },
+    { "from": "dashboard", "to": "lesson-read-first", "label": "Continue" },
+    { "from": "lesson-read-first", "to": "reader", "label": "Opens an article" },
+    { "from": "reader", "to": "my-notes", "label": "Highlights and notes" },
+    { "from": "lesson-read-first", "to": "lesson-steps", "label": "Scrolls to steps" },
+    { "from": "lesson-steps", "to": "quiz", "label": "Take the quiz" },
+    { "from": "dashboard", "to": "access-ended", "label": "Time runs out" },
+    { "from": "access-ended", "to": "checkout", "label": "Buy again" }
+  ]
+}
