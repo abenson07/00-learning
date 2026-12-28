@@ -513,7 +513,7 @@
                 "out-of-scope fixture is refused",
                 "token counts are above zero"
               ],
-              "status": "todo"
+              "status": "done"
             },
             {
               "id": "3.1.2",
