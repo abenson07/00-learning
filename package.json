@@ -8,7 +8,11 @@
     "generate:lesson-plan-seed": "node scripts/generate-lesson-plan-seed.mjs",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "test:db": "tsx scripts/test-db.ts"
+    "test:db": "tsx scripts/test-db.ts",
+    "scenario": "tsx --conditions=react-server scripts/scenario.ts",
+    "clock": "tsx --conditions=react-server scripts/clock.ts",
+    "db:push": "tsx --conditions=react-server scripts/db-push.ts",
+    "convert-articles": "tsx --conditions=react-server scripts/convert-articles.ts"
   },
   "dependencies": {
     "@radix-ui/react-checkbox": "^1.3.1",

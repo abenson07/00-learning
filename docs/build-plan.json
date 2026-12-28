@@ -749,7 +749,7 @@
                 "a failed file stops the run",
                 "a non-test project is refused"
               ],
-              "status": "todo"
+              "status": "done"
             }
           ]
         },
