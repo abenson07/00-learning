@@ -1,0 +1,39 @@
+{
+  "name": "Badges and refreshers",
+  "kind": "flow",
+  "screens": [
+    {
+      "id": "profile",
+      "name": "Profile with badges",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/profile.png"
+    },
+    {
+      "id": "next-course",
+      "name": "A later course",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/proficiency-carry-over-02.png"
+    },
+    {
+      "id": "refresher",
+      "name": "Known reading is optional",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/proficiency-carry-over-03.png"
+    }
+  ],
+  "links": [
+    {
+      "from": "profile",
+      "to": "next-course",
+      "label": "Finds another course"
+    },
+    {
+      "from": "next-course",
+      "to": "refresher",
+      "label": "Buys and starts it"
+    }
+  ]
+}

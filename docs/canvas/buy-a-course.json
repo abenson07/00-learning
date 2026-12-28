@@ -1,0 +1,51 @@
+{
+  "name": "Buy a course",
+  "kind": "flow",
+  "screens": [
+    {
+      "id": "courses",
+      "name": "Courses",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/courses.png"
+    },
+    {
+      "id": "course",
+      "name": "Course page, not bought",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/buying-a-course-02.png"
+    },
+    {
+      "id": "checkout",
+      "name": "Checkout",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/buying-a-course-03.png"
+    },
+    {
+      "id": "receipt",
+      "name": "Receipt",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/buying-a-course-04.png"
+    }
+  ],
+  "links": [
+    {
+      "from": "courses",
+      "to": "course",
+      "label": "Picks a course"
+    },
+    {
+      "from": "course",
+      "to": "checkout",
+      "label": "Buy"
+    },
+    {
+      "from": "checkout",
+      "to": "receipt",
+      "label": "Confirm"
+    }
+  ]
+}

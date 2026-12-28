@@ -1,0 +1,39 @@
+{
+  "name": "Edit a course or lesson",
+  "kind": "flow",
+  "screens": [
+    {
+      "id": "list",
+      "name": "Courses and articles",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/admin-courses.png"
+    },
+    {
+      "id": "course",
+      "name": "Course settings",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/admin-courses-slug.png"
+    },
+    {
+      "id": "lesson",
+      "name": "Lesson editor",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/publishing-and-versions-04.png"
+    }
+  ],
+  "links": [
+    {
+      "from": "list",
+      "to": "course",
+      "label": "Opens a course"
+    },
+    {
+      "from": "course",
+      "to": "lesson",
+      "label": "Edit a lesson"
+    }
+  ]
+}

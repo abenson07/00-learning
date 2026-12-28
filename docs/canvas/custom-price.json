@@ -1,0 +1,39 @@
+{
+  "name": "A bigger idea",
+  "kind": "flow",
+  "screens": [
+    {
+      "id": "waiting",
+      "name": "Waiting for a price",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/idea-to-plan-10.png"
+    },
+    {
+      "id": "quote",
+      "name": "Alex sends a quote",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/idea-to-plan-11.png"
+    },
+    {
+      "id": "pay",
+      "name": "The quote",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/idea-to-plan-12.png"
+    }
+  ],
+  "links": [
+    {
+      "from": "waiting",
+      "to": "quote",
+      "label": "Alex gets it"
+    },
+    {
+      "from": "quote",
+      "to": "pay",
+      "label": "Send quote"
+    }
+  ]
+}

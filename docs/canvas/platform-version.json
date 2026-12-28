@@ -1,0 +1,27 @@
+{
+  "name": "Article for another platform",
+  "kind": "flow",
+  "screens": [
+    {
+      "id": "original",
+      "name": "Database article",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/variants-01.png"
+    },
+    {
+      "id": "firebase",
+      "name": "Firebase version",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/variants-02.png"
+    }
+  ],
+  "links": [
+    {
+      "from": "original",
+      "to": "firebase",
+      "label": "Its Firebase version"
+    }
+  ]
+}

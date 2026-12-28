@@ -1,0 +1,51 @@
+{
+  "name": "Describe and pay",
+  "kind": "flow",
+  "screens": [
+    {
+      "id": "blank",
+      "name": "Plan my idea",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/ideas.png"
+    },
+    {
+      "id": "described",
+      "name": "Idea described",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/idea-to-plan-01.png"
+    },
+    {
+      "id": "size",
+      "name": "Pick a size",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/idea-to-plan-02.png"
+    },
+    {
+      "id": "pay",
+      "name": "Ready to pay",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/idea-to-plan-03.png"
+    }
+  ],
+  "links": [
+    {
+      "from": "blank",
+      "to": "described",
+      "label": "Types an idea"
+    },
+    {
+      "from": "described",
+      "to": "size",
+      "label": "Size my idea"
+    },
+    {
+      "from": "size",
+      "to": "pay",
+      "label": "Continue"
+    }
+  ]
+}

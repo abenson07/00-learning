@@ -1,0 +1,63 @@
+{
+  "name": "Find an article",
+  "kind": "flow",
+  "screens": [
+    {
+      "id": "library",
+      "name": "Library",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/library.png"
+    },
+    {
+      "id": "search",
+      "name": "Search",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/library-02.png"
+    },
+    {
+      "id": "read-ahead",
+      "name": "Read ahead on the dashboard",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/library-03.png"
+    },
+    {
+      "id": "locked",
+      "name": "No course, all locked",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/library-04.png"
+    },
+    {
+      "id": "article",
+      "name": "Article",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/articles-id.png"
+    }
+  ],
+  "links": [
+    {
+      "from": "library",
+      "to": "search",
+      "label": "Searches"
+    },
+    {
+      "from": "search",
+      "to": "article",
+      "label": "Opens one"
+    },
+    {
+      "from": "read-ahead",
+      "to": "article",
+      "label": "Opens one"
+    },
+    {
+      "from": "library",
+      "to": "locked",
+      "label": "Without a course"
+    }
+  ]
+}

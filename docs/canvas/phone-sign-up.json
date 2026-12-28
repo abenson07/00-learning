@@ -1,0 +1,39 @@
+{
+  "name": "Phone, sign up",
+  "kind": "flow",
+  "screens": [
+    {
+      "id": "sign-up",
+      "name": "Sign up",
+      "w": 390,
+      "h": 844,
+      "src": "docs/canvas/shots/auth-sign-up-phone.png"
+    },
+    {
+      "id": "check-email",
+      "name": "Check your email",
+      "w": 390,
+      "h": 844,
+      "src": "docs/canvas/shots/auth-sign-up-success-phone.png"
+    },
+    {
+      "id": "setup",
+      "name": "Workspace setup",
+      "w": 390,
+      "h": 844,
+      "src": "docs/canvas/shots/setup-phone.png"
+    }
+  ],
+  "links": [
+    {
+      "from": "sign-up",
+      "to": "check-email",
+      "label": "Sends the form"
+    },
+    {
+      "from": "check-email",
+      "to": "setup",
+      "label": "Confirms"
+    }
+  ]
+}

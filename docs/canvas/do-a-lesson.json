@@ -1,0 +1,39 @@
+{
+  "name": "Do a lesson",
+  "kind": "flow",
+  "screens": [
+    {
+      "id": "read-first",
+      "name": "Read first",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/courses-slug-lessons-lessonId.png"
+    },
+    {
+      "id": "steps",
+      "name": "Steps",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/a-lesson-start-to-finish-02.png"
+    },
+    {
+      "id": "criteria",
+      "name": "Acceptance criteria",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/a-lesson-start-to-finish-03.png"
+    }
+  ],
+  "links": [
+    {
+      "from": "read-first",
+      "to": "steps",
+      "label": "Scrolls down"
+    },
+    {
+      "from": "steps",
+      "to": "criteria",
+      "label": "Scrolls down"
+    }
+  ]
+}

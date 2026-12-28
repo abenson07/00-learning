@@ -1,0 +1,63 @@
+{
+  "name": "Lists and system",
+  "kind": "flow",
+  "screens": [
+    {
+      "id": "admin",
+      "name": "Admin home",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/admin.png"
+    },
+    {
+      "id": "lists",
+      "name": "Lists",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/admin-lists.png"
+    },
+    {
+      "id": "levels",
+      "name": "One list",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/admin-lists-name.png"
+    },
+    {
+      "id": "system",
+      "name": "System",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/admin-system.png"
+    },
+    {
+      "id": "clock",
+      "name": "Test clock moved a week",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/expiry-02.png"
+    }
+  ],
+  "links": [
+    {
+      "from": "admin",
+      "to": "lists",
+      "label": "Lists"
+    },
+    {
+      "from": "lists",
+      "to": "levels",
+      "label": "Levels"
+    },
+    {
+      "from": "admin",
+      "to": "system",
+      "label": "System"
+    },
+    {
+      "from": "system",
+      "to": "clock",
+      "label": "Forward a week"
+    }
+  ]
+}

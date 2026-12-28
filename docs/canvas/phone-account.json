@@ -1,0 +1,46 @@
+{
+  "name": "Phone, account",
+  "kind": "flow",
+  "screens": [
+    {
+      "id": "dashboard",
+      "name": "Dashboard",
+      "w": 390,
+      "h": 844,
+      "src": "docs/canvas/shots/home-phone.png"
+    },
+    {
+      "id": "profile",
+      "name": "Profile",
+      "w": 390,
+      "h": 844,
+      "src": "docs/canvas/shots/profile-phone.png"
+    },
+    {
+      "id": "settings",
+      "name": "Settings",
+      "w": 390,
+      "h": 844,
+      "src": "docs/canvas/shots/settings-phone.png"
+    },
+    {
+      "id": "privacy",
+      "name": "Privacy policy",
+      "w": 390,
+      "h": 844,
+      "src": "docs/canvas/shots/privacy-phone.png"
+    }
+  ],
+  "links": [
+    {
+      "from": "dashboard",
+      "to": "profile",
+      "label": "Profile"
+    },
+    {
+      "from": "dashboard",
+      "to": "settings",
+      "label": "Settings"
+    }
+  ]
+}

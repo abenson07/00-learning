@@ -1,0 +1,51 @@
+{
+  "name": "Edit a live article",
+  "kind": "flow",
+  "screens": [
+    {
+      "id": "list",
+      "name": "Courses and articles",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/admin-courses.png"
+    },
+    {
+      "id": "draft",
+      "name": "Draft edit",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/publishing-and-versions-01.png"
+    },
+    {
+      "id": "learner",
+      "name": "Learners still see the old one",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/publishing-and-versions-02.png"
+    },
+    {
+      "id": "published",
+      "name": "Published",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/publishing-and-versions-03.png"
+    }
+  ],
+  "links": [
+    {
+      "from": "list",
+      "to": "draft",
+      "label": "Edit"
+    },
+    {
+      "from": "draft",
+      "to": "learner",
+      "label": "Before publishing"
+    },
+    {
+      "from": "draft",
+      "to": "published",
+      "label": "Approve, then Publish"
+    }
+  ]
+}

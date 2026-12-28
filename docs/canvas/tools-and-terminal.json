@@ -1,0 +1,27 @@
+{
+  "name": "Directions for each tool",
+  "kind": "flow",
+  "screens": [
+    {
+      "id": "tabs",
+      "name": "A tab for each tool",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/a-lesson-start-to-finish-09.png"
+    },
+    {
+      "id": "terminal",
+      "name": "The terminal way",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/a-lesson-start-to-finish-10.png"
+    }
+  ],
+  "links": [
+    {
+      "from": "tabs",
+      "to": "terminal",
+      "label": "Learning Git by hand"
+    }
+  ]
+}

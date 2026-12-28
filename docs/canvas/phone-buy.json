@@ -1,0 +1,51 @@
+{
+  "name": "Phone, courses",
+  "kind": "flow",
+  "screens": [
+    {
+      "id": "courses",
+      "name": "Courses",
+      "w": 390,
+      "h": 844,
+      "src": "docs/canvas/shots/courses-phone.png"
+    },
+    {
+      "id": "checkout",
+      "name": "Checkout",
+      "w": 390,
+      "h": 844,
+      "src": "docs/canvas/shots/checkout-phone.png"
+    },
+    {
+      "id": "course",
+      "name": "Course page",
+      "w": 390,
+      "h": 844,
+      "src": "docs/canvas/shots/courses-slug-phone.png"
+    },
+    {
+      "id": "lesson",
+      "name": "Lesson",
+      "w": 390,
+      "h": 844,
+      "src": "docs/canvas/shots/courses-slug-lessons-lessonId-phone.png"
+    }
+  ],
+  "links": [
+    {
+      "from": "courses",
+      "to": "checkout",
+      "label": "Buy several at once"
+    },
+    {
+      "from": "checkout",
+      "to": "course",
+      "label": "Confirm, then start"
+    },
+    {
+      "from": "course",
+      "to": "lesson",
+      "label": "Continue"
+    }
+  ]
+}

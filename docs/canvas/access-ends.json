@@ -1,0 +1,51 @@
+{
+  "name": "Access runs out",
+  "kind": "flow",
+  "screens": [
+    {
+      "id": "three-days",
+      "name": "Three days left",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/expiry-01.png"
+    },
+    {
+      "id": "ended",
+      "name": "Access ended",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/expiry-03.png"
+    },
+    {
+      "id": "bought-again",
+      "name": "Bought again",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/expiry-04.png"
+    },
+    {
+      "id": "kept",
+      "name": "Finished lessons are kept",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/expiry-05.png"
+    }
+  ],
+  "links": [
+    {
+      "from": "three-days",
+      "to": "ended",
+      "label": "Time runs out"
+    },
+    {
+      "from": "ended",
+      "to": "bought-again",
+      "label": "Buy again"
+    },
+    {
+      "from": "bought-again",
+      "to": "kept",
+      "label": "Scrolls down"
+    }
+  ]
+}

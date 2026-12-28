@@ -1,0 +1,70 @@
+{
+  "name": "Wrong quiz answers",
+  "kind": "variants",
+  "screens": [
+    {
+      "id": "quiz",
+      "name": "Quiz opens",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/a-lesson-start-to-finish-04.png"
+    },
+    {
+      "id": "all-off",
+      "name": "All three off",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/quiz-behaviors-01.png"
+    },
+    {
+      "id": "passage",
+      "name": "Link to the passage",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/quiz-behaviors-02.png"
+    },
+    {
+      "id": "show-answer",
+      "name": "Show the answer",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/quiz-behaviors-03.png"
+    },
+    {
+      "id": "retry",
+      "name": "Retry until right",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/quiz-behaviors-04.png"
+    },
+    {
+      "id": "all-on",
+      "name": "All three on",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/quiz-behaviors-05.png"
+    }
+  ],
+  "links": [
+    {
+      "from": "quiz",
+      "to": "all-off"
+    },
+    {
+      "from": "quiz",
+      "to": "passage"
+    },
+    {
+      "from": "quiz",
+      "to": "show-answer"
+    },
+    {
+      "from": "quiz",
+      "to": "retry"
+    },
+    {
+      "from": "quiz",
+      "to": "all-on"
+    }
+  ]
+}

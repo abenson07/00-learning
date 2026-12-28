@@ -1,0 +1,39 @@
+{
+  "name": "Log in",
+  "kind": "flow",
+  "screens": [
+    {
+      "id": "log-in",
+      "name": "Log in",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/auth-login.png"
+    },
+    {
+      "id": "dashboard",
+      "name": "Dashboard",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/home.png"
+    },
+    {
+      "id": "error",
+      "name": "Something went wrong",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/auth-error.png"
+    }
+  ],
+  "links": [
+    {
+      "from": "log-in",
+      "to": "dashboard",
+      "label": "Login"
+    },
+    {
+      "from": "log-in",
+      "to": "error",
+      "label": "A bad email link"
+    }
+  ]
+}

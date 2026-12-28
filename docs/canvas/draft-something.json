@@ -1,0 +1,51 @@
+{
+  "name": "Draft something new",
+  "kind": "flow",
+  "screens": [
+    {
+      "id": "admin",
+      "name": "Admin home",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/admin.png"
+    },
+    {
+      "id": "create",
+      "name": "Create",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/admin-create.png"
+    },
+    {
+      "id": "notes",
+      "name": "Notes typed",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/admin-create-and-review-01.png"
+    },
+    {
+      "id": "batch",
+      "name": "Drafts to review",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/admin-create-and-review-02.png"
+    }
+  ],
+  "links": [
+    {
+      "from": "admin",
+      "to": "create",
+      "label": "Create"
+    },
+    {
+      "from": "create",
+      "to": "notes",
+      "label": "Types notes"
+    },
+    {
+      "from": "notes",
+      "to": "batch",
+      "label": "Draft it"
+    }
+  ]
+}

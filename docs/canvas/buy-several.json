@@ -1,0 +1,51 @@
+{
+  "name": "Buy several courses",
+  "kind": "flow",
+  "screens": [
+    {
+      "id": "empty",
+      "name": "Checkout, nothing picked",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/checkout.png"
+    },
+    {
+      "id": "picked",
+      "name": "Checkout, two picked",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/bundles-01.png"
+    },
+    {
+      "id": "receipt",
+      "name": "Receipt for two",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/bundles-02.png"
+    },
+    {
+      "id": "not-started",
+      "name": "Both not started",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/bundles-03.png"
+    }
+  ],
+  "links": [
+    {
+      "from": "empty",
+      "to": "picked",
+      "label": "Picks two"
+    },
+    {
+      "from": "picked",
+      "to": "receipt",
+      "label": "Confirm"
+    },
+    {
+      "from": "receipt",
+      "to": "not-started",
+      "label": "Back to Courses"
+    }
+  ]
+}

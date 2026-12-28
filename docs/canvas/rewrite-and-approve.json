@@ -1,0 +1,39 @@
+{
+  "name": "Rewrite and approve",
+  "kind": "flow",
+  "screens": [
+    {
+      "id": "batch-note",
+      "name": "Note on everything but one",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/admin-create-and-review-05.png"
+    },
+    {
+      "id": "round-two",
+      "name": "Round two",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/admin-create-and-review-06.png"
+    },
+    {
+      "id": "approved",
+      "name": "Approved, not live yet",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/admin-create-and-review-07.png"
+    }
+  ],
+  "links": [
+    {
+      "from": "batch-note",
+      "to": "round-two",
+      "label": "Rewrite from my notes"
+    },
+    {
+      "from": "round-two",
+      "to": "approved",
+      "label": "Approve all"
+    }
+  ]
+}
