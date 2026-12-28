@@ -27,7 +27,7 @@ export function CopyableCommandBlock({
     <div className="space-y-3">
       <p className="text-sm font-medium text-foreground">Run in terminal at your root</p>
       <div className="flex items-stretch overflow-hidden rounded-lg bg-zinc-800 dark:bg-zinc-900">
-        <pre className="min-w-0 flex-1 overflow-x-auto p-3.5 font-mono text-[13px] leading-relaxed text-zinc-100">
+        <pre tabIndex={0} aria-label="Command" className="min-w-0 flex-1 overflow-x-auto p-3.5 font-mono text-[13px] leading-relaxed text-zinc-100">
           <code>{commandText}</code>
         </pre>
         <button

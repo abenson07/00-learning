@@ -113,7 +113,7 @@ export function AppSidebar({
       </nav>
 
       <div className="mt-8 flex min-h-0 flex-1 flex-col">
-        <p className="mb-2 pl-1 text-[11px] font-medium uppercase tracking-wider text-zinc-500">
+        <p className="mb-2 pl-1 text-[11px] font-medium uppercase tracking-wider text-zinc-600 dark:text-zinc-400">
           Recently viewed
         </p>
         <div className="flex min-h-0 flex-1 flex-col gap-0.5 overflow-y-auto pr-1">
@@ -127,7 +127,7 @@ export function AppSidebar({
               </div>
             ))}
           {!showPlaceholders && list.length === 0 && (
-            <p className="rounded-md px-2.5 py-3 text-center text-xs leading-relaxed text-zinc-500">
+            <p className="rounded-md px-2.5 py-3 text-center text-xs leading-relaxed text-zinc-600 dark:text-zinc-400">
               Nothing here yet. Browse the library to get started.
             </p>
           )}
