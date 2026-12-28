@@ -436,7 +436,7 @@
               "tests": [
                 "db: learner upload is refused"
               ],
-              "status": "todo"
+              "status": "done"
             }
           ]
         },
