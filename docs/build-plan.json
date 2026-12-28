@@ -1009,7 +1009,7 @@
                 "default expiry is manualFlagDefaultDays",
                 "never expires works"
               ],
-              "status": "todo"
+              "status": "done"
             },
             {
               "id": "5.3.5",
