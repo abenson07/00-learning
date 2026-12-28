@@ -162,7 +162,7 @@
                 "APP_ENV=production throws",
                 "missing variables skip"
               ],
-              "status": "todo"
+              "status": "done"
             },
             {
               "id": "0.2.3",
