@@ -1222,7 +1222,7 @@
                 "ticks do not unlock",
                 "locked lesson refuses a tick"
               ],
-              "status": "todo"
+              "status": "done"
             }
           ]
         },
