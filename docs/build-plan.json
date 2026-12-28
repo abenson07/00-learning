@@ -2022,7 +2022,7 @@
                 "live version is unchanged by a draft",
                 "stale save warns instead of overwriting"
               ],
-              "status": "todo"
+              "status": "done"
             }
           ]
         },
