@@ -65,6 +65,10 @@
     {
       "topic": "Screenshots",
       "decision": "Every finished screen, 1440 by 850 at 2x, kept in the repo."
+    },
+    {
+      "topic": "Demo mode (2026-12-28)",
+      "decision": "The app must build and be viewable on fake data with no database. Demo mode does that. The hosted test database is a later step for real sign-in and saved data."
     }
   ],
   "assumptions": [
@@ -76,7 +80,8 @@
     "Alex reads questions from the event log. The AI threads themselves stay private to the learner.",
     "Model prices default to $0.10 in and $0.30 out per million tokens. Public trackers show $0.15 and $0.60 for DeepSeek V4.1 Flash, so check them at handoff. The cost OpenRouter reports is used when present.",
     "ai_usage_events replaces the PRD's ai_usage_windows table, because there are now two windows and a dollar cost.",
-    "OpenRouter ids for Qwen4 35B A3B and Kimi K3.1 Pro are not confirmed yet."
+    "OpenRouter ids for Qwen4 35B A3B and Kimi K3.1 Pro are not confirmed yet.",
+    "Server code reads through the service role after its own access checks, so one code path serves both fake and real data. Row level security still guards direct API calls."
   ],
   "epics": [
     {
@@ -743,6 +748,49 @@
                 "already applied files are skipped",
                 "a failed file stops the run",
                 "a non-test project is refused"
+              ],
+              "status": "todo"
+            }
+          ]
+        },
+        {
+          "id": "4.3",
+          "title": "The app runs with no database",
+          "userStory": "As Alex, I can open the app with fake data and nothing to set up.",
+          "acceptanceCriteria": [
+            "With no Supabase project connected, every screen works on built-in fake data",
+            "A switcher views the app signed out, as different learners, or as admin",
+            "Demo mode never reads or writes a real database",
+            "A Vercel preview opens in demo mode"
+          ],
+          "stories": [
+            {
+              "id": "4.3.1",
+              "title": "Demo mode and server context",
+              "build": "isDemoMode(env): DEMO_MODE=1, a Vercel preview, or no Supabase variables; DEMO_MODE=0 turns it off. One request context gives screens the store, clock, settings, flags and signed-in user. In demo mode the store is in memory, filled from the seed. Changes last only as long as the server instance.",
+              "files": [
+                "lib/server/context.ts",
+                "lib/demo/mode.ts"
+              ],
+              "tests": [
+                "demo with no variables",
+                "preview is demo even with a database connected",
+                "production with a database is never demo",
+                "DEMO_MODE=0 wins"
+              ],
+              "status": "todo"
+            },
+            {
+              "id": "4.3.2",
+              "title": "Fake user switcher",
+              "build": "A small control, in demo mode only, to view as signed out, any seeded learner state, or admin.",
+              "files": [
+                "components/demo/switcher.tsx",
+                "app/demo/actions.ts"
+              ],
+              "tests": [
+                "switching to an unknown user is refused",
+                "the action does nothing outside demo mode"
               ],
               "status": "todo"
             }
