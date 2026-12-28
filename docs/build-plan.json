@@ -569,7 +569,7 @@
                 "75 words gives 30 seconds",
                 "empty block gives no clip"
               ],
-              "status": "todo"
+              "status": "done"
             },
             {
               "id": "3.1.6",
