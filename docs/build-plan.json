@@ -995,7 +995,7 @@
                 "job is safe to run twice",
                 "job without the secret returns 401"
               ],
-              "status": "todo"
+              "status": "done"
             },
             {
               "id": "5.3.4",
