@@ -2172,7 +2172,7 @@
                 "changing access length leaves started courses alone",
                 "bad starter address is refused"
               ],
-              "status": "todo"
+              "status": "done"
             },
             {
               "id": "12.5.2",
