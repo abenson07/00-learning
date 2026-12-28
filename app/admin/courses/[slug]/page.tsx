@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 
-import { courseAction, editLessonAction } from "@/app/admin/actions";
+import { courseAction, editLessonAction, skillLessonAction, tagLessonAction } from "@/app/admin/actions";
 import { Area, Card, Field, Hidden, inputClass, Page, Table, type Notice } from "@/components/admin/ui";
 import { Button } from "@/components/ui/button";
 import { findOne } from "@/lib/db/store";
@@ -19,7 +19,6 @@ export default async function CourseSettings({ params, searchParams }: { params:
   ]);
   const back = `/admin/courses/${slug}`;
   const check = (name: string, label: string, on: boolean) => <label className="flex items-center gap-2 text-sm"><input type="checkbox" name={name} defaultChecked={on} />{label}</label>;
-  const names = (slugs: string[] = []) => slugs.map((s) => proficiencies.find((p) => p.slug === s)?.name ?? s).join(", ");
   return (
     <Page title={track.title} description="Course settings" notice={searchParams}>
       <Card title="Details">
@@ -45,12 +44,26 @@ export default async function CourseSettings({ params, searchParams }: { params:
       <Card title="Lessons">
         <Table head={["Lesson", "Proficiencies", ""]} empty="No published lessons yet." rows={(version?.content.lessons ?? []).map((l) => [
           `${l.number}. ${l.title}`,
-          names(l.proficiencies),
+          <form key="p" action={tagLessonAction} className="space-y-1">
+            <Hidden back={back} slug={slug} lesson={l.id} />
+            {proficiencies.map((p) => <label key={p.id} className="mr-3 inline-flex items-center gap-1"><input type="checkbox" name="proficiency" value={p.slug} defaultChecked={l.proficiencies?.includes(p.slug)} />{p.name}</label>)}
+            <Button size="sm" variant="outline">Save tags</Button>
+          </form>,
           <form key="e" action={editLessonAction}><Hidden back={back} slug={slug} lesson={l.id} /><Button size="sm" variant="outline">Edit</Button></form>,
         ])} />
       </Card>
       <Card title="Skill lessons (optional)">
         <Table head={["Lesson", "Proficiency", "After lesson"]} rows={skills.map((s) => [s.lesson.title, proficiencies.find((p) => p.id === s.proficiency_id)?.name ?? "", s.after_lesson_number])} />
+        <form action={skillLessonAction} className="space-y-2">
+          <Hidden back={back} track={track.id} />
+          <label className="block text-sm font-medium">Skill
+            <select name="skill" className={`mt-1 ${inputClass}`}>{proficiencies.filter((p) => p.learnable_by_hand).map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}</select>
+          </label>
+          <Field label="After lesson number" name="after" type="number" min={0} defaultValue={1} />
+          <Field label="Title" name="title" required />
+          <Area label="Directions" name="body" required />
+          <Button size="sm">Add skill lesson</Button>
+        </form>
       </Card>
     </Page>
   );

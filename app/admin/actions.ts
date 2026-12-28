@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 
 import { endTest, startTest } from "@/lib/admin/ab";
+import { addSkillLesson, tagLesson } from "@/lib/admin/course-extras";
 import { lessonFromForm } from "@/lib/admin/editor";
 import { setDefault } from "@/lib/admin/flags";
 import { clearPersonFlag, setPersonFlag, setTiming } from "@/lib/admin/learners";
@@ -243,4 +244,12 @@ export async function rerunAction(form: FormData) {
     await moveIdea(store, id, "rerun", clock.now(), { failure_reason: null });
     await generateCourse(store, getAI(config), config, id, clock.now());
   });
+}
+
+export async function tagLessonAction(form: FormData) {
+  await admin(form, async ({ store, clock }) => tagLesson(store, text(form, "slug"), text(form, "lesson"), form.getAll("proficiency").map(String), clock.now()));
+}
+
+export async function skillLessonAction(form: FormData) {
+  await admin(form, async ({ store }) => addSkillLesson(store, { trackId: text(form, "track"), proficiencyId: text(form, "skill"), after: num(form, "after"), title: text(form, "title"), body: text(form, "body") }));
 }
