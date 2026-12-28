@@ -319,7 +319,7 @@
               "tests": [
                 "db: existing active rows keep their expiry"
               ],
-              "status": "todo"
+              "status": "done"
             },
             {
               "id": "2.1.4",
