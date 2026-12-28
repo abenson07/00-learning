@@ -307,7 +307,7 @@
                 "db: learner cannot insert or update user_flags",
                 "learner cannot read another person's flags"
               ],
-              "status": "todo"
+              "status": "done"
             },
             {
               "id": "2.1.3",
