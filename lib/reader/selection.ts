@@ -30,3 +30,17 @@ export function rangesFor(blocks: BlockText[], anchor: Anchor): { blockId: strin
     end: i === z - a ? Math.min(anchor.endOffset, b.text.length) : b.text.length,
   }));
 }
+
+type Edges = { left: number; right: number; top: number; bottom: number };
+
+/**
+ * Where the bar goes, in screen pixels: under the selected text, clear of a phone's own copy menu.
+ * Over it when there's no room below, and in view when the selection fills the screen.
+ */
+export function placeBar({ first, last, bar, area, limit, gap }: { first: Edges; last: Edges; bar: { width: number; height: number }; area: { left: number; right: number }; limit: number; gap: number }) {
+  const left = Math.max(area.left, Math.min((last.left + last.right - bar.width) / 2, area.right - bar.width));
+  const below = last.bottom + gap;
+  const above = first.top - gap - bar.height;
+  const top = below + bar.height <= limit ? below : above >= 0 ? above : limit - bar.height;
+  return { left, top };
+}
