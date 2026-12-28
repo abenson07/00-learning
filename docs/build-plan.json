@@ -1317,7 +1317,7 @@
                 "last lesson completes the course",
                 "next course in an idea sequence leaves the queue"
               ],
-              "status": "todo"
+              "status": "done"
             },
             {
               "id": "7.3.4",
