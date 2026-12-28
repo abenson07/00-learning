@@ -2216,7 +2216,7 @@
                 "days-left sort puts lifetime last",
                 "bulk set applies the default expiry to all"
               ],
-              "status": "todo"
+              "status": "done"
             },
             {
               "id": "13.1.2",
