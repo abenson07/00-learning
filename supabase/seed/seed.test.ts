@@ -1,3 +1,4 @@
+import { createMemoryStore } from "@/lib/db/memory-store";
 import { describe, expect, it } from "vitest";
 
 import { buildSeed } from "./index";
@@ -39,4 +40,13 @@ describe("seeded activity and ideas", () => {
     expect(readers(1, "A")).toBeLessThan(30);
   });
   it("has a project in every state", () => expect(new Set(seed.idea_projects!.map((p) => p.state)).size).toBe(9));
+});
+
+describe("resetting", () => {
+  it("starts clean even after rows were changed", async () => {
+    const now = new Date("2026-06-01");
+    const store = createMemoryStore(buildSeed(now));
+    await store.update("video_slots", { placement: "dashboard" }, { video_url: "https://youtu.be/x" });
+    expect(buildSeed(now).video_slots!.every((v) => v.video_url === null)).toBe(true);
+  });
 });

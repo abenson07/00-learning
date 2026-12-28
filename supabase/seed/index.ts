@@ -12,5 +12,6 @@ export function buildSeed(now: Date): MemoryData {
   for (const part of [content, buildLearners(now, content.quiz_questions!, content.quizzes!), buildActivity(now, content), buildIdeas(now)]) {
     for (const [table, rows] of Object.entries(part) as [TableName, unknown[]][]) (out[table] ??= []).push(...rows);
   }
-  return out as MemoryData;
+  // A copy: the demo store changes rows in place, and a reset must start clean.
+  return structuredClone(out) as MemoryData;
 }
