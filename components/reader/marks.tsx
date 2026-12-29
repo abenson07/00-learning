@@ -1,11 +1,11 @@
 "use client";
 
-import { useCallback, useEffect, useState, useTransition } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, useTransition } from "react";
 
 import { deleteHighlightAction, deleteNoteAction, highlightAction, saveNoteAction } from "@/app/articles/actions";
 import { Button } from "@/components/ui/button";
 import type { NewHighlight } from "@/lib/reader/marks";
-import { findNear, rangesFor } from "@/lib/reader/selection";
+import { findNear, placeBar, rangesFor } from "@/lib/reader/selection";
 import { AskPanel, type Message } from "./ask-panel";
 
 export type Highlight = NewHighlight & { id: string; detached: boolean };
@@ -55,6 +55,8 @@ export function Marks({ slug, blockIds, highlights, notes, chat, can }: Props) {
   const [asking, setAsking] = useState<{ quote: string; highlightId: string | null } | null>(null);
   const [failed, setFailed] = useState(false);
   const [pending, start] = useTransition();
+  const root = useRef<HTMLDivElement>(null);
+  const bar = useRef<HTMLDivElement>(null);
 
   const run = useCallback((work: () => Promise<unknown>) =>
     start(async () => {
@@ -99,6 +101,30 @@ export function Marks({ slug, blockIds, highlights, notes, chat, can }: Props) {
     return () => document.removeEventListener("selectionchange", read);
   }, []);
 
+  // Placed inside this component, so it scrolls with the text and works in the lesson's side sheet too.
+  useLayoutEffect(() => {
+    const place = () => {
+      const s = document.getSelection();
+      if (!root.current || !bar.current || !s?.rangeCount) return;
+      const rects = [...s.getRangeAt(0).getClientRects()].filter((r) => r.width > 0);
+      if (!rects.length) return;
+      const area = root.current.getBoundingClientRect();
+      const player = document.querySelector("[role=group][aria-label=Listen]")?.getBoundingClientRect().top ?? Infinity;
+      const touch = matchMedia("(pointer: coarse)").matches;
+      const { left, top } = placeBar({
+        first: rects[0], last: rects[rects.length - 1], bar: bar.current.getBoundingClientRect(), area,
+        limit: Math.min(player, innerHeight - (touch ? 72 : 8)),
+        // Leaves room for a phone's selection handles.
+        gap: touch ? 28 : 8,
+      });
+      bar.current.style.left = `${left - area.left}px`;
+      bar.current.style.top = `${top - area.top}px`;
+    };
+    place();
+    addEventListener("resize", place);
+    return () => removeEventListener("resize", place);
+  }, [selection]);
+
   const act = (kind: "highlight" | "note" | "ask") => {
     const picked = selection;
     if (!picked?.quote) return;
@@ -122,14 +148,7 @@ export function Marks({ slug, blockIds, highlights, notes, chat, can }: Props) {
   const loose = notes.filter((n) => !n.highlightId || !highlights.some((h) => h.id === n.highlightId));
 
   return (
-    <div className="space-y-6">
-      {selection?.quote && (can.highlights || can.notes) && (
-        <div role="toolbar" aria-label="Selected text" className="fixed inset-x-3 bottom-20 z-[60] mx-auto flex w-fit gap-1 rounded-full border border-border bg-card p-1 shadow-xl" onPointerDown={(e) => e.preventDefault()}>
-          {can.highlights && <Button size="sm" variant="ghost" disabled={pending} onClick={() => act("highlight")}>Highlight</Button>}
-          {can.notes && <Button size="sm" variant="ghost" disabled={pending} onClick={() => act("note")}>Add note</Button>}
-          {can.ask && <Button size="sm" variant="ghost" disabled={pending} onClick={() => act("ask")}>Ask</Button>}
-        </div>
-      )}
+    <div ref={root} className="relative space-y-6">
       {failed && <p role="alert" className="text-sm text-destructive">That didn&apos;t save. Try again.</p>}
 
       {asking && (
@@ -187,6 +206,14 @@ export function Marks({ slug, blockIds, highlights, notes, chat, can }: Props) {
           <summary className="cursor-pointer font-semibold">Chat about this article</summary>
           <div className="mt-3"><AskPanel slug={slug} kind="chat" initial={chat} quote={selection?.quote} /></div>
         </details>
+      )}
+      {/* Last, so showing it doesn't push the text down. */}
+      {selection?.quote && (can.highlights || can.notes) && (
+        <div ref={bar} role="toolbar" aria-label="Selected text" className="absolute left-0 top-0 z-[60] !m-0 flex w-max gap-1 rounded-full border border-border bg-card p-1 shadow-xl" onPointerDown={(e) => e.preventDefault()}>
+          {can.highlights && <Button size="sm" variant="ghost" disabled={pending} onClick={() => act("highlight")}>Highlight</Button>}
+          {can.notes && <Button size="sm" variant="ghost" disabled={pending} onClick={() => act("note")}>Add note</Button>}
+          {can.ask && <Button size="sm" variant="ghost" disabled={pending} onClick={() => act("ask")}>Ask</Button>}
+        </div>
       )}
     </div>
   );
