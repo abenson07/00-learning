@@ -1,0 +1,99 @@
+{
+  "name": "Log in and account",
+  "kind": "flow",
+  "screens": [
+    {
+      "id": "marketing",
+      "name": "Marketing page",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/sign-up-and-setup-01.png"
+    },
+    {
+      "id": "privacy",
+      "name": "Privacy policy",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/privacy.png"
+    },
+    {
+      "id": "log-in",
+      "name": "Log in",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/auth-login.png"
+    },
+    {
+      "id": "dashboard",
+      "name": "Dashboard",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/home.png"
+    },
+    {
+      "id": "settings",
+      "name": "Settings",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/settings.png"
+    },
+    {
+      "id": "ask-for-link",
+      "name": "Ask for a reset link",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/auth-forgot-password.png"
+    },
+    {
+      "id": "new-password",
+      "name": "New password",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/auth-update-password.png"
+    },
+    {
+      "id": "error",
+      "name": "Something went wrong",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/auth-error.png"
+    }
+  ],
+  "links": [
+    {
+      "from": "marketing",
+      "to": "log-in",
+      "label": "Sign in"
+    },
+    {
+      "from": "marketing",
+      "to": "privacy",
+      "label": "Privacy policy"
+    },
+    {
+      "from": "log-in",
+      "to": "dashboard",
+      "label": "Login"
+    },
+    {
+      "from": "dashboard",
+      "to": "settings",
+      "label": "Settings"
+    },
+    {
+      "from": "log-in",
+      "to": "ask-for-link",
+      "label": "Forgot your password?"
+    },
+    {
+      "from": "ask-for-link",
+      "to": "new-password",
+      "label": "Opens the emailed link"
+    },
+    {
+      "from": "ask-for-link",
+      "to": "error",
+      "label": "The link is bad"
+    }
+  ]
+}

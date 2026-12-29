@@ -1,0 +1,75 @@
+{
+  "name": "Manage learners",
+  "kind": "flow",
+  "screens": [
+    {
+      "id": "learners",
+      "name": "Learners",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/admin-learners.png"
+    },
+    {
+      "id": "courses",
+      "name": "Courses and time left",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/admin-learners-id.png"
+    },
+    {
+      "id": "work",
+      "name": "Work and quizzes",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/student-profile-03.png"
+    },
+    {
+      "id": "setup",
+      "name": "Setup, purchases and cost",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/student-profile-04.png"
+    },
+    {
+      "id": "can-see",
+      "name": "What they can see",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/student-profile-05.png"
+    },
+    {
+      "id": "give-course",
+      "name": "Turn on a course for 42 days",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/buying-a-course-06.png"
+    }
+  ],
+  "links": [
+    {
+      "from": "learners",
+      "to": "courses",
+      "label": "Opens one"
+    },
+    {
+      "from": "courses",
+      "to": "work",
+      "label": "Scrolls down"
+    },
+    {
+      "from": "work",
+      "to": "setup",
+      "label": "Scrolls down"
+    },
+    {
+      "from": "setup",
+      "to": "can-see",
+      "label": "Scrolls down"
+    },
+    {
+      "from": "learners",
+      "to": "give-course",
+      "label": "Picks people"
+    }
+  ]
+}

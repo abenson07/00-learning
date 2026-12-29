@@ -9,6 +9,7 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "review": "tsx --conditions=react-server review/capture.ts",
+    "viewer": "tsx review/viewer.ts",
     "test:db": "tsx scripts/test-db.ts",
     "scenario": "tsx --conditions=react-server scripts/scenario.ts",
     "clock": "tsx --conditions=react-server scripts/clock.ts",

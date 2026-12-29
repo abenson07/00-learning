@@ -1,0 +1,147 @@
+{
+  "name": "Lesson, start to finish",
+  "kind": "flow",
+  "screens": [
+    {
+      "id": "read-first",
+      "name": "Read first",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/courses-slug-lessons-lessonId.png"
+    },
+    {
+      "id": "steps",
+      "name": "Steps",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/a-lesson-start-to-finish-02.png"
+    },
+    {
+      "id": "tabs",
+      "name": "A tab for each tool",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/a-lesson-start-to-finish-09.png"
+    },
+    {
+      "id": "terminal",
+      "name": "The terminal way",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/a-lesson-start-to-finish-10.png"
+    },
+    {
+      "id": "criteria",
+      "name": "Acceptance criteria",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/a-lesson-start-to-finish-03.png"
+    },
+    {
+      "id": "quiz",
+      "name": "Quiz opens",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/a-lesson-start-to-finish-04.png"
+    },
+    {
+      "id": "passed",
+      "name": "Quiz passed",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/a-lesson-start-to-finish-05.png"
+    },
+    {
+      "id": "ticked",
+      "name": "Everything ticked",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/a-lesson-start-to-finish-07.png"
+    },
+    {
+      "id": "finished",
+      "name": "Lesson finished",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/a-lesson-start-to-finish-08.png"
+    },
+    {
+      "id": "profile",
+      "name": "Badges, once the course is done",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/profile.png"
+    },
+    {
+      "id": "next-course",
+      "name": "A later course",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/proficiency-carry-over-02.png"
+    },
+    {
+      "id": "refresher",
+      "name": "Known reading is optional",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/proficiency-carry-over-03.png"
+    }
+  ],
+  "links": [
+    {
+      "from": "read-first",
+      "to": "steps",
+      "label": "Scrolls down"
+    },
+    {
+      "from": "steps",
+      "to": "criteria",
+      "label": "Scrolls down"
+    },
+    {
+      "from": "steps",
+      "to": "tabs",
+      "label": "Uses two tools"
+    },
+    {
+      "from": "tabs",
+      "to": "terminal",
+      "label": "Learning Git by hand"
+    },
+    {
+      "from": "criteria",
+      "to": "quiz",
+      "label": "Take the quiz"
+    },
+    {
+      "from": "quiz",
+      "to": "passed",
+      "label": "Answers each one"
+    },
+    {
+      "from": "passed",
+      "to": "ticked",
+      "label": "Ticks every item"
+    },
+    {
+      "from": "ticked",
+      "to": "finished",
+      "label": "Finish lesson"
+    },
+    {
+      "from": "finished",
+      "to": "profile",
+      "label": "Finishes every lesson"
+    },
+    {
+      "from": "profile",
+      "to": "next-course",
+      "label": "Finds another course"
+    },
+    {
+      "from": "next-course",
+      "to": "refresher",
+      "label": "Buys and starts it"
+    }
+  ]
+}

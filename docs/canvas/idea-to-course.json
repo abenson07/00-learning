@@ -1,0 +1,152 @@
+{
+  "name": "Idea to course",
+  "kind": "flow",
+  "screens": [
+    {
+      "id": "blank",
+      "name": "Plan my idea",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/ideas.png"
+    },
+    {
+      "id": "described",
+      "name": "Idea described",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/idea-to-plan-01.png"
+    },
+    {
+      "id": "size",
+      "name": "Pick a size",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/idea-to-plan-02.png"
+    },
+    {
+      "id": "pay",
+      "name": "Ready to pay",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/idea-to-plan-03.png"
+    },
+    {
+      "id": "first-question",
+      "name": "Planning chat, first question",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/ideas-id.png"
+    },
+    {
+      "id": "brief",
+      "name": "The brief",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/idea-to-plan-04.png"
+    },
+    {
+      "id": "being-reviewed",
+      "name": "Being reviewed",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/idea-to-plan-05.png"
+    },
+    {
+      "id": "ready",
+      "name": "Ready on the dashboard",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/idea-to-plan-08.png"
+    },
+    {
+      "id": "plan",
+      "name": "The plan page",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/idea-to-plan-09.png"
+    },
+    {
+      "id": "waiting",
+      "name": "Bigger idea, waiting for a price",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/idea-to-plan-10.png"
+    },
+    {
+      "id": "quote",
+      "name": "Alex sends a quote",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/idea-to-plan-11.png"
+    },
+    {
+      "id": "pay-quote",
+      "name": "The quote",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/idea-to-plan-12.png"
+    }
+  ],
+  "links": [
+    {
+      "from": "blank",
+      "to": "described",
+      "label": "Types an idea"
+    },
+    {
+      "from": "described",
+      "to": "size",
+      "label": "Size my idea"
+    },
+    {
+      "from": "size",
+      "to": "pay",
+      "label": "Continue"
+    },
+    {
+      "from": "pay",
+      "to": "first-question",
+      "label": "Confirm and pay"
+    },
+    {
+      "from": "first-question",
+      "to": "brief",
+      "label": "Answers"
+    },
+    {
+      "from": "brief",
+      "to": "being-reviewed",
+      "label": "Approve and build"
+    },
+    {
+      "from": "being-reviewed",
+      "to": "ready",
+      "label": "Alex publishes it"
+    },
+    {
+      "from": "ready",
+      "to": "plan",
+      "label": "Opens the plan"
+    },
+    {
+      "from": "size",
+      "to": "waiting",
+      "label": "Custom"
+    },
+    {
+      "from": "waiting",
+      "to": "quote",
+      "label": "Alex sets a price"
+    },
+    {
+      "from": "quote",
+      "to": "pay-quote",
+      "label": "Send quote"
+    },
+    {
+      "from": "pay-quote",
+      "to": "first-question",
+      "label": "Confirm and pay"
+    }
+  ]
+}

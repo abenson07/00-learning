@@ -1,0 +1,75 @@
+{
+  "name": "Sign up and set up",
+  "kind": "flow",
+  "screens": [
+    {
+      "id": "marketing",
+      "name": "Marketing page",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/sign-up-and-setup-01.png"
+    },
+    {
+      "id": "sign-up",
+      "name": "Sign up",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/auth-sign-up.png"
+    },
+    {
+      "id": "check-email",
+      "name": "Check your email",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/auth-sign-up-success.png"
+    },
+    {
+      "id": "setup",
+      "name": "Setup, empty",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/setup.png"
+    },
+    {
+      "id": "setup-filled",
+      "name": "Setup, filled in",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/sign-up-and-setup-04.png"
+    },
+    {
+      "id": "dashboard-empty",
+      "name": "Dashboard, no course",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/sign-up-and-setup-05.png"
+    }
+  ],
+  "links": [
+    {
+      "from": "marketing",
+      "to": "sign-up",
+      "label": "Sign up"
+    },
+    {
+      "from": "sign-up",
+      "to": "check-email",
+      "label": "Sends the form"
+    },
+    {
+      "from": "check-email",
+      "to": "setup",
+      "label": "Confirms"
+    },
+    {
+      "from": "setup",
+      "to": "setup-filled",
+      "label": "Picks tools"
+    },
+    {
+      "from": "setup-filled",
+      "to": "dashboard-empty",
+      "label": "Save"
+    }
+  ]
+}

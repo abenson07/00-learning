@@ -83,7 +83,12 @@ export class Session {
   }
 
   async shot(caption: string, show?: string) {
-    if (show) await this.page.locator(show).first().scrollIntoViewIfNeeded();
+    // A heading goes to the top, to show what's under it. Anything else goes to the middle, clear of the player.
+    if (show) await this.page.locator(show).first().evaluate((el) => {
+      const heading = /^H\d$/.test(el.tagName);
+      if (heading) (el as HTMLElement).style.scrollMarginTop = "88px";
+      el.scrollIntoView({ block: heading ? "start" : "center" });
+    });
     await this.page.waitForTimeout(150);
     const size = this.phone ? "phone" : "desktop";
     const file = `${String(++this.count).padStart(2, "0")}-${size}.webp`;

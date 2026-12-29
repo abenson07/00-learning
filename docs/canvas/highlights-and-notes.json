@@ -1,0 +1,63 @@
+{
+  "name": "Highlights and notes",
+  "kind": "flow",
+  "screens": [
+    {
+      "id": "notes-before",
+      "name": "My notes",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/notes.png"
+    },
+    {
+      "id": "article",
+      "name": "Article",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/articles-id.png"
+    },
+    {
+      "id": "selected",
+      "name": "Text selected",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/reader-02.png"
+    },
+    {
+      "id": "note",
+      "name": "Highlight with a note",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/reader-03.png"
+    },
+    {
+      "id": "notes-after",
+      "name": "New notes added",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/reader-07.png"
+    }
+  ],
+  "links": [
+    {
+      "from": "notes-before",
+      "to": "article",
+      "label": "Opens an article"
+    },
+    {
+      "from": "article",
+      "to": "selected",
+      "label": "Selects text"
+    },
+    {
+      "from": "selected",
+      "to": "note",
+      "label": "Add note"
+    },
+    {
+      "from": "note",
+      "to": "notes-after",
+      "label": "My notes"
+    }
+  ]
+}

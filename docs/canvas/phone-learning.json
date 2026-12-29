@@ -1,0 +1,106 @@
+{
+  "name": "Phone, learning",
+  "kind": "flow",
+  "screens": [
+    {
+      "id": "courses",
+      "name": "Courses",
+      "w": 390,
+      "h": 844,
+      "src": "docs/canvas/shots/courses-phone.png"
+    },
+    {
+      "id": "checkout",
+      "name": "Checkout",
+      "w": 390,
+      "h": 844,
+      "src": "docs/canvas/shots/checkout-phone.png"
+    },
+    {
+      "id": "course",
+      "name": "Course page",
+      "w": 390,
+      "h": 844,
+      "src": "docs/canvas/shots/courses-slug-phone.png"
+    },
+    {
+      "id": "lesson",
+      "name": "Lesson",
+      "w": 390,
+      "h": 844,
+      "src": "docs/canvas/shots/courses-slug-lessons-lessonId-phone.png"
+    },
+    {
+      "id": "library",
+      "name": "Library",
+      "w": 390,
+      "h": 844,
+      "src": "docs/canvas/shots/library-phone.png"
+    },
+    {
+      "id": "article",
+      "name": "Article",
+      "w": 390,
+      "h": 844,
+      "src": "docs/canvas/shots/articles-id-phone.png"
+    },
+    {
+      "id": "notes",
+      "name": "My notes",
+      "w": 390,
+      "h": 844,
+      "src": "docs/canvas/shots/notes-phone.png"
+    },
+    {
+      "id": "idea",
+      "name": "Plan my idea",
+      "w": 390,
+      "h": 844,
+      "src": "docs/canvas/shots/ideas-phone.png"
+    },
+    {
+      "id": "chat",
+      "name": "Planning chat",
+      "w": 390,
+      "h": 844,
+      "src": "docs/canvas/shots/ideas-id-phone.png"
+    }
+  ],
+  "links": [
+    {
+      "from": "courses",
+      "to": "checkout",
+      "label": "Buy several at once"
+    },
+    {
+      "from": "checkout",
+      "to": "course",
+      "label": "Confirm, then start"
+    },
+    {
+      "from": "course",
+      "to": "lesson",
+      "label": "Continue"
+    },
+    {
+      "from": "lesson",
+      "to": "article",
+      "label": "Opens the reading"
+    },
+    {
+      "from": "library",
+      "to": "article",
+      "label": "Opens one"
+    },
+    {
+      "from": "article",
+      "to": "notes",
+      "label": "Highlights and notes"
+    },
+    {
+      "from": "idea",
+      "to": "chat",
+      "label": "Sizes it and pays"
+    }
+  ]
+}

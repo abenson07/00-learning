@@ -1,0 +1,39 @@
+{
+  "name": "Alex reviews an idea",
+  "kind": "flow",
+  "screens": [
+    {
+      "id": "ideas",
+      "name": "Ideas",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/admin-ideas.png"
+    },
+    {
+      "id": "new-idea",
+      "name": "New idea to review",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/idea-to-plan-06.png"
+    },
+    {
+      "id": "rewritten",
+      "name": "Rewritten from notes",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/idea-to-plan-07.png"
+    }
+  ],
+  "links": [
+    {
+      "from": "ideas",
+      "to": "new-idea",
+      "label": "A new one is paid for"
+    },
+    {
+      "from": "new-idea",
+      "to": "rewritten",
+      "label": "Review"
+    }
+  ]
+}

@@ -4,10 +4,107 @@ kind: ongoing
 description: A web app where designers learn to build apps with courses, lessons, quizzes and a reader with AI help.
 history: A highlighting prototype in March 2026, then rebuilt. The full build on fake data was merged on December 28.
 views:
+  # Flows, written by `npm run viewer` from review/viewer-flows.ts
   - id: main-flow
     name: Main flow
     type: canvas
     source: docs/canvas/main-flow.json
+  - id: sign-up
+    name: Sign up and set up
+    type: canvas
+    source: docs/canvas/sign-up.json
+    group: Getting in
+  - id: log-in
+    name: Log in and account
+    type: canvas
+    source: docs/canvas/log-in.json
+    group: Getting in
+  - id: buy-a-course
+    name: Buy and start a course
+    type: canvas
+    source: docs/canvas/buy-a-course.json
+    group: Buying
+  - id: access-ends
+    name: Access runs out
+    type: canvas
+    source: docs/canvas/access-ends.json
+    group: Buying
+  - id: lesson
+    name: Lesson, start to finish
+    type: canvas
+    source: docs/canvas/lesson.json
+    group: Lessons
+  - id: wrong-answers
+    name: Wrong quiz answers
+    type: canvas
+    source: docs/canvas/wrong-answers.json
+    group: Lessons
+  - id: read-an-article
+    name: Find and read an article
+    type: canvas
+    source: docs/canvas/read-an-article.json
+    group: Reading
+  - id: highlights-and-notes
+    name: Highlights and notes
+    type: canvas
+    source: docs/canvas/highlights-and-notes.json
+    group: Reading
+  - id: ask-the-ai
+    name: Ask the AI
+    type: canvas
+    source: docs/canvas/ask-the-ai.json
+    group: Reading
+  - id: idea-to-course
+    name: Idea to course
+    type: canvas
+    source: docs/canvas/idea-to-course.json
+    group: Idea to plan
+  - id: review-an-idea
+    name: Alex reviews an idea
+    type: canvas
+    source: docs/canvas/review-an-idea.json
+    group: Idea to plan
+  - id: draft-to-approved
+    name: Draft to approved
+    type: canvas
+    source: docs/canvas/draft-to-approved.json
+    group: Admin content
+  - id: edit-whats-live
+    name: Edit what's live
+    type: canvas
+    source: docs/canvas/edit-whats-live.json
+    group: Admin content
+  - id: upkeep
+    name: Upkeep
+    type: canvas
+    source: docs/canvas/upkeep.json
+    group: Admin content
+  - id: manage-learners
+    name: Manage learners
+    type: canvas
+    source: docs/canvas/manage-learners.json
+    group: Admin people
+  - id: feature-flags
+    name: Feature flags
+    type: canvas
+    source: docs/canvas/feature-flags.json
+    group: Admin people
+  - id: numbers-and-system
+    name: Numbers and system
+    type: canvas
+    source: docs/canvas/numbers-and-system.json
+    group: Admin people
+  - id: phone-account
+    name: Phone, account
+    type: canvas
+    source: docs/canvas/phone-account.json
+    group: On a phone
+  - id: phone-learning
+    name: Phone, learning
+    type: canvas
+    source: docs/canvas/phone-learning.json
+    group: On a phone
+  # End of flows
   - id: handoff
     name: Handoff
     type: docs
