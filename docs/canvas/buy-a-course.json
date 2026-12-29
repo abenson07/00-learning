@@ -1,5 +1,5 @@
 {
-  "name": "Buy a course",
+  "name": "Buy and start a course",
   "kind": "flow",
   "screens": [
     {
@@ -29,6 +29,69 @@
       "w": 1440,
       "h": 850,
       "src": "docs/canvas/shots/buying-a-course-04.png"
+    },
+    {
+      "id": "started",
+      "name": "Course page, just started",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/buying-a-course-05.png"
+    },
+    {
+      "id": "in-progress",
+      "name": "Two lessons in",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/courses-slug.png"
+    },
+    {
+      "id": "several",
+      "name": "Checkout, nothing picked",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/checkout.png"
+    },
+    {
+      "id": "several-picked",
+      "name": "Checkout, two picked",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/bundles-01.png"
+    },
+    {
+      "id": "several-receipt",
+      "name": "Receipt for two",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/bundles-02.png"
+    },
+    {
+      "id": "several-courses",
+      "name": "Both not started",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/bundles-03.png"
+    },
+    {
+      "id": "order-dashboard",
+      "name": "Courses in order, on the first",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/bundles-04.png"
+    },
+    {
+      "id": "order-next",
+      "name": "Second course is up next",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/bundles-05.png"
+    },
+    {
+      "id": "order-locked",
+      "name": "Second course, still locked",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/bundles-06.png"
     }
   ],
   "links": [
@@ -46,6 +109,46 @@
       "from": "checkout",
       "to": "receipt",
       "label": "Confirm"
+    },
+    {
+      "from": "receipt",
+      "to": "started",
+      "label": "Open, then Start course"
+    },
+    {
+      "from": "started",
+      "to": "in-progress",
+      "label": "Works through lessons"
+    },
+    {
+      "from": "courses",
+      "to": "several",
+      "label": "Buy several at once"
+    },
+    {
+      "from": "several",
+      "to": "several-picked",
+      "label": "Picks two"
+    },
+    {
+      "from": "several-picked",
+      "to": "several-receipt",
+      "label": "Confirm"
+    },
+    {
+      "from": "several-receipt",
+      "to": "several-courses",
+      "label": "Back to Courses"
+    },
+    {
+      "from": "order-dashboard",
+      "to": "order-next",
+      "label": "Courses"
+    },
+    {
+      "from": "order-next",
+      "to": "order-locked",
+      "label": "Opens the second"
     }
   ]
 }

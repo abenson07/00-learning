@@ -1,0 +1,152 @@
+{
+  "name": "Draft to approved",
+  "kind": "flow",
+  "screens": [
+    {
+      "id": "admin",
+      "name": "Admin home",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/admin.png"
+    },
+    {
+      "id": "create",
+      "name": "Create",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/admin-create.png"
+    },
+    {
+      "id": "notes",
+      "name": "Notes typed",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/admin-create-and-review-01.png"
+    },
+    {
+      "id": "new-batch",
+      "name": "New drafts",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/admin-create-and-review-02.png"
+    },
+    {
+      "id": "review",
+      "name": "Review",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/admin-review.png"
+    },
+    {
+      "id": "batch",
+      "name": "A batch",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/admin-review-batchId.png"
+    },
+    {
+      "id": "draft",
+      "name": "One draft",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/admin-review-batchId-itemId.png"
+    },
+    {
+      "id": "listen",
+      "name": "Read or listen",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/admin-create-and-review-04.png"
+    },
+    {
+      "id": "line-note",
+      "name": "Note on one line",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/admin-create-and-review-03.png"
+    },
+    {
+      "id": "batch-note",
+      "name": "Note on everything but one",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/admin-create-and-review-05.png"
+    },
+    {
+      "id": "round-two",
+      "name": "Round two",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/admin-create-and-review-06.png"
+    },
+    {
+      "id": "approved",
+      "name": "Approved, not live yet",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/admin-create-and-review-07.png"
+    }
+  ],
+  "links": [
+    {
+      "from": "admin",
+      "to": "create",
+      "label": "Create"
+    },
+    {
+      "from": "create",
+      "to": "notes",
+      "label": "Types notes"
+    },
+    {
+      "from": "notes",
+      "to": "new-batch",
+      "label": "Draft it"
+    },
+    {
+      "from": "new-batch",
+      "to": "draft",
+      "label": "Opens a draft"
+    },
+    {
+      "from": "admin",
+      "to": "review",
+      "label": "Review"
+    },
+    {
+      "from": "review",
+      "to": "batch",
+      "label": "Opens a batch"
+    },
+    {
+      "from": "batch",
+      "to": "draft",
+      "label": "Opens a draft"
+    },
+    {
+      "from": "draft",
+      "to": "listen",
+      "label": "Scrolls down"
+    },
+    {
+      "from": "listen",
+      "to": "line-note",
+      "label": "Add a note here"
+    },
+    {
+      "from": "line-note",
+      "to": "batch-note",
+      "label": "Back to the batch"
+    },
+    {
+      "from": "batch-note",
+      "to": "round-two",
+      "label": "Rewrite from my notes"
+    },
+    {
+      "from": "round-two",
+      "to": "approved",
+      "label": "Approve all"
+    }
+  ]
+}

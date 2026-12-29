@@ -1,0 +1,147 @@
+{
+  "name": "Find and read an article",
+  "kind": "flow",
+  "screens": [
+    {
+      "id": "library",
+      "name": "Library",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/library.png"
+    },
+    {
+      "id": "locked",
+      "name": "No course, all locked",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/library-04.png"
+    },
+    {
+      "id": "search",
+      "name": "Search",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/library-02.png"
+    },
+    {
+      "id": "read-ahead",
+      "name": "Read ahead on the dashboard",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/library-03.png"
+    },
+    {
+      "id": "article",
+      "name": "Article",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/articles-id.png"
+    },
+    {
+      "id": "playing",
+      "name": "Listening, paragraph lit up",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/listen-mode-02.png"
+    },
+    {
+      "id": "resume",
+      "name": "Picks up where it stopped",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/listen-mode-03.png"
+    },
+    {
+      "id": "read",
+      "name": "Marked as read",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/changed-since-you-read-it-01.png"
+    },
+    {
+      "id": "badge",
+      "name": "Marked updated in the lesson",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/changed-since-you-read-it-02.png"
+    },
+    {
+      "id": "banner",
+      "name": "What changed",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/changed-since-you-read-it-03.png"
+    },
+    {
+      "id": "original",
+      "name": "Database article",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/variants-01.png"
+    },
+    {
+      "id": "firebase",
+      "name": "Its Firebase version",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/variants-02.png"
+    }
+  ],
+  "links": [
+    {
+      "from": "library",
+      "to": "search",
+      "label": "Searches"
+    },
+    {
+      "from": "library",
+      "to": "locked",
+      "label": "Without a course"
+    },
+    {
+      "from": "search",
+      "to": "article",
+      "label": "Opens one"
+    },
+    {
+      "from": "read-ahead",
+      "to": "article",
+      "label": "Opens one"
+    },
+    {
+      "from": "article",
+      "to": "playing",
+      "label": "Play"
+    },
+    {
+      "from": "playing",
+      "to": "resume",
+      "label": "Leaves and comes back"
+    },
+    {
+      "from": "article",
+      "to": "read",
+      "label": "I've read it"
+    },
+    {
+      "from": "read",
+      "to": "badge",
+      "label": "Alex publishes an update"
+    },
+    {
+      "from": "badge",
+      "to": "banner",
+      "label": "Opens it"
+    },
+    {
+      "from": "search",
+      "to": "original",
+      "label": "Opens another"
+    },
+    {
+      "from": "original",
+      "to": "firebase",
+      "label": "For another platform"
+    }
+  ]
+}

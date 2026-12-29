@@ -13,11 +13,10 @@ describe("viewer flows", () => {
     const all = readdirSync("review/gallery").filter((f) => f.endsWith(".webp")).map((f) => `review/gallery/${f}`);
     expect(all.filter((f) => !used.has(f))).toEqual([]);
   });
-  it("keeps flows small, with unique IDs and links that lead somewhere", () => {
+  it("has unique IDs, and links that lead somewhere", () => {
     expect(new Set(flows.map((f) => f.id)).size).toBe(flows.length);
     for (const flow of flows) {
       const ids = flow.screens.map((s) => s[0]);
-      expect(ids.length, flow.id).toBeLessThanOrEqual(6);
       expect(new Set(ids).size, flow.id).toBe(ids.length);
       for (const { from, to } of canvas(flow).links) expect(ids, flow.id).toEqual(expect.arrayContaining([from, to]));
     }

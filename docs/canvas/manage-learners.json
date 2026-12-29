@@ -1,5 +1,5 @@
 {
-  "name": "Look up a learner",
+  "name": "Manage learners",
   "kind": "flow",
   "screens": [
     {
@@ -36,6 +36,13 @@
       "w": 1440,
       "h": 850,
       "src": "docs/canvas/shots/student-profile-05.png"
+    },
+    {
+      "id": "give-course",
+      "name": "Turn on a course for 42 days",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/buying-a-course-06.png"
     }
   ],
   "links": [
@@ -58,6 +65,11 @@
       "from": "setup",
       "to": "can-see",
       "label": "Scrolls down"
+    },
+    {
+      "from": "learners",
+      "to": "give-course",
+      "label": "Picks people"
     }
   ]
 }

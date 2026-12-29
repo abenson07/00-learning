@@ -1,0 +1,70 @@
+{
+  "name": "Upkeep",
+  "kind": "flow",
+  "screens": [
+    {
+      "id": "clear",
+      "name": "Queues, nothing to update",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/admin-queues.png"
+    },
+    {
+      "id": "changed",
+      "name": "A guide changed",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/guides-01.png"
+    },
+    {
+      "id": "current",
+      "name": "Marked current",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/guides-02.png"
+    },
+    {
+      "id": "placeholder",
+      "name": "Video coming soon",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/video-slots-01.png"
+    },
+    {
+      "id": "address",
+      "name": "Adds the video address",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/video-slots-02.png"
+    },
+    {
+      "id": "video",
+      "name": "Video on the dashboard",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/video-slots-03.png"
+    }
+  ],
+  "links": [
+    {
+      "from": "clear",
+      "to": "changed",
+      "label": "A watched page changes"
+    },
+    {
+      "from": "changed",
+      "to": "current",
+      "label": "Mark current"
+    },
+    {
+      "from": "placeholder",
+      "to": "address",
+      "label": "Alex opens Video slots"
+    },
+    {
+      "from": "address",
+      "to": "video",
+      "label": "Save"
+    }
+  ]
+}

@@ -1,0 +1,135 @@
+{
+  "name": "Edit what's live",
+  "kind": "flow",
+  "screens": [
+    {
+      "id": "list",
+      "name": "Courses and articles",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/admin-courses.png"
+    },
+    {
+      "id": "article-draft",
+      "name": "Article, draft edit",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/publishing-and-versions-01.png"
+    },
+    {
+      "id": "learner",
+      "name": "Learners still see the old one",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/publishing-and-versions-02.png"
+    },
+    {
+      "id": "published",
+      "name": "Published",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/publishing-and-versions-03.png"
+    },
+    {
+      "id": "versions",
+      "name": "Article versions",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/admin-articles-id.png"
+    },
+    {
+      "id": "rolled-back",
+      "name": "Old words published again",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/publishing-and-versions-05.png"
+    },
+    {
+      "id": "test-early",
+      "name": "Test, too few readers",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/ab-test-01.png"
+    },
+    {
+      "id": "test-running",
+      "name": "Test, enough to call",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/ab-test-02.png"
+    },
+    {
+      "id": "test-ended",
+      "name": "Test ended",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/ab-test-03.png"
+    },
+    {
+      "id": "course",
+      "name": "Course settings",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/admin-courses-slug.png"
+    },
+    {
+      "id": "lesson",
+      "name": "Lesson editor",
+      "w": 1440,
+      "h": 850,
+      "src": "docs/canvas/shots/publishing-and-versions-04.png"
+    }
+  ],
+  "links": [
+    {
+      "from": "list",
+      "to": "article-draft",
+      "label": "Edit an article"
+    },
+    {
+      "from": "article-draft",
+      "to": "learner",
+      "label": "Before publishing"
+    },
+    {
+      "from": "article-draft",
+      "to": "published",
+      "label": "Approve, then Publish"
+    },
+    {
+      "from": "list",
+      "to": "versions",
+      "label": "Opens an article"
+    },
+    {
+      "from": "versions",
+      "to": "rolled-back",
+      "label": "Go back to this"
+    },
+    {
+      "from": "list",
+      "to": "test-early",
+      "label": "Tests two versions"
+    },
+    {
+      "from": "test-early",
+      "to": "test-running",
+      "label": "More people read"
+    },
+    {
+      "from": "test-running",
+      "to": "test-ended",
+      "label": "End the test"
+    },
+    {
+      "from": "list",
+      "to": "course",
+      "label": "Opens a course"
+    },
+    {
+      "from": "course",
+      "to": "lesson",
+      "label": "Edit a lesson"
+    }
+  ]
+}

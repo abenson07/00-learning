@@ -10,254 +10,99 @@ views:
     type: canvas
     source: docs/canvas/main-flow.json
   - id: sign-up
-    name: Sign up
+    name: Sign up and set up
     type: canvas
     source: docs/canvas/sign-up.json
     group: Getting in
   - id: log-in
-    name: Log in
+    name: Log in and account
     type: canvas
     source: docs/canvas/log-in.json
     group: Getting in
-  - id: reset-password
-    name: Reset a password
-    type: canvas
-    source: docs/canvas/reset-password.json
-    group: Getting in
-  - id: workspace-setup
-    name: Workspace setup
-    type: canvas
-    source: docs/canvas/workspace-setup.json
-    group: Getting in
-  - id: settings-privacy
-    name: Settings and privacy
-    type: canvas
-    source: docs/canvas/settings-privacy.json
-    group: Getting in
   - id: buy-a-course
-    name: Buy a course
+    name: Buy and start a course
     type: canvas
     source: docs/canvas/buy-a-course.json
-    group: Buying
-  - id: start-a-course
-    name: Start a course
-    type: canvas
-    source: docs/canvas/start-a-course.json
-    group: Buying
-  - id: buy-several
-    name: Buy several courses
-    type: canvas
-    source: docs/canvas/buy-several.json
-    group: Buying
-  - id: courses-in-order
-    name: Courses in order
-    type: canvas
-    source: docs/canvas/courses-in-order.json
     group: Buying
   - id: access-ends
     name: Access runs out
     type: canvas
     source: docs/canvas/access-ends.json
     group: Buying
-  - id: do-a-lesson
-    name: Do a lesson
+  - id: lesson
+    name: Lesson, start to finish
     type: canvas
-    source: docs/canvas/do-a-lesson.json
-    group: Lessons
-  - id: pass-the-quiz
-    name: Pass the quiz
-    type: canvas
-    source: docs/canvas/pass-the-quiz.json
+    source: docs/canvas/lesson.json
     group: Lessons
   - id: wrong-answers
     name: Wrong quiz answers
     type: canvas
     source: docs/canvas/wrong-answers.json
     group: Lessons
-  - id: finish-a-lesson
-    name: Finish a lesson
+  - id: read-an-article
+    name: Find and read an article
     type: canvas
-    source: docs/canvas/finish-a-lesson.json
-    group: Lessons
-  - id: tools-and-terminal
-    name: Directions for each tool
-    type: canvas
-    source: docs/canvas/tools-and-terminal.json
-    group: Lessons
-  - id: badges
-    name: Badges and refreshers
-    type: canvas
-    source: docs/canvas/badges.json
-    group: Lessons
-  - id: highlight-and-note
-    name: Highlight and add a note
-    type: canvas
-    source: docs/canvas/highlight-and-note.json
+    source: docs/canvas/read-an-article.json
     group: Reading
-  - id: my-notes
-    name: My notes
+  - id: highlights-and-notes
+    name: Highlights and notes
     type: canvas
-    source: docs/canvas/my-notes.json
+    source: docs/canvas/highlights-and-notes.json
     group: Reading
-  - id: ask-about-a-passage
-    name: Ask about a passage
+  - id: ask-the-ai
+    name: Ask the AI
     type: canvas
-    source: docs/canvas/ask-about-a-passage.json
+    source: docs/canvas/ask-the-ai.json
     group: Reading
-  - id: article-chat
-    name: Chat about an article
+  - id: idea-to-course
+    name: Idea to course
     type: canvas
-    source: docs/canvas/article-chat.json
-    group: Reading
-  - id: listen
-    name: Listen to an article
-    type: canvas
-    source: docs/canvas/listen.json
-    group: Reading
-  - id: find-an-article
-    name: Find an article
-    type: canvas
-    source: docs/canvas/find-an-article.json
-    group: Reading
-  - id: article-updated
-    name: An article changes
-    type: canvas
-    source: docs/canvas/article-updated.json
-    group: Reading
-  - id: platform-version
-    name: Article for another platform
-    type: canvas
-    source: docs/canvas/platform-version.json
-    group: Reading
-  - id: describe-an-idea
-    name: Describe and pay
-    type: canvas
-    source: docs/canvas/describe-an-idea.json
-    group: Idea to plan
-  - id: planning-chat
-    name: Planning chat
-    type: canvas
-    source: docs/canvas/planning-chat.json
-    group: Idea to plan
-  - id: idea-ready
-    name: The course is ready
-    type: canvas
-    source: docs/canvas/idea-ready.json
-    group: Idea to plan
-  - id: custom-price
-    name: A bigger idea
-    type: canvas
-    source: docs/canvas/custom-price.json
+    source: docs/canvas/idea-to-course.json
     group: Idea to plan
   - id: review-an-idea
     name: Alex reviews an idea
     type: canvas
     source: docs/canvas/review-an-idea.json
     group: Idea to plan
-  - id: draft-something
-    name: Draft something new
+  - id: draft-to-approved
+    name: Draft to approved
     type: canvas
-    source: docs/canvas/draft-something.json
+    source: docs/canvas/draft-to-approved.json
     group: Admin content
-  - id: review-a-draft
-    name: Review one draft
+  - id: edit-whats-live
+    name: Edit what's live
     type: canvas
-    source: docs/canvas/review-a-draft.json
+    source: docs/canvas/edit-whats-live.json
     group: Admin content
-  - id: rewrite-and-approve
-    name: Rewrite and approve
+  - id: upkeep
+    name: Upkeep
     type: canvas
-    source: docs/canvas/rewrite-and-approve.json
+    source: docs/canvas/upkeep.json
     group: Admin content
-  - id: edit-an-article
-    name: Edit a live article
+  - id: manage-learners
+    name: Manage learners
     type: canvas
-    source: docs/canvas/edit-an-article.json
-    group: Admin content
-  - id: undo-a-change
-    name: Go back a version
-    type: canvas
-    source: docs/canvas/undo-a-change.json
-    group: Admin content
-  - id: edit-a-course
-    name: Edit a course or lesson
-    type: canvas
-    source: docs/canvas/edit-a-course.json
-    group: Admin content
-  - id: test-two-versions
-    name: Test two versions
-    type: canvas
-    source: docs/canvas/test-two-versions.json
-    group: Admin content
-  - id: guide-changes
-    name: A guide changes
-    type: canvas
-    source: docs/canvas/guide-changes.json
-    group: Admin content
-  - id: add-a-video
-    name: Add a video
-    type: canvas
-    source: docs/canvas/add-a-video.json
-    group: Admin content
-  - id: look-up-a-learner
-    name: Look up a learner
-    type: canvas
-    source: docs/canvas/look-up-a-learner.json
+    source: docs/canvas/manage-learners.json
     group: Admin people
-  - id: give-a-course
-    name: Turn on a course for someone
+  - id: feature-flags
+    name: Feature flags
     type: canvas
-    source: docs/canvas/give-a-course.json
+    source: docs/canvas/feature-flags.json
     group: Admin people
-  - id: flag-for-everyone
-    name: Turn a feature off
+  - id: numbers-and-system
+    name: Numbers and system
     type: canvas
-    source: docs/canvas/flag-for-everyone.json
+    source: docs/canvas/numbers-and-system.json
     group: Admin people
-  - id: flag-for-one-person
-    name: Turn a feature on for some
-    type: canvas
-    source: docs/canvas/flag-for-one-person.json
-    group: Admin people
-  - id: read-the-numbers
-    name: Read the numbers
-    type: canvas
-    source: docs/canvas/read-the-numbers.json
-    group: Admin people
-  - id: lists-and-system
-    name: Lists and system
-    type: canvas
-    source: docs/canvas/lists-and-system.json
-    group: Admin people
-  - id: phone-sign-up
-    name: Phone, sign up
-    type: canvas
-    source: docs/canvas/phone-sign-up.json
-    group: On a phone
-  - id: phone-log-in
-    name: Phone, log in
-    type: canvas
-    source: docs/canvas/phone-log-in.json
-    group: On a phone
-  - id: phone-buy
-    name: Phone, courses
-    type: canvas
-    source: docs/canvas/phone-buy.json
-    group: On a phone
-  - id: phone-read
-    name: Phone, reading
-    type: canvas
-    source: docs/canvas/phone-read.json
-    group: On a phone
-  - id: phone-idea
-    name: Phone, idea to plan
-    type: canvas
-    source: docs/canvas/phone-idea.json
-    group: On a phone
   - id: phone-account
     name: Phone, account
     type: canvas
     source: docs/canvas/phone-account.json
+    group: On a phone
+  - id: phone-learning
+    name: Phone, learning
+    type: canvas
+    source: docs/canvas/phone-learning.json
     group: On a phone
   # End of flows
   - id: handoff

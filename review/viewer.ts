@@ -1,5 +1,5 @@
 /**
- * Small flows for Project Viewer, made from the pictures `npm run review` takes:
+ * Flows for Project Viewer, made from the pictures `npm run review` takes:
  *   npm run viewer
  * Writes docs/canvas/*.json, docs/canvas/shots/ and the canvas views in docs/project.yaml.
  */
